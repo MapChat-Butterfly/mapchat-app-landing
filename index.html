@@ -48,7 +48,7 @@
   "description": "MapChat is a location-based social discovery app built around third places: the bars, restaurants, and nightlife venues where community happens. Its mission is to help end the loneliness epidemic by helping people in the same physical space actually connect.",
   "foundingLocation": { "@type": "Place", "name": "Los Angeles, California" },
   "founder": { "@type": "Person", "name": "Benji Steely-Boehlke", "jobTitle": "Founder & CEO" },
-  "areaServed": ["Los Angeles", "Washington, D.C.", "Monadnock Region, New Hampshire"]
+  "areaServed": ["Los Angeles", "Washington, D.C.", "New York City", "Boston", "Monadnock Region, New Hampshire"]
 }
 </script>
 <script type="application/ld+json">
@@ -258,7 +258,7 @@ p{line-height:1.5}
   font-family:var(--font-sys);font-size:clamp(17px,2.1vw,20px);
   color:#c9c9cf;max-width:520px;margin:26px 0 0;line-height:1.55;
 }
-.hero-cities{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0;
+.hero-cities{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:20px 0 0;max-width:100%;
   font-family:var(--font-sys);font-size:14.5px;color:#aeb6cc;
   border:1px solid var(--hair-dark);background:rgba(255,255,255,.03);border-radius:9999px;padding:8px 15px}
 .hero-cities ion-icon{color:var(--electric-bright);font-size:17px}
@@ -311,9 +311,9 @@ p{line-height:1.5}
 .cast-node{position:absolute;margin:0;text-align:center;pointer-events:none}
 .cast-node img{display:block;width:auto;margin:0 auto;mix-blend-mode:screen;will-change:transform,filter}
 .cast-node figcaption{font-family:var(--font-hand);font-weight:600;color:#d4ddf7;font-size:20px;margin-top:4px;text-shadow:0 2px 14px rgba(0,0,0,.7);white-space:nowrap}
-.n-wiggles {left:0;     bottom:5%}
+.n-wiggles {left:-190px;bottom:-62px}
 .n-chrys   {left:49%;   bottom:11%}
-.n-flutters{right:0;    top:11%}
+.n-flutters{right:-180px;top:11%}
 .n-wiggles  img{height:122px;--rot:-6deg;--glow:#2fd6a6;transform-origin:50% 100%;
   animation:crawl 2.3s ease-in-out infinite, mascotGlow 3.6s ease-in-out infinite;animation-delay:-.4s,-1.2s}
 .n-chrys    img{height:178px;--rot:3deg; --glow:#3f7fff;transform-origin:50% 16%;
@@ -710,13 +710,14 @@ p{line-height:1.5}
   .reasons-grid{grid-template-columns:repeat(2,1fr)}
   .phone-stage{margin-top:8px}
   .hero-rating,.hero-city-cta{margin-left:0}
-  /* hero mascots: when stacked, switch to a tidy contained row with its own scaling arch */
+  /* hero mascots: when the grid stacks, switch to a tidy contained row with its own scaling arch */
   .hero-path{display:none}
-  .hero-cast{position:relative;display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap;
+  .hero-cast{position:relative;inset:auto;display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap;
     gap:clamp(14px,5vw,64px);margin-top:clamp(34px,6vw,50px);z-index:2}
   .cast-path{display:block}
   .cast-node{position:relative;z-index:1;flex:0 0 auto;inset:auto}
   .cast-node figcaption{font-size:clamp(13px,3vw,18px)}
+  .n-wiggles,.n-chrys,.n-flutters{left:auto;right:auto;top:auto;bottom:auto}
   .n-chrys{margin-bottom:clamp(16px,4.5vw,40px)}
   .n-flutters{margin-bottom:clamp(32px,9vw,80px)}
   .n-wiggles img{height:clamp(56px,12vw,120px)}
@@ -839,9 +840,9 @@ p{line-height:1.5}
       <h1>Come out <br/>and <span class="play">PLAY.</span></h1>
       <span class="scribble" style="position:static;display:inline-block;margin:16px 0 0;transform:none">no cold DMs · no standing by the bar alone</span>
       <p class="hero-sub">MapChat shows you what's happening around you right now, who's out, where they're going, and an easy way in. Wave to break the ice, let the games do the talking, and turn "I should go out more" into tonight.</p>
-      <p class="hero-cities"><ion-icon name="location"></ion-icon> Now live in <strong>LA</strong>, <strong>DC</strong> &amp; <strong>Monadnock</strong></p>
+      <p class="hero-cities"><ion-icon name="location"></ion-icon> Now live in <strong>LA</strong>, <strong>DC</strong>, <strong>New York</strong>, <strong>Boston</strong> &amp; <strong>Monadnock</strong></p>
 
-      <!-- hero mascot cast: desktop = absolute arch overlay; mobile = stacked row ABOVE the store buttons -->
+      <!-- hero mascot cast: desktop = absolute scattered arch overlay; mobile = stacked contained row -->
       <div class="hero-cast" aria-hidden="true">
         <svg class="cast-path" viewBox="0 0 320 100" preserveAspectRatio="none"><path d="M 14 86 C 92 84 134 60 176 50 S 256 22 306 14" /></svg>
         <figure class="cast-node n-wiggles">
@@ -1182,7 +1183,7 @@ p{line-height:1.5}
       </div>
       <div class="faq-item reveal">
         <button class="faq-q">Which cities is MapChat in? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>MapChat is live right now in <strong>LA</strong>, <strong>DC</strong>, and <strong>Monadnock</strong>, on both iOS and Android, and we're lighting up new cities one by one. Download the app to see what's happening near you, and if your area is quiet, your check-ins help bring it to life.</p></div>
+        <div class="faq-a"><p>MapChat is live right now in <strong>LA</strong>, <strong>DC</strong>, <strong>New York</strong>, <strong>Boston</strong>, and <strong>Monadnock</strong>, on both iOS and Android, and we're lighting up new cities one by one. Download the app to see what's happening near you, and if your area is quiet, your check-ins help bring it to life.</p></div>
       </div>
     </div>
   </div>
