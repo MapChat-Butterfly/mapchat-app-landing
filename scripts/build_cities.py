@@ -304,7 +304,7 @@ def hub(data):
     url = f"{SITE}/cities/"
     n = len(data["cities"])
     title = f"MapChat Cities: {n} US Areas and Their Biggest Nights"
-    desc = (f"MapChat is live in {n} areas across the US, from New York and Los Angeles to Savannah and Sarasota, "
+    desc = (f"MapChat is live in {n} US areas, from New York and Los Angeles to Savannah, "
             f"with {rough(data['total_venues'])} venues. See each city's biggest trivia, karaoke and live music night.")
     ld = graph(
         {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,

@@ -497,7 +497,7 @@ def pool_hub(data):
 """)
 
 
-MIN_ROW = 15  # a city gets a row for a feature at this many venues
+MIN_ROW = 20  # a city gets a row for a feature at this many venues
 
 # One page each under /bars/. key is the name in a city's "features"; places reads after "MapChat lists 300+".
 FEATURES = [
@@ -530,16 +530,16 @@ FEATURES = [
          title="Dog Friendly Bars and Patios by City",
          tip="Dog friendly usually means the patio. Some places welcome dogs inside too, and MapChat marks which is which. Rules change, so check before you bring a big dog."),
     dict(key="rooftop", group="Places", label="Rooftops", places="rooftop bars and restaurants", search="rooftops",
-         ask="Where are the rooftop bars in {x}?", h1="Rooftop bars, city by city",
-         title="Rooftop Bars by City and Neighborhood",
+         ask="Where are the rooftop bars in {x}?", h1="Rooftop bars and restaurants, city by city",
+         title="Rooftop Bars and Restaurants by City",
          tip="Rooftops depend on the weather. Many close in winter or on rainy days, and the popular ones take reservations."),
     dict(key="patio", group="Places", label="Patios", places="bars and restaurants with a patio or outdoor seating", search="patios",
-         ask="Where are the bars with patios in {x}?", h1="Bars with patios, city by city",
+         ask="Where are the bars with patios in {x}?", h1="Bars and restaurants with patios, city by city",
          title="Bars and Restaurants With Patios by City",
          tip="A patio can be a full garden or two tables on the sidewalk. Look at the venue's photos in the app before you plan around it."),
     dict(key="fireplace", group="Places", label="Fireplaces", places="bars and restaurants with a fireplace", search="fireplaces",
-         ask="Where are the bars with fireplaces in {x}?", h1="Bars with fireplaces, city by city",
-         title="Bars With Fireplaces by City and Neighborhood",
+         ask="Which bars and restaurants in {x} have a fireplace?", h1="Bars and restaurants with fireplaces, city by city",
+         title="Bars and Restaurants With Fireplaces by City",
          tip="The seats by the fire go first, so get there early on a cold night."),
     dict(key="jukebox", group="Places", label="Jukeboxes", places="bars with a jukebox", search="jukebox",
          ask="Where are the bars with a jukebox in {x}?", h1="Bars with a jukebox, city by city",
@@ -738,7 +738,7 @@ def written(path, data):
             "happy": rough(sum(c["happy_hour"] for c in data["cities"])), "trivia": rough(key["Trivia"]),
             "karaoke": rough(key["Karaoke"]), "music": rough(key["Live music"]), "stores": STORES}
     st = data.get("stats", {})
-    fill.update({k: big(st[k]) for k in ("details", "events_30d", "event_venues", "specials", "neighborhoods") if k in st})
+    fill.update({k: big(st[k]) for k in ("details", "events_30d", "event_venues", "specials", "neighborhoods", "bars", "restaurants") if k in st})
     fill.update({k: str(st[k]) for k in ("tags", "tag_categories", "median_tags") if k in st})
     fill["features"] = str(len(FEATURES) + 1)
     for f in FEATURES:
