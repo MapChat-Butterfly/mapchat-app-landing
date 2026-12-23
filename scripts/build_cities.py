@@ -160,7 +160,7 @@ FOOT = """  </main>
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/bars/">Bars by feature</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/data">Data</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>
@@ -234,6 +234,19 @@ def city_page(c, data):
       {STORES}
     </section>
 """
+    has = [(f["label"], g.feat_path(f), g.feat(c, f["key"])[0]) for f in g.FEATURES]
+    if "pool" in c:
+        has.append(("Pool tables", "/pool-tables", c["pool"][0]))
+    has = sorted((h for h in has if h[2] >= g.MIN_ROW), key=lambda h: -h[2])
+    find = "" if len(has) < 3 else f"""    <section class="wrap">
+      <h2>Find a bar in {esc(c['in_short'])} by what it has</h2>
+      <p>Every venue on MapChat is tagged with what it has. Here's how many places in {esc(c['in'])} have each.</p>
+      <ul class="styles hoods">
+""" + "\n".join(f"        <li><a href=\"{u}\">{esc(l)}</a> <b>{rough(n)}</b></li>" for l, u, n in has) + f"""
+      </ul>
+      <p class="source">Venues tagged for each on MapChat as of {month(data)}.</p>
+    </section>
+"""
     questions = "\n".join(f"      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in qa)
     others = "\n".join(f"        <li><a href=\"/cities/{o['slug']}\">{esc(o['short'])}</a></li>"
                        for o in data["cities"] if o is not c)
@@ -263,7 +276,7 @@ def city_page(c, data):
 {spots}
       </div>
 {more_html}    </section>
-{week}    <section class="wrap">
+{week}{find}    <section class="wrap">
       <h2>Where to go in {esc(c['in_short'])}</h2>
       <div class="areas">
 {areas}
@@ -368,7 +381,7 @@ def check(data):
             bad.append(f"index.html structured data does not name {c['name']}")
         if f"/cities/{c['slug']})" not in llms:
             bad.append(f"llms.txt does not list {c['slug']}")
-    for folder in ("cities", "trivia", "karaoke", "live-music", "happy-hour", "content"):
+    for folder in ("cities", "trivia", "karaoke", "live-music", "happy-hour", "bars", "content"):
         for f in (ROOT / folder).glob("*.html"):
             if "\u2014" in f.read_text(encoding="utf-8"):
                 bad.append(f"{f.relative_to(ROOT)} has an em dash")
