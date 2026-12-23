@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- iOS Smart App Banner: native "View in App Store" bar on iPhone Safari -->
 <meta name="apple-itunes-app" content="app-id=6761695226" />
-<title>MapChat Social: Come out and play</title>
-<meta name="description" content="MapChat shows you what's happening around you right now, who's out, where they're going, and an easy way in. Find bars, restaurants and events nearby, wave to break the ice, and play in-venue games. Come out and play." />
+<title>MapChat Social: Find bars, events and people near you</title>
+<meta name="description" content="See what's on tonight near you: trivia, karaoke, live music and happy hours at 41,000+ venues in 12 US areas. See who's out, wave, play a game. Free app." />
 <link rel="canonical" href="https://mapchat.social/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
 
 <!-- Open Graph -->
-<meta property="og:title" content="MapChat Social: Come out and play" />
+<meta property="og:title" content="MapChat Social: Find bars, events and people near you" />
 <meta property="og:description" content="See what's happening around you, who's going, and an easy way in. No cold DMs. Just walk in and play." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MapChat Social" />
@@ -24,7 +24,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="MapChat Social: Come out and play" />
+<meta name="twitter:title" content="MapChat Social: Find bars, events and people near you" />
 <meta name="twitter:description" content="See what's happening around you, who's going, and an easy way in. No cold DMs. Just walk in and play." />
 <meta name="twitter:image" content="https://mapchat.social/assets/og-image.png" />
 
@@ -36,43 +36,185 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "MapChat",
-  "url": "https://mapchat.social",
-  "logo": "https://mapchat.social/assets/icon.png",
-  "sameAs": [
-    "https://www.instagram.com/mapchatsocial/",
-    "https://www.tiktok.com/@mapchat",
-    "https://www.linkedin.com/company/mapchatsocial/"
-  ],
-  "description": "MapChat is a location-based social discovery app built around third places: the bars, restaurants, and nightlife venues where community happens. Its mission is to help end the loneliness epidemic by helping people in the same physical space actually connect.",
-  "foundingLocation": { "@type": "Place", "name": "Los Angeles, California" },
-  "founder": { "@type": "Person", "name": "Benji Steely-Boehlke", "jobTitle": "Founder & CEO" },
-  "areaServed": ["Los Angeles", "Washington, D.C.", "New York City", "Boston", "Monadnock Region, New Hampshire"]
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mapchat.social/#org",
+      "name": "MapChat",
+      "alternateName": "MapChat Social",
+      "url": "https://mapchat.social/",
+      "logo": "https://mapchat.social/assets/icon.png",
+      "email": "hello@mapchat.social",
+      "description": "MapChat is a location-based social discovery app built around third places: the bars, restaurants, and nightlife venues where community happens. Its mission is to help end the loneliness epidemic by helping people in the same physical space actually connect.",
+      "disambiguatingDescription": "The Los Angeles company behind the MapChat Social app (App Store ID 6761695226, Google Play com.mapchat.mobile). Not affiliated with other apps named MapChat.",
+      "sameAs": [
+        "https://www.instagram.com/mapchatsocial/",
+        "https://www.tiktok.com/@mapchat",
+        "https://www.linkedin.com/company/mapchatsocial/"
+      ],
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Los Angeles, California"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Benji Steely-Boehlke",
+        "jobTitle": "Founder & CEO"
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "New York City"
+        },
+        {
+          "@type": "Place",
+          "name": "San Francisco Bay Area"
+        },
+        {
+          "@type": "Place",
+          "name": "Los Angeles"
+        },
+        {
+          "@type": "Place",
+          "name": "Dallas-Fort Worth"
+        },
+        {
+          "@type": "Place",
+          "name": "Orlando"
+        },
+        {
+          "@type": "Place",
+          "name": "Boston"
+        },
+        {
+          "@type": "Place",
+          "name": "Washington, D.C."
+        },
+        {
+          "@type": "Place",
+          "name": "Seattle"
+        },
+        {
+          "@type": "Place",
+          "name": "Sarasota and Bradenton"
+        },
+        {
+          "@type": "Place",
+          "name": "Hilton Head and the Lowcountry"
+        },
+        {
+          "@type": "Place",
+          "name": "Savannah"
+        },
+        {
+          "@type": "Place",
+          "name": "Monadnock and Southern New Hampshire"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mapchat.social/#website",
+      "name": "MapChat Social",
+      "alternateName": "MapChat",
+      "url": "https://mapchat.social/",
+      "publisher": {
+        "@id": "https://mapchat.social/#org"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://mapchat.social/#app",
+      "name": "MapChat Social",
+      "alternateName": "MapChat",
+      "operatingSystem": "iOS, Android",
+      "applicationCategory": "SocialNetworkingApplication",
+      "url": "https://mapchat.social/",
+      "installUrl": [
+        "https://apps.apple.com/us/app/mapchat-social/id6761695226",
+        "https://play.google.com/store/apps/details?id=com.mapchat.mobile"
+      ],
+      "sameAs": [
+        "https://apps.apple.com/us/app/mapchat-social/id6761695226",
+        "https://play.google.com/store/apps/details?id=com.mapchat.mobile"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://mapchat.social/#org"
+      },
+      "description": "MapChat Social is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's out, and an easy way to meet people there through waves and games."
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "MapChat Social",
-  "url": "https://mapchat.social"
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is MapChat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MapChat (MapChat Social in the app stores) is a free iPhone and Android app for going out. It shows you what's happening tonight at bars, restaurants and venues near you, who's already there, and an easy way to meet them: wave, or jump into a game together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is MapChat free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Download, find what's happening near you, wave, and play for free. We'll always keep the core experience of getting out and meeting people free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I'm genuinely shy. Is this actually for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Especially for you. MapChat is built around removing the scary parts of going out: you can see who's there before you arrive, a wave does the introduction for you, and the games give the whole room a shared thing to talk about. No cold opening lines, no performing, just easy, low-stakes ways in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it find places and people near me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MapChat uses your location to surface bars, restaurants and events within walking distance, and shows live activity: who's interested, who's checked in, and where it's busy right now. You're only visible in a venue when you choose to check in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe? Who can see me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You're in control. You only appear in a venue room when you check in, chats only open when a wave is mutual, and you can unmatch or hide at any time. We never show your exact live location to strangers, just that you're at a venue, when you choose to be."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the in-venue games?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Think Jackbox, but the players are the real people around you. Imprompto is a prompt-card party game hosted by our mascot Chrys, and everyone in the venue can join from their phone. There's also Crowd Oracle, Pair Play, Emoji Off and Trivia Night, plus card games like Spades and Hearts. On a night in, there's a new daily game to keep your streak going."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which cities is MapChat in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MapChat is live in 12 areas across the US: New York City, the San Francisco Bay Area, Los Angeles, Dallas-Fort Worth, Orlando, Boston and Massachusetts, Washington, D.C. (with Baltimore), Seattle, Sarasota and Bradenton, Hilton Head, Savannah, and the Monadnock region of New Hampshire. That's more than 41,000 bars, restaurants and venues, and we're adding more. See every city."
+      }
+    }
+  ]
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "MapChat Social",
-  "operatingSystem": "iOS, Android",
-  "applicationCategory": "SocialNetworkingApplication",
-  "url": "https://mapchat.social",
-  "installUrl": "https://apps.apple.com/us/app/mapchat-social/id6761695226",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "A social discovery app that maps third places, shows you who is out, and helps people nearby meet in real life."
-}
-</script>
-
 <!-- Fonts: marketing layer = Space Grotesk display + Caveat hand -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -211,6 +353,12 @@ p{line-height:1.5}
 .store .s-top{font-size:10px;letter-spacing:.04em;opacity:.85;font-family:var(--font-sys);text-transform:uppercase}
 .store .s-big{font-size:18px;font-weight:600;line-height:1.1;font-family:var(--font-sys);letter-spacing:-0.01em}
 
+/* ---------- CITIES ---------- */
+.cities-sub{font-family:var(--font-sys);font-size:18px;color:#c9c9cf;max-width:560px;margin-top:22px}
+.cities-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 32px;margin-top:40px}
+.cities-list a{display:block;padding:17px 0;border-bottom:1px solid var(--hair-dark);font-size:19px;font-weight:600;letter-spacing:-.01em;transition:color .2s}
+.cities-list a:hover{color:#7d9bff}
+
 /* ---------- NAV ---------- */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
@@ -263,6 +411,8 @@ p{line-height:1.5}
   border:1px solid var(--hair-dark);background:rgba(255,255,255,.03);border-radius:9999px;padding:8px 15px}
 .hero-cities ion-icon{color:var(--electric-bright);font-size:17px}
 .hero-cities strong{color:#fff;font-weight:600}
+.faq-a a{color:var(--electric);text-decoration:underline}
+.hero-cities a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:34px}
 .hero-rating{display:flex;align-items:center;gap:10px;margin-top:24px;margin-left:104px;color:#bdbdc4;font-family:var(--font-sys);font-size:14px}
 /* hero newsletter signup + add-your-city */
@@ -818,13 +968,14 @@ p{line-height:1.5}
 <nav class="nav" id="nav">
   <div class="wrap nav-inner">
     <a href="#top" class="brand">
-      <img src="assets/icon.png" alt="MapChat butterfly logo" />
+      <img src="assets/icon-96.png" width="34" height="34" alt="MapChat butterfly logo" />
       <span class="name">MapChat</span>
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="#games">Games</a>
+      <a href="#cities">Cities</a>
       <a href="#faq">FAQ</a>
     </div>
     <a href="#get" class="btn btn-primary nav-cta">Get the app</a>
@@ -840,7 +991,7 @@ p{line-height:1.5}
       <h1>Come out <br/>and <span class="play">PLAY.</span></h1>
       <span class="scribble" style="position:static;display:inline-block;margin:16px 0 0;transform:none">no cold DMs · no standing by the bar alone</span>
       <p class="hero-sub">MapChat shows you what's happening around you right now, who's out, where they're going, and an easy way in. Wave to break the ice, let the games do the talking, and turn "I should go out more" into tonight.</p>
-      <p class="hero-cities"><ion-icon name="location"></ion-icon> Now live in <strong>LA</strong>, <strong>DC</strong>, <strong>New York</strong>, <strong>Boston</strong> &amp; <strong>Monadnock</strong></p>
+      <p class="hero-cities"><ion-icon name="location"></ion-icon> <span>Now live in <strong>LA</strong>, <strong>New York</strong>, <strong>DC</strong>, <strong>Dallas</strong>, <strong>the Bay Area</strong> &amp; <a href="#cities">more cities</a></span></p>
 
       <!-- hero mascot cast: desktop = absolute scattered arch overlay; mobile = stacked contained row -->
       <div class="hero-cast" aria-hidden="true">
@@ -877,7 +1028,7 @@ p{line-height:1.5}
       <div class="phone">
         <div class="notch"></div>
         <div class="screen">
-          <img src="assets/hero-home.jpg" class="screen-img" alt="MapChat home screen showing tonight's events and specials near you in Los Angeles" />
+          <img src="assets/hero-home.jpg" width="600" height="1300" fetchpriority="high" class="screen-img" alt="MapChat home screen showing tonight's events and specials near you in Los Angeles" />
         </div>
       </div>
     </div>
@@ -953,7 +1104,7 @@ p{line-height:1.5}
           <div class="phone">
             <div class="notch"></div>
             <div class="screen">
-              <img src="assets/hero-map.jpg" class="screen-img" alt="MapChat live map of events near you" loading="lazy" />
+              <img src="assets/hero-map.jpg" width="600" height="1300" class="screen-img" alt="MapChat live map of events near you" loading="lazy" />
             </div>
           </div>
         </div>
@@ -966,7 +1117,7 @@ p{line-height:1.5}
           <div class="phone">
             <div class="notch"></div>
             <div class="screen">
-              <img src="assets/hero-venue.jpg" class="screen-img" alt="MapChat venue screen showing who's here now at a bar in Studio City" loading="lazy" />
+              <img src="assets/hero-venue.jpg" width="600" height="1300" class="screen-img" alt="MapChat venue screen showing who's here now at a bar in Studio City" loading="lazy" />
             </div>
           </div>
         </div>
@@ -979,7 +1130,7 @@ p{line-height:1.5}
           <div class="phone">
             <div class="notch"></div>
             <div class="screen">
-              <img src="assets/hero-games.jpg" class="screen-img" alt="MapChat Games screen showing party games: Imprompto, Emoji Off and Pair Play" loading="lazy" />
+              <img src="assets/hero-games.jpg" width="600" height="1300" class="screen-img" alt="MapChat Games screen showing party games: Imprompto, Emoji Off and Pair Play" loading="lazy" />
             </div>
           </div>
         </div>
@@ -992,7 +1143,7 @@ p{line-height:1.5}
           <div class="phone">
             <div class="notch"></div>
             <div class="screen">
-              <img src="assets/hero-waves.jpg" class="screen-img" alt="MapChat Social screen showing waves from people nearby" loading="lazy" />
+              <img src="assets/hero-waves.jpg" width="600" height="1300" class="screen-img" alt="MapChat Social screen showing waves from people nearby" loading="lazy" />
             </div>
           </div>
         </div>
@@ -1019,7 +1170,7 @@ p{line-height:1.5}
       <div class="phone">
         <div class="notch"></div>
         <div class="screen">
-          <img src="assets/hero-games.jpg" class="screen-img" alt="MapChat Games screen showing party games: Imprompto, Emoji Off and Pair Play" loading="lazy" />
+          <img src="assets/hero-games.jpg" width="600" height="1300" class="screen-img" alt="MapChat Games screen showing party games: Imprompto, Emoji Off and Pair Play" loading="lazy" />
         </div>
       </div>
     </div>
@@ -1134,7 +1285,7 @@ p{line-height:1.5}
 <section class="section founder" id="story">
   <div class="wrap founder-grid">
     <div class="founder-photo reveal">
-      <img src="assets/founder.jpg" alt="Benji Steely-Boehlke, founder of MapChat" loading="lazy" />
+      <img src="assets/founder.jpg" width="1000" height="1333" alt="Benji Steely-Boehlke, founder of MapChat" loading="lazy" />
       <div class="founder-cap">
         <div class="fc-name">Benji Steely-Boehlke</div>
         <div class="fc-role">Founder, MapChat</div>
@@ -1153,6 +1304,31 @@ p{line-height:1.5}
   </div>
 </section>
 
+<!-- ===================== CITIES (keep in step with data/cities.json; scripts/build_cities.py checks) ===================== -->
+<section class="section cities" id="cities">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker"><span class="dot"></span>Where we're live</span>
+      <h2 class="display" style="margin-top:18px">Find your city.</h2>
+      <p class="cities-sub">41,000+ bars, restaurants and venues on the map, and growing. Pick your city to see which nights are biggest.</p>
+    </div>
+    <ul class="cities-list reveal">
+      <li><a href="/cities/new-york">New York City</a></li>
+      <li><a href="/cities/san-francisco-bay-area">San Francisco Bay Area</a></li>
+      <li><a href="/cities/los-angeles">Los Angeles</a></li>
+      <li><a href="/cities/dallas-fort-worth">Dallas-Fort Worth</a></li>
+      <li><a href="/cities/orlando">Orlando</a></li>
+      <li><a href="/cities/boston">Boston</a></li>
+      <li><a href="/cities/washington-dc">Washington, D.C.</a></li>
+      <li><a href="/cities/seattle">Seattle</a></li>
+      <li><a href="/cities/sarasota">Sarasota and Bradenton</a></li>
+      <li><a href="/cities/hilton-head">Hilton Head and the Lowcountry</a></li>
+      <li><a href="/cities/savannah">Savannah</a></li>
+      <li><a href="/cities/monadnock">Monadnock and Southern New Hampshire</a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ===================== FAQ ===================== -->
 <section class="section faq" id="faq">
   <div class="wrap">
@@ -1161,6 +1337,10 @@ p{line-height:1.5}
       <h2 class="display" style="color:var(--ink)">Before you come out.</h2>
     </div>
     <div id="faqList">
+      <div class="faq-item reveal">
+        <button class="faq-q">What is MapChat? <ion-icon name="add-outline"></ion-icon></button>
+        <div class="faq-a"><p>MapChat (MapChat Social in the app stores) is a free iPhone and Android app for going out. It shows you what's happening tonight at bars, restaurants and venues near you, who's already there, and an easy way to meet them: wave, or jump into a game together.</p></div>
+      </div>
       <div class="faq-item reveal">
         <button class="faq-q">Is MapChat free? <ion-icon name="add-outline"></ion-icon></button>
         <div class="faq-a"><p>Yes. Download, find what's happening near you, wave, and play for free. We'll always keep the core experience of getting out and meeting people free.</p></div>
@@ -1179,11 +1359,11 @@ p{line-height:1.5}
       </div>
       <div class="faq-item reveal">
         <button class="faq-q">What are the in-venue games? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>Think Jackbox, but the players are the real people around you. Our first game, Imprompto, is a prompt-card party game hosted by our mascot Chrys. Everyone in the venue can join from their phone. More games (Crowd Oracle, Pair Play and others) are on the way.</p></div>
+        <div class="faq-a"><p>Think Jackbox, but the players are the real people around you. Imprompto is a prompt-card party game hosted by our mascot Chrys, and everyone in the venue can join from their phone. There's also Crowd Oracle, Pair Play, Emoji Off and Trivia Night, plus card games like Spades and Hearts. On a night in, there's a new daily game to keep your streak going.</p></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q">Which cities is MapChat in? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>MapChat is live right now in <strong>LA</strong>, <strong>DC</strong>, <strong>New York</strong>, <strong>Boston</strong>, and <strong>Monadnock</strong>, on both iOS and Android, and we're lighting up new cities one by one. Download the app to see what's happening near you, and if your area is quiet, your check-ins help bring it to life.</p></div>
+        <div class="faq-a"><p>MapChat is live in 12 areas across the US: New York City, the San Francisco Bay Area, Los Angeles, Dallas-Fort Worth, Orlando, Boston and Massachusetts, Washington, D.C. (with Baltimore), Seattle, Sarasota and Bradenton, Hilton Head, Savannah, and the Monadnock region of New Hampshire. That's more than 41,000 bars, restaurants and venues, and we're adding more. <a href="/cities/">See every city.</a></p></div>
       </div>
     </div>
   </div>
@@ -1233,7 +1413,7 @@ p{line-height:1.5}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="assets/icon.png" alt="MapChat" loading="lazy" />
+        <img src="assets/icon-96.png" width="96" height="96" alt="MapChat" loading="lazy" />
         <p>MapChat is a location-based social-discovery app. Find what's happening nearby, see who's going, wave to break the ice, and play. Come out and play.</p>
       </div>
       <div class="foot-col">
@@ -1241,6 +1421,7 @@ p{line-height:1.5}
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#games">Games</a>
+        <a href="/cities/">Cities</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="foot-col">
