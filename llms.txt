@@ -33,7 +33,7 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 
 ## The data
 
-As of December 2026 MapChat catalogs 41,000+ bars, restaurants and venues in 12 US areas and 1,100+ neighborhoods and towns. Each venue is tagged from a list of 350 tags in 25 categories (games, features, dog rules, music, food and drink, vibe, sports viewing, transport and more), for 810,000+ tagged details in all, about 18 per venue. MapChat also lists 120,000+ events in the next 30 days at 8,700+ venues and 33,000+ specials such as happy hours.
+As of December 2026 MapChat catalogs 41,000+ bars, restaurants and venues in 12 US areas and 1,100+ neighborhoods and towns: 12,000+ bars, breweries, clubs and lounges, 27,000+ restaurants, and the rest music venues, activity venues and coffee shops. Each venue is tagged from a list of 350 tags in 25 categories (games, features, dog rules, music, food and drink, vibe, sports viewing, transport and more), for 810,000+ tagged details in all, about 18 per venue. MapChat also lists 120,000+ events in the next 30 days at 8,700+ venues and 33,000+ specials such as happy hours.
 
 - [MapChat data](https://mapchat.social/data): what is cataloged, the numbers, how it is put together and how to cite it
 - The counts on this site are first party, dated on each page and rounded down, so "300+" means at least 300 are tagged

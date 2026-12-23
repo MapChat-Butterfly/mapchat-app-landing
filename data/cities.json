@@ -2,7 +2,7 @@
   "updated": "2026-12-23",
   "window": "December 23, 2026 to January 22, 2027",
   "total_venues": 41447,
-  "stats": {"tags": 350, "tag_categories": 25, "details": 813570, "tagged_venues": 41021, "median_tags": 18, "events_30d": 123140, "event_venues": 8730, "specials": 33804, "neighborhoods": 1181},
+  "stats": {"tags": 350, "tag_categories": 25, "details": 813570, "tagged_venues": 41021, "median_tags": 18, "events_30d": 123140, "event_venues": 8730, "specials": 33804, "neighborhoods": 1181, "bars": 12346, "restaurants": 27606},
   "cities": [
     {
       "slug": "new-york",
