@@ -1,6 +1,6 @@
 # mapchat.social
 
-The marketing site for MapChat Social. Static files served by GitHub Pages from `main`; a push to `main` is live in about a minute.
+The marketing site for MapChat. Static files served by GitHub Pages from `main`; a push to `main` is live in about a minute.
 
 ## City pages
 
@@ -10,7 +10,11 @@ The marketing site for MapChat Social. Static files served by GitHub Pages from 
 2. Add the city to the list and the structured data in `index.html`, and to `llms.txt`. Update the "12 areas" and "41,000+" wording in `index.html`, `about.html` and `llms.txt` if it changed.
 3. Run `python3 scripts/build_cities.py`. It fails if the home page or `llms.txt` is missing a city.
 
-What the numbers mean: `venues` is venues visible in the app. `nights` is `[venues with that kind of event in the next 30 days, busiest weekday (1 = Monday)]`. `happy_hour` is venues with an active happy hour. `styles` is a plain list, most common first; the tag counts are not published because tagging differs between cities. Only totals are published, not named weekly events, because static listings go stale.
+The same command builds the guides: `/trivia/`, `/karaoke/`, `/live-music/` and `/happy-hour/`, each with a page for every city that has 65 or more venues for it (`scripts/build_guides.py`), plus `/pool-tables` from each city's `pool`, and the written pages in `content/` (`/games`, `/third-places`, `/press`). A page in `content/` starts with a JSON header in an HTML comment (path, title, description, questions) and can use `[[total]]`, `[[areas]]`, `[[month]]` and the other numbers `written()` fills in. Never hand-edit the built `.html` files.
+
+`detail` is, for trivia, karaoke and live music, the venue count for each day (Monday first) and the neighborhoods with the most venues, each as `[name, venues, biggest night or nights (null if too few), usual start (null if under 10 venues list a time)]`. For `hh` a neighborhood is `[name, venues, venues with a Saturday happy hour, usual start, usual end]`. `hh` is the same for happy hours, with the usual start and end.
+
+What the numbers mean: `venues` is venues visible in the app. `nights` is `[venues with that kind of event in the next 30 days, busiest weekday (1 = Monday), or a list of days for a tie]`. `start` is the start time range covering the middle half of venues that list a time, left out under 20 venues. `spots` is the neighborhoods or towns with the most venues, and `pool` is `[venues tagged with a pool table, top spots]`. `happy_hour` is venues with an active happy hour. `styles` is a plain list, most common first; the counts by bar type are not published because that tagging is too loose. Only totals are published, not named weekly events, because static listings go stale.
 
 ## Images
 

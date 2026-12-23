@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the city pages, the /cities/ hub and sitemap.xml from data/cities.json.
+"""Build the city pages, the /cities/ hub, the guides and sitemap.xml from data/cities.json.
 
     python3 scripts/build_cities.py
 
@@ -33,10 +33,21 @@ def join(items):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def day(d, short=False):
+    """1 -> Monday; a tie like [5, 6] -> Friday and Saturday."""
+    names = [DAYS[x][:3] if short else DAYS[x] for x in (d if isinstance(d, list) else [d])]
+    return "/".join(names) if short else join(names)
+
+
 def month(data):
     names = "January February March April May June July August September October November December".split()
     y, m, _ = data["updated"].split("-")
     return f"{names[int(m) - 1]} {y}"
+
+
+def start_at(c, spots):
+    """The 'Good places to start' sentence. Left out where it would send you to the city you asked about."""
+    return f"Good places to start are {join(spots)}. " if len(spots) > 1 and c["short"] not in spots else ""
 
 
 def faqs(c, data):
@@ -51,15 +62,25 @@ def faqs(c, data):
         n, d = nights["Trivia"]
         out.append((
             f"What night is trivia in {c['in_short']}?",
-            f"{DAYS[d]} is the biggest trivia night. MapChat lists trivia at {n} venues in {c['in']}. "
-            f"The app shows which ones are on tonight.",
+            f"{day(d)} {'are the biggest trivia nights' if isinstance(d, list) else 'is the biggest trivia night'}. MapChat lists trivia at {n} venues in {c['in']}. "
+            + (f"The usual start is {c['start']['Trivia']}. " if "Trivia" in c["start"] else "")
+            + "The app shows which ones are on tonight.",
         ))
     if "Karaoke" in nights:
         n, d = nights["Karaoke"]
         out.append((
             f"Where can I find karaoke in {c['in_short']}?",
-            f"MapChat lists karaoke at {n} venues in {c['in']}, and {DAYS[d]} has the most to pick from. "
-            f"The map shows the ones closest to you.",
+            f"MapChat lists karaoke at {n} venues in {c['in']}, and {day(d)} {'have' if isinstance(d, list) else 'has'} the most to pick from. "
+            + start_at(c, c["spots"].get("Karaoke", []))
+            + "The map shows the ones closest to you.",
+        ))
+    if "pool" in c:
+        n, spots = c["pool"]
+        out.append((
+            f"Where can I play pool in {c['in_short']}?",
+            f"MapChat lists {rough(n)} places with a pool table in {c['in']}. "
+            + start_at(c, spots)
+            + "Filter the map for pool tables to see the ones near you.",
         ))
     if c["slug"] == "boston":
         out.append((
@@ -93,7 +114,7 @@ HEAD = """<!DOCTYPE html>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MapChat Social">
+  <meta property="og:site_name" content="MapChat">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
@@ -114,6 +135,7 @@ HEAD = """<!DOCTYPE html>
   <link rel="stylesheet" href="/assets/cities.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/track-store-clicks.js"></script>
+  <script defer src="/assets/today.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -136,9 +158,9 @@ STORES = f"""<div class="page-cta">
 FOOT = """  </main>
   <footer>
     <div class="wrap">
-      <p>MapChat Social is a free app for finding what's happening nearby and meeting the people there. Come out and play.</p>
+      <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/about">About</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>
@@ -172,15 +194,53 @@ def city_page(c, data):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]},
     )
     nights = [(k, *v) for k, v in c["nights"].items() if v[0] >= MIN_NIGHTS]
-    rows = "\n".join(f"          <tr><th scope=\"row\">{esc(k)}</th><td>{n:,}</td><td>{DAYS[d]}</td></tr>"
+    import build_guides as g
+    deeper = {g.KINDS[k][0]: f"/{k}/{c['slug']}" for k in g.KINDS if g.has_page(c, k)}
+    name = lambda k: f"<a href=\"{deeper[k]}\">{esc(k)}</a>" if k in deeper else esc(k)
+    more = [(f"{g.LABELS[k]} in {c['short']}", f"/{k}/{c['slug']}") for k in g.LABELS if g.has_page(c, k)]
+    more_html = "" if not more else f"""      <h3 class="sub">More on {esc(c['in_short'])}</h3>
+      <ul class="links">
+{g.links(more)}
+      </ul>
+"""
+    rows = "\n".join(f"          <tr><th scope=\"row\">{name(k)}</th><td>{n:,}</td><td>{day(d)}</td>"
+                     f"<td>{c['start'].get(k, 'Varies')}</td></tr>"
                      for k, n, d in nights)
     areas = "\n".join(
         f"        <div><h3>{esc(a)}</h3>" + (f"<p>{esc(', '.join(ps))}</p>" if ps else "") + "</div>"
         for a, ps in c["areas"])
     styles = "\n".join(f"        <li>{esc(k[0].upper() + k[1:])}</li>" for k in c["styles"])
+    same = len({tuple(sorted(v)) for v in c["spots"].values()}) == 1  # one line beats the same towns three times
+    spots = "\n".join(f"        <div><h3>{esc(k)}</h3><p>{esc(', '.join(v))}</p></div>"
+                      for k, v in ([("Most of it is in", next(iter(c["spots"].values()), []))] if same else c["spots"].items())
+                      if v)
+    cols = [k for k in ("Trivia", "Karaoke", "Live music") if c["nights"].get(k, [0])[0] >= MIN_NIGHTS]
+    per = {k: c["detail"][k]["days"] for k in cols}
+    if c.get("hh"):
+        per["Happy hour"] = c["hh"]["days"]
+    week = "" if not per else f"""    <section class="wrap">
+      <h2>What's on each night in {esc(c['in_short'])}</h2>
+      <p>How many venues have each thing on, night by night. Weeknights are the easy ones to walk into: trivia and karaoke give you something to do, so nobody minds if you come alone.</p>
+      <table class="nights week">
+          <thead><tr><th scope="col">Night</th>{''.join(f'<th scope="col">{esc(k)}</th>' for k in per)}</tr></thead>
+          <tbody>
+""" + "\n".join(
+        f"          <tr data-day=\"{i + 1}\"><th scope=\"row\">{DAYS[i + 1][:3]}</th>"
+        + "".join(f"<td>{v[i]:,}</td>" for v in per.values()) + "</tr>" for i in range(7)) + f"""
+          </tbody>
+      </table>
+      <p class="source">Venues with at least one listing that night on MapChat from {data['window']}. Happy hour counts venues that run one that day.</p>
+      <p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+      {STORES}
+    </section>
+"""
     questions = "\n".join(f"      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in qa)
     others = "\n".join(f"        <li><a href=\"/cities/{o['slug']}\">{esc(o['short'])}</a></li>"
                        for o in data["cities"] if o is not c)
+    others += """
+        <li><a href="/going-out-alone">Going out alone</a></li>
+        <li><a href="/make-friends">Making friends as an adult</a></li>
+        <li><a href="/safety">Safety and privacy</a></li>"""
     note = f"\n      <p class=\"note\">{esc(c['note'])}</p>" if c.get("note") else ""
     return HEAD.format(title=esc(title), desc=esc(desc), url=url, ld=ld) + f"""    <section class="wrap hero">
       <p class="crumbs"><a href="/">MapChat</a> / <a href="/cities/">Cities</a> / {esc(c['short'])}</p>
@@ -191,15 +251,19 @@ def city_page(c, data):
     </section>
     <section class="wrap">
       <h2>What people go out for, and when</h2>
-      <table>
-          <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th></tr></thead>
+      <table class="nights">
+          <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th><th scope="col">Usual start</th></tr></thead>
           <tbody>
 {rows}
           </tbody>
       </table>
-      <p class="source">Venues with at least one listing on MapChat from {data['window']}. Biggest night is the day with the most venues hosting.</p>
-    </section>
-    <section class="wrap">
+      <p class="source">Venues with at least one listing on MapChat from {data['window']}. Biggest night is the day with the most venues hosting. Usual start covers at least half of the venues that list a time.</p>
+      <h3 class="sub">Good places to look</h3>
+      <div class="areas">
+{spots}
+      </div>
+{more_html}    </section>
+{week}    <section class="wrap">
       <h2>Where to go in {esc(c['in_short'])}</h2>
       <div class="areas">
 {areas}
@@ -214,7 +278,7 @@ def city_page(c, data):
 {questions}
     </section>
     <section class="wrap">
-      <h2>More cities</h2>
+      <h2>More cities and guides</h2>
       <ul class="links">
 {others}
       </ul>
@@ -226,9 +290,9 @@ def city_page(c, data):
 def hub(data):
     url = f"{SITE}/cities/"
     n = len(data["cities"])
-    title = "Cities Where MapChat Is Live | MapChat Social"
+    title = f"MapChat Cities: {n} US Areas and Their Biggest Nights"
     desc = (f"MapChat is live in {n} areas across the US, from New York and Los Angeles to Savannah and Sarasota, "
-            f"with {rough(data['total_venues'])} bars, restaurants and venues on the map.")
+            f"with {rough(data['total_venues'])} venues. See each city's biggest trivia, karaoke and live music night.")
     ld = graph(
         {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
          "dateModified": data["updated"], "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#app"},
@@ -240,6 +304,15 @@ def hub(data):
     cards = "\n".join(
         f"        <li><a href=\"/cities/{c['slug']}\"><b>{esc(c['name'])}</b><span>{rough(c['venues'])} venues</span></a></li>"
         for c in data["cities"])
+    def cell(c, kind):
+        n, d = c["nights"].get(kind, (0, None))
+        return f"{day(d, short=True)} ({max(c['detail'][kind]['days']):,})" if n >= MIN_NIGHTS else "Too few to call"
+
+    kinds = ("Trivia", "Karaoke", "Live music")
+    rows = "\n".join(
+        f"          <tr><th scope=\"row\"><a href=\"/cities/{c['slug']}\">{esc(c['short'])}</a></th>"
+        + "".join(f"<td>{cell(c, k)}</td>" for k in kinds) + "</tr>"
+        for c in data["cities"])
     return HEAD.format(title=esc(title), desc=esc(desc), url=url, ld=ld) + f"""    <section class="wrap hero">
       <p class="crumbs"><a href="/">MapChat</a> / Cities</p>
       <h1>Where MapChat is live</h1>
@@ -250,13 +323,34 @@ def hub(data):
       <p>Don't see your city? <a href="/#get">Tell us where to land next.</a></p>
       {STORES}
     </section>
+    <section class="wrap">
+      <h2>The biggest night for trivia, karaoke and live music</h2>
+      <table class="compare">
+          <thead><tr><th scope="col">City</th><th scope="col">Trivia</th><th scope="col">Karaoke</th><th scope="col">Live music</th></tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+      </table>
+      <p class="source">The day with the most venues hosting, and how many host that night, from listings on MapChat from {data['window']}. The Bay Area is still filling in.</p>
+    </section>
 """ + FOOT
 
 
-def sitemap(data):
+def changed(name):
+    """The day a hand-written page last changed, from git. None outside a checkout."""
+    import subprocess
+    try:
+        return subprocess.run(["git", "log", "-1", "--format=%cs", "--", name], cwd=ROOT, capture_output=True,
+                              text=True, check=True).stdout.strip() or None
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def sitemap(data, more=()):
     day = data["updated"]
     pages = [("/", day), ("/cities/", day)] + [(f"/cities/{c['slug']}", day) for c in data["cities"]]
-    pages += [("/about", day), ("/privacy-policy", None), ("/tos", None)]
+    pages += [(p, day) for p in more]
+    pages += [("/about", day), ("/privacy-policy", changed("privacy-policy.html")), ("/tos", changed("tos.html"))]
     body = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n" + (f"    <lastmod>{d}</lastmod>\n" if d else "") + "  </url>\n"
                    for p, d in pages)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -274,6 +368,10 @@ def check(data):
             bad.append(f"index.html structured data does not name {c['name']}")
         if f"/cities/{c['slug']})" not in llms:
             bad.append(f"llms.txt does not list {c['slug']}")
+    for folder in ("cities", "trivia", "karaoke", "live-music", "happy-hour", "content"):
+        for f in (ROOT / folder).glob("*.html"):
+            if "\u2014" in f.read_text(encoding="utf-8"):
+                bad.append(f"{f.relative_to(ROOT)} has an em dash")
     return bad
 
 
@@ -287,8 +385,10 @@ def main():
     for c in data["cities"]:
         (out / f"{c['slug']}.html").write_text(city_page(c, data), encoding="utf-8")
     (out / "index.html").write_text(hub(data), encoding="utf-8")
-    (ROOT / "sitemap.xml").write_text(sitemap(data), encoding="utf-8")
-    print(f"Built {len(data['cities'])} city pages, the hub and sitemap.xml")
+    import build_guides
+    more = build_guides.build(data)
+    (ROOT / "sitemap.xml").write_text(sitemap(data, more), encoding="utf-8")
+    print(f"Built {len(data['cities'])} city pages, the hub, {len(more)} guide pages and sitemap.xml")
     problems = check(data)
     for p in problems:
         print("PROBLEM:", p)

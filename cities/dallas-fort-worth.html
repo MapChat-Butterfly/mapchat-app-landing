@@ -11,7 +11,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MapChat Social">
+  <meta property="og:site_name" content="MapChat">
   <meta property="og:title" content="Dallas-Fort Worth Trivia, Karaoke and Live Music Nights | MapChat">
   <meta property="og:description" content="The biggest nights for trivia, karaoke and live music in Dallas-Fort Worth, from the 5,000+ bars, restaurants and venues on MapChat. Free app.">
   <meta property="og:url" content="https://mapchat.social/cities/dallas-fort-worth">
@@ -86,7 +86,7 @@
           "name": "What night is trivia in Dallas-Fort Worth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tuesday is the biggest trivia night. MapChat lists trivia at 251 venues in Dallas-Fort Worth. The app shows which ones are on tonight."
+            "text": "Tuesday is the biggest trivia night. MapChat lists trivia at 251 venues in Dallas-Fort Worth. The usual start is 7 to 7:30 PM. The app shows which ones are on tonight."
           }
         },
         {
@@ -94,7 +94,15 @@
           "name": "Where can I find karaoke in Dallas-Fort Worth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MapChat lists karaoke at 397 venues in Dallas-Fort Worth, and Friday has the most to pick from. The map shows the ones closest to you."
+            "text": "MapChat lists karaoke at 397 venues in Dallas-Fort Worth, and Friday has the most to pick from. Good places to start are Plano, Richardson and Grand Prairie. The map shows the ones closest to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I play pool in Dallas-Fort Worth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MapChat lists 400+ places with a pool table in Dallas-Fort Worth. Good places to start are Arlington, Denton and Plano. Filter the map for pool tables to see the ones near you."
           }
         },
         {
@@ -124,6 +132,7 @@
   <link rel="stylesheet" href="/assets/cities.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/track-store-clicks.js"></script>
+  <script defer src="/assets/today.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -148,20 +157,55 @@
     </section>
     <section class="wrap">
       <h2>What people go out for, and when</h2>
-      <table>
-          <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th></tr></thead>
+      <table class="nights">
+          <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th><th scope="col">Usual start</th></tr></thead>
           <tbody>
-          <tr><th scope="row">Live music</th><td>590</td><td>Saturday</td></tr>
-          <tr><th scope="row">Karaoke</th><td>397</td><td>Friday</td></tr>
-          <tr><th scope="row">Trivia</th><td>251</td><td>Tuesday</td></tr>
-          <tr><th scope="row">DJ nights</th><td>185</td><td>Saturday</td></tr>
-          <tr><th scope="row">Bingo</th><td>150</td><td>Wednesday</td></tr>
-          <tr><th scope="row">Open mic</th><td>67</td><td>Wednesday</td></tr>
-          <tr><th scope="row">Comedy</th><td>26</td><td>Thursday</td></tr>
-          <tr><th scope="row">Drag</th><td>17</td><td>Sunday</td></tr>
+          <tr><th scope="row"><a href="/live-music/dallas-fort-worth">Live music</a></th><td>590</td><td>Saturday</td><td>6:30 to 9 PM</td></tr>
+          <tr><th scope="row"><a href="/karaoke/dallas-fort-worth">Karaoke</a></th><td>397</td><td>Friday</td><td>8 to 9 PM</td></tr>
+          <tr><th scope="row"><a href="/trivia/dallas-fort-worth">Trivia</a></th><td>251</td><td>Tuesday</td><td>7 to 7:30 PM</td></tr>
+          <tr><th scope="row">DJ nights</th><td>184</td><td>Saturday</td><td>7:30 to 10 PM</td></tr>
+          <tr><th scope="row">Bingo</th><td>150</td><td>Wednesday</td><td>7 PM</td></tr>
+          <tr><th scope="row">Open mic</th><td>67</td><td>Wednesday</td><td>6 to 8 PM</td></tr>
+          <tr><th scope="row">Comedy</th><td>26</td><td>Thursday</td><td>7 to 8 PM</td></tr>
+          <tr><th scope="row">Drag</th><td>17</td><td>Sunday</td><td>Varies</td></tr>
           </tbody>
       </table>
-      <p class="source">Venues with at least one listing on MapChat from December 23, 2026 to January 22, 2027. Biggest night is the day with the most venues hosting.</p>
+      <p class="source">Venues with at least one listing on MapChat from December 23, 2026 to January 22, 2027. Biggest night is the day with the most venues hosting. Usual start covers at least half of the venues that list a time.</p>
+      <h3 class="sub">Good places to look</h3>
+      <div class="areas">
+        <div><h3>Live music</h3><p>Plano, Deep Ellum, Addison</p></div>
+        <div><h3>Karaoke</h3><p>Plano, Richardson, Grand Prairie</p></div>
+        <div><h3>Trivia</h3><p>Addison, Lower Greenville, Frisco</p></div>
+      </div>
+      <h3 class="sub">More on Dallas-Fort Worth</h3>
+      <ul class="links">
+        <li><a href="/trivia/dallas-fort-worth">Trivia in Dallas-Fort Worth</a></li>
+        <li><a href="/karaoke/dallas-fort-worth">Karaoke in Dallas-Fort Worth</a></li>
+        <li><a href="/live-music/dallas-fort-worth">Live music in Dallas-Fort Worth</a></li>
+        <li><a href="/happy-hour/dallas-fort-worth">Happy hour in Dallas-Fort Worth</a></li>
+      </ul>
+    </section>
+    <section class="wrap">
+      <h2>What's on each night in Dallas-Fort Worth</h2>
+      <p>How many venues have each thing on, night by night. Weeknights are the easy ones to walk into: trivia and karaoke give you something to do, so nobody minds if you come alone.</p>
+      <table class="nights week">
+          <thead><tr><th scope="col">Night</th><th scope="col">Trivia</th><th scope="col">Karaoke</th><th scope="col">Live music</th><th scope="col">Happy hour</th></tr></thead>
+          <tbody>
+          <tr data-day="1"><th scope="row">Mon</th><td>21</td><td>32</td><td>39</td><td>1,619</td></tr>
+          <tr data-day="2"><th scope="row">Tue</th><td>103</td><td>58</td><td>66</td><td>1,740</td></tr>
+          <tr data-day="3"><th scope="row">Wed</th><td>70</td><td>107</td><td>116</td><td>1,784</td></tr>
+          <tr data-day="4"><th scope="row">Thu</th><td>66</td><td>128</td><td>183</td><td>1,795</td></tr>
+          <tr data-day="5"><th scope="row">Fri</th><td>14</td><td>137</td><td>365</td><td>1,647</td></tr>
+          <tr data-day="6"><th scope="row">Sat</th><td>5</td><td>131</td><td>392</td><td>423</td></tr>
+          <tr data-day="7"><th scope="row">Sun</th><td>7</td><td>56</td><td>109</td><td>481</td></tr>
+          </tbody>
+      </table>
+      <p class="source">Venues with at least one listing that night on MapChat from December 23, 2026 to January 22, 2027. Happy hour counts venues that run one that day.</p>
+      <p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+      <div class="page-cta">
+        <a class="btn primary" href="https://apps.apple.com/us/app/mapchat-social/id6761695226" target="_blank" rel="noopener noreferrer">Get it for iPhone</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.mapchat.mobile" target="_blank" rel="noopener noreferrer">Get it for Android</a>
+      </div>
     </section>
     <section class="wrap">
       <h2>Where to go in Dallas-Fort Worth</h2>
@@ -186,16 +230,18 @@
       <h3>Is MapChat in Dallas-Fort Worth?</h3>
       <p>Yes. MapChat is live in Dallas-Fort Worth on iPhone and Android, with 5,000+ bars, restaurants and other venues on the map as of December 2026. The app is free.</p>
       <h3>What night is trivia in Dallas-Fort Worth?</h3>
-      <p>Tuesday is the biggest trivia night. MapChat lists trivia at 251 venues in Dallas-Fort Worth. The app shows which ones are on tonight.</p>
+      <p>Tuesday is the biggest trivia night. MapChat lists trivia at 251 venues in Dallas-Fort Worth. The usual start is 7 to 7:30 PM. The app shows which ones are on tonight.</p>
       <h3>Where can I find karaoke in Dallas-Fort Worth?</h3>
-      <p>MapChat lists karaoke at 397 venues in Dallas-Fort Worth, and Friday has the most to pick from. The map shows the ones closest to you.</p>
+      <p>MapChat lists karaoke at 397 venues in Dallas-Fort Worth, and Friday has the most to pick from. Good places to start are Plano, Richardson and Grand Prairie. The map shows the ones closest to you.</p>
+      <h3>Where can I play pool in Dallas-Fort Worth?</h3>
+      <p>MapChat lists 400+ places with a pool table in Dallas-Fort Worth. Good places to start are Arlington, Denton and Plano. Filter the map for pool tables to see the ones near you.</p>
       <h3>How do I find happy hour in Dallas-Fort Worth?</h3>
       <p>MapChat lists happy hours at 1,900+ venues in Dallas-Fort Worth, with the days and times they run, so you can see what is on near you right now.</p>
       <h3>Which parts of Dallas-Fort Worth does MapChat cover?</h3>
       <p>MapChat covers Uptown, Lower Greenville, Deep Ellum, Bishop Arts, Oak Lawn, Design District, West 7th, Near Southside, Stockyards, Downtown Fort Worth, Plano, Frisco, McKinney and Denton, among others.</p>
     </section>
     <section class="wrap">
-      <h2>More cities</h2>
+      <h2>More cities and guides</h2>
       <ul class="links">
         <li><a href="/cities/new-york">New York</a></li>
         <li><a href="/cities/san-francisco-bay-area">Bay Area</a></li>
@@ -208,15 +254,18 @@
         <li><a href="/cities/hilton-head">Hilton Head</a></li>
         <li><a href="/cities/savannah">Savannah</a></li>
         <li><a href="/cities/monadnock">Monadnock</a></li>
+        <li><a href="/going-out-alone">Going out alone</a></li>
+        <li><a href="/make-friends">Making friends as an adult</a></li>
+        <li><a href="/safety">Safety and privacy</a></li>
       </ul>
       <p class="source">Page updated December 2026.</p>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <p>MapChat Social is a free app for finding what's happening nearby and meeting the people there. Come out and play.</p>
+      <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/about">About</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>

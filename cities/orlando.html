@@ -11,7 +11,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MapChat Social">
+  <meta property="og:site_name" content="MapChat">
   <meta property="og:title" content="Orlando Trivia, Karaoke and Live Music Nights | MapChat">
   <meta property="og:description" content="The biggest nights for trivia, karaoke and live music in Orlando, from the 2,400+ bars, restaurants and venues on MapChat. Free app.">
   <meta property="og:url" content="https://mapchat.social/cities/orlando">
@@ -86,7 +86,7 @@
           "name": "What night is trivia in Orlando?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tuesday is the biggest trivia night. MapChat lists trivia at 137 venues in Orlando. The app shows which ones are on tonight."
+            "text": "Tuesday is the biggest trivia night. MapChat lists trivia at 137 venues in Orlando. The usual start is 7 PM. The app shows which ones are on tonight."
           }
         },
         {
@@ -94,7 +94,15 @@
           "name": "Where can I find karaoke in Orlando?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MapChat lists karaoke at 114 venues in Orlando, and Friday has the most to pick from. The map shows the ones closest to you."
+            "text": "MapChat lists karaoke at 114 venues in Orlando, and Friday has the most to pick from. Good places to start are Kissimmee, I-Drive and South Orlando. The map shows the ones closest to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I play pool in Orlando?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MapChat lists 150+ places with a pool table in Orlando. Good places to start are Sanford, Kissimmee and I-Drive. Filter the map for pool tables to see the ones near you."
           }
         },
         {
@@ -124,6 +132,7 @@
   <link rel="stylesheet" href="/assets/cities.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/track-store-clicks.js"></script>
+  <script defer src="/assets/today.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -148,18 +157,53 @@
     </section>
     <section class="wrap">
       <h2>What people go out for, and when</h2>
-      <table>
-          <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th></tr></thead>
+      <table class="nights">
+          <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th><th scope="col">Usual start</th></tr></thead>
           <tbody>
-          <tr><th scope="row">Live music</th><td>233</td><td>Saturday</td></tr>
-          <tr><th scope="row">Trivia</th><td>137</td><td>Tuesday</td></tr>
-          <tr><th scope="row">Karaoke</th><td>114</td><td>Friday</td></tr>
-          <tr><th scope="row">Bingo</th><td>78</td><td>Wednesday</td></tr>
-          <tr><th scope="row">Open mic</th><td>29</td><td>Monday</td></tr>
-          <tr><th scope="row">DJ nights</th><td>19</td><td>Thursday</td></tr>
+          <tr><th scope="row"><a href="/live-music/orlando">Live music</a></th><td>233</td><td>Saturday</td><td>6 to 9 PM</td></tr>
+          <tr><th scope="row"><a href="/trivia/orlando">Trivia</a></th><td>137</td><td>Tuesday</td><td>7 PM</td></tr>
+          <tr><th scope="row"><a href="/karaoke/orlando">Karaoke</a></th><td>114</td><td>Friday</td><td>8 to 9 PM</td></tr>
+          <tr><th scope="row">Bingo</th><td>78</td><td>Wednesday</td><td>6:30 to 7 PM</td></tr>
+          <tr><th scope="row">Open mic</th><td>29</td><td>Monday and Tuesday</td><td>7 to 8 PM</td></tr>
+          <tr><th scope="row">DJ nights</th><td>19</td><td>Thursday</td><td>Varies</td></tr>
           </tbody>
       </table>
-      <p class="source">Venues with at least one listing on MapChat from December 23, 2026 to January 22, 2027. Biggest night is the day with the most venues hosting.</p>
+      <p class="source">Venues with at least one listing on MapChat from December 23, 2026 to January 22, 2027. Biggest night is the day with the most venues hosting. Usual start covers at least half of the venues that list a time.</p>
+      <h3 class="sub">Good places to look</h3>
+      <div class="areas">
+        <div><h3>Live music</h3><p>I-Drive, Kissimmee, Winter Park</p></div>
+        <div><h3>Trivia</h3><p>Downtown Orlando, Mills 50, Sanford</p></div>
+        <div><h3>Karaoke</h3><p>Kissimmee, I-Drive, South Orlando</p></div>
+      </div>
+      <h3 class="sub">More on Orlando</h3>
+      <ul class="links">
+        <li><a href="/trivia/orlando">Trivia in Orlando</a></li>
+        <li><a href="/karaoke/orlando">Karaoke in Orlando</a></li>
+        <li><a href="/live-music/orlando">Live music in Orlando</a></li>
+        <li><a href="/happy-hour/orlando">Happy hour in Orlando</a></li>
+      </ul>
+    </section>
+    <section class="wrap">
+      <h2>What's on each night in Orlando</h2>
+      <p>How many venues have each thing on, night by night. Weeknights are the easy ones to walk into: trivia and karaoke give you something to do, so nobody minds if you come alone.</p>
+      <table class="nights week">
+          <thead><tr><th scope="col">Night</th><th scope="col">Trivia</th><th scope="col">Karaoke</th><th scope="col">Live music</th><th scope="col">Happy hour</th></tr></thead>
+          <tbody>
+          <tr data-day="1"><th scope="row">Mon</th><td>17</td><td>11</td><td>18</td><td>605</td></tr>
+          <tr data-day="2"><th scope="row">Tue</th><td>53</td><td>18</td><td>26</td><td>640</td></tr>
+          <tr data-day="3"><th scope="row">Wed</th><td>41</td><td>30</td><td>49</td><td>651</td></tr>
+          <tr data-day="4"><th scope="row">Thu</th><td>37</td><td>34</td><td>77</td><td>652</td></tr>
+          <tr data-day="5"><th scope="row">Fri</th><td>6</td><td>42</td><td>142</td><td>612</td></tr>
+          <tr data-day="6"><th scope="row">Sat</th><td>3</td><td>30</td><td>147</td><td>234</td></tr>
+          <tr data-day="7"><th scope="row">Sun</th><td>3</td><td>11</td><td>58</td><td>221</td></tr>
+          </tbody>
+      </table>
+      <p class="source">Venues with at least one listing that night on MapChat from December 23, 2026 to January 22, 2027. Happy hour counts venues that run one that day.</p>
+      <p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+      <div class="page-cta">
+        <a class="btn primary" href="https://apps.apple.com/us/app/mapchat-social/id6761695226" target="_blank" rel="noopener noreferrer">Get it for iPhone</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.mapchat.mobile" target="_blank" rel="noopener noreferrer">Get it for Android</a>
+      </div>
     </section>
     <section class="wrap">
       <h2>Where to go in Orlando</h2>
@@ -184,16 +228,18 @@
       <h3>Is MapChat in Orlando?</h3>
       <p>Yes. MapChat is live in Orlando on iPhone and Android, with 2,400+ bars, restaurants and other venues on the map as of December 2026. The app is free.</p>
       <h3>What night is trivia in Orlando?</h3>
-      <p>Tuesday is the biggest trivia night. MapChat lists trivia at 137 venues in Orlando. The app shows which ones are on tonight.</p>
+      <p>Tuesday is the biggest trivia night. MapChat lists trivia at 137 venues in Orlando. The usual start is 7 PM. The app shows which ones are on tonight.</p>
       <h3>Where can I find karaoke in Orlando?</h3>
-      <p>MapChat lists karaoke at 114 venues in Orlando, and Friday has the most to pick from. The map shows the ones closest to you.</p>
+      <p>MapChat lists karaoke at 114 venues in Orlando, and Friday has the most to pick from. Good places to start are Kissimmee, I-Drive and South Orlando. The map shows the ones closest to you.</p>
+      <h3>Where can I play pool in Orlando?</h3>
+      <p>MapChat lists 150+ places with a pool table in Orlando. Good places to start are Sanford, Kissimmee and I-Drive. Filter the map for pool tables to see the ones near you.</p>
       <h3>How do I find happy hour in Orlando?</h3>
       <p>MapChat lists happy hours at 700+ venues in Orlando, with the days and times they run, so you can see what is on near you right now.</p>
       <h3>Which parts of Orlando does MapChat cover?</h3>
       <p>MapChat covers Downtown Orlando, Mills 50, Audubon Park, College Park, SODO, International Drive, Kissimmee, Dr. Phillips, Hunter&#x27;s Creek, Winter Park, Sanford, Lake Mary, Altamonte Springs and Oviedo, among others.</p>
     </section>
     <section class="wrap">
-      <h2>More cities</h2>
+      <h2>More cities and guides</h2>
       <ul class="links">
         <li><a href="/cities/new-york">New York</a></li>
         <li><a href="/cities/san-francisco-bay-area">Bay Area</a></li>
@@ -206,15 +252,18 @@
         <li><a href="/cities/hilton-head">Hilton Head</a></li>
         <li><a href="/cities/savannah">Savannah</a></li>
         <li><a href="/cities/monadnock">Monadnock</a></li>
+        <li><a href="/going-out-alone">Going out alone</a></li>
+        <li><a href="/make-friends">Making friends as an adult</a></li>
+        <li><a href="/safety">Safety and privacy</a></li>
       </ul>
       <p class="source">Page updated December 2026.</p>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <p>MapChat Social is a free app for finding what's happening nearby and meeting the people there. Come out and play.</p>
+      <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/about">About</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>

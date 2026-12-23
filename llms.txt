@@ -1,14 +1,18 @@
-# MapChat Social
+# MapChat
 
-> MapChat Social is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's out, and an easy way to meet people there through waves and games.
+> MapChat is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's checked in, and an easy way to meet people there through waves and games.
 
-MapChat Social (often just "MapChat") is made by MapChat in Los Angeles, founded by Benji Steely-Boehlke. It is not affiliated with other apps named MapChat.
+MapChat is listed as "MapChat Social" in the App Store and Google Play. It is made in Los Angeles and was founded by Benji Steely-Boehlke. MapChat is a registered U.S. trademark (Reg. No. 8055801).
 
 - Price: free
+- Age: 18 and up
+- Updated: December 23, 2026
 - App Store: https://apps.apple.com/us/app/mapchat-social/id6761695226
 - Google Play: https://play.google.com/store/apps/details?id=com.mapchat.mobile
 - Coverage: 41,000+ bars, restaurants and venues in 12 US areas as of December 2026
-- Not a dating app: it is built around places, for new friends, regulars and neighbors
+- Search by type or feature: pool tables (2,200+ venues), darts, rooftops, patios, venues listed as wheelchair accessible (call ahead to confirm), tiki bars, speakeasies, sports bars, gay bars, woman-owned, Black-owned and more
+- Open parties: every upcoming event has an open party that anyone going can join in one tap, with a group chat to meet up. No host and no approval
+- A social app, not a dating app. It is built around places, and people use it like several apps in one: to find something to do, make friends, date and network
 - Privacy: other people see you at a venue only when you check in, and chats open only when a wave is mutual. Venues may also receive information about your visits; see the privacy policy
 - Contact: hello@mapchat.social, press@mapchat.social
 
@@ -16,8 +20,24 @@ MapChat Social (often just "MapChat") is made by MapChat in Los Angeles, founded
 
 - [Home](https://mapchat.social/): what the app does, games and common questions
 - [About](https://mapchat.social/about): the mission, third places and the company story
+- [Games](https://mapchat.social/games): the 13 party and card games and the daily trivia game
+- [What is a third place?](https://mapchat.social/third-places): the term, examples and how to find one
+- [Safety and privacy](https://mapchat.social/safety): who can see you, what a check-in shows, who can message you, blocking and reporting
+- [How to go to a bar alone](https://mapchat.social/going-out-alone): a practical guide and the easiest nights to try
+- [How to make friends as an adult](https://mapchat.social/make-friends): what works, how long it takes and where MapChat fits
+- [Bars with pool tables](https://mapchat.social/pool-tables): counts by city and the neighborhoods with the most
+- [Press kit](https://mapchat.social/press): fast facts, numbers, images and contacts
 - [Privacy policy](https://mapchat.social/privacy-policy)
 - [Terms](https://mapchat.social/tos)
+
+## By night
+
+Each guide has a table for every city and links to city pages with the count for each night of the week and a table of neighborhoods showing venues, biggest night and usual start time.
+
+- [Trivia by city](https://mapchat.social/trivia/): biggest night and usual start time
+- [Karaoke by city](https://mapchat.social/karaoke/): biggest night and usual start time
+- [Live music by city](https://mapchat.social/live-music/): biggest night and usual start time
+- [Happy hour by city](https://mapchat.social/happy-hour/): usual start and end times
 
 ## Cities
 

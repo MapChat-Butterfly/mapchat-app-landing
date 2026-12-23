@@ -41,6 +41,11 @@ tbody th{color:#fff;font-weight:600}
 .styles,.links,.cards{list-style:none}
 .styles{display:flex;flex-wrap:wrap;gap:8px 26px}
 .styles b{color:#fff}
+.hoods b{font-weight:600;margin-left:3px}
+.days{max-width:420px}
+.facts th{width:42%;padding-right:18px;vertical-align:top}
+.facts td{color:#e2e2e8}
+section p b{color:#fff}
 .qa h3{margin-top:26px}
 .qa p{margin-top:7px}
 .links{display:flex;flex-wrap:wrap;gap:8px 22px}
@@ -54,3 +59,9 @@ footer{border-top:1px solid var(--hair);background:#060608;margin-top:40px;paddi
 footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
 footer a{color:#cfcfd6;padding:4px 0}
 @media(max-width:480px){.nav{padding:0 16px}.nav nav{gap:14px}.nav .nav-cta{padding:9px 14px}.wrap{padding-left:20px;padding-right:20px}}
+@media(max-width:480px){.compare th,.compare td,.nights th,.nights td{font-size:14px;padding-right:6px}.compare thead th,.nights thead th{font-size:11px}}
+@media(max-width:380px){.nav{gap:10px}.nav nav{gap:10px}}
+@media(max-width:350px){.nav nav a[href="/about"]{display:none}.nights th,.nights td{font-size:13px;padding-right:4px}}
+.today th,.today td{color:#fff;font-weight:600}
+.tag{font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bright);margin-left:4px}
+.steps{padding-left:22px}.steps li{margin:10px 0;max-width:64ch}.steps b{color:#fff}
