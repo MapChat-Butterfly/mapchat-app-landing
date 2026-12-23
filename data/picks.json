@@ -16,10 +16,10 @@
    "new-york": [["Soccer Tavern", "Sunset Park"], ["The Wolfhound", "Astoria"]]
   },
   "dog-friendly": {
-   "san-francisco-bay-area": [["Barebottle Brewing Company", "Bernal Heights"], ["Temescal Brewing", "Temescal, Oakland"], ["Rossotti's Alpine Inn", "Portola Valley"]],
+   "san-francisco-bay-area": [["Barebottle Brewing Company", "Bernal Heights"], ["Temescal Brewing", "Temescal, Oakland"], ["Alpine Inn", "Portola Valley"]],
    "dallas-fort-worth": [["Truck Yard", "Lower Greenville"], ["Oak St. Drafthouse & Cocktail Parlor", "Denton"], ["Turning Point Beer", "Bedford"]],
    "washington-dc": [["Virtue Feed & Grain", "Old Town Alexandria"]],
-   "los-angeles": [["The Pub at Golden Road", "Atwater Village"], ["Blue Dog Beer Tavern", "Sherman Oaks"], ["Highland Park Brewery", "Chinatown"]],
+   "los-angeles": [["The Pub at Golden Road", "Atwater Village"], ["Blue Dog Beer Tavern", "Sherman Oaks"], ["Highland Park Brewery", "Chinatown taproom"]],
    "new-york": [["KCBC", "Bushwick"]]
   },
   "pool": {
@@ -35,10 +35,9 @@
    "washington-dc": [["Jack Rose Dining Saloon", "Adams Morgan"], ["Red Derby", "Columbia Heights"]]
   },
   "board-games": {
-   "boston": [["Samuel Adams Boston Brewery", "Jamaica Plain"]],
    "washington-dc": [["Board Room", "Dupont Circle"]],
    "los-angeles": [["Three Weavers Brewing Company", "Inglewood"]],
-   "new-york": [["Boobie Trap", "Bushwick"], ["Treadwell Park", "Upper East Side"]]
+   "new-york": [["Boobie Trap", "Bushwick"]]
   }
  }
 }
