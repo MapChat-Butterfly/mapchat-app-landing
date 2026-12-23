@@ -91,14 +91,6 @@
         },
         {
           "@type": "Question",
-          "name": "Where are the most happy hours in Savannah?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Savannah, Pooler and Tybee Island have the most venues with a happy hour on MapChat."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "How do I find a happy hour near me right now?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -116,6 +108,7 @@
   <link rel="stylesheet" href="/assets/cities.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/track-store-clicks.js"></script>
+  <script defer src="/assets/today.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -143,25 +136,16 @@
       <table class="days">
           <thead><tr><th scope="col">Day</th><th scope="col">Venues</th></tr></thead>
           <tbody>
-          <tr><th scope="row">Monday</th><td>115</td></tr>
-          <tr><th scope="row">Tuesday</th><td>124</td></tr>
-          <tr><th scope="row">Wednesday</th><td>124</td></tr>
-          <tr><th scope="row">Thursday</th><td>123</td></tr>
-          <tr><th scope="row">Friday</th><td>112</td></tr>
-          <tr><th scope="row">Saturday</th><td>53</td></tr>
-          <tr><th scope="row">Sunday</th><td>44</td></tr>
+          <tr data-day="1"><th scope="row">Monday</th><td>115</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td>124</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>124</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>123</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>112</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>53</td></tr>
+          <tr data-day="7"><th scope="row">Sunday</th><td>44</td></tr>
           </tbody>
       </table>
       <p class="source">Venues with an active happy hour on MapChat as of December 2026, by the days it runs. Usual hours cover at least half of the venues that list a time.</p>
-    </section>
-    <section class="wrap">
-      <h2>Where to find happy hour in Savannah</h2>
-      <p>The neighborhoods and towns with the most venues running a happy hour.</p>
-      <ul class="styles hoods">
-        <li>Savannah <b>111</b></li>
-        <li>Pooler <b>17</b></li>
-        <li>Tybee Island <b>6</b></li>
-      </ul>
     </section>
     <section class="wrap qa">
       <h2>Good questions</h2>
@@ -169,14 +153,13 @@
       <p>The usual start is 3 to 4 PM and the usual end is 6 to 7 PM. That covers at least half of the 143 venues in Savannah with a happy hour on MapChat.</p>
       <h3>Is there happy hour on weekends in Savannah?</h3>
       <p>At some places. Of the 143 venues with a happy hour on MapChat, 53 run one on Saturday and 44 on Sunday. Tuesday and Wednesday have the most, with 124.</p>
-      <h3>Where are the most happy hours in Savannah?</h3>
-      <p>Savannah, Pooler and Tybee Island have the most venues with a happy hour on MapChat.</p>
       <h3>How do I find a happy hour near me right now?</h3>
       <p>Open MapChat. It lists happy hours near you with the days and times they run, so you can see what is on right now. The app is free on iPhone and Android.</p>
     </section>
     <section class="wrap">
       <h2>More in Savannah</h2>
       <ul class="links">
+        <li><a href="/live-music/savannah">Live music in Savannah</a></li>
         <li><a href="/cities/savannah">All of Savannah</a></li>
       </ul>
       <h3 class="sub">Happy hour in other cities</h3>
@@ -198,7 +181,7 @@
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/games">Games</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>

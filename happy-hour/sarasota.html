@@ -94,7 +94,7 @@
           "name": "Where are the most happy hours in Sarasota?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sarasota, Bradenton and Venice have the most venues with a happy hour on MapChat."
+            "text": "Sarasota, Bradenton and Venice have the most venues with a happy hour on MapChat. Sarasota has 200, and 123 of them run one on Saturday."
           }
         },
         {
@@ -116,6 +116,7 @@
   <link rel="stylesheet" href="/assets/cities.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/track-store-clicks.js"></script>
+  <script defer src="/assets/today.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -143,30 +144,37 @@
       <table class="days">
           <thead><tr><th scope="col">Day</th><th scope="col">Venues</th></tr></thead>
           <tbody>
-          <tr><th scope="row">Monday</th><td>353</td></tr>
-          <tr><th scope="row">Tuesday</th><td>379</td></tr>
-          <tr><th scope="row">Wednesday</th><td>391</td></tr>
-          <tr><th scope="row">Thursday</th><td>392</td></tr>
-          <tr><th scope="row">Friday</th><td>376</td></tr>
-          <tr><th scope="row">Saturday</th><td>270</td></tr>
-          <tr><th scope="row">Sunday</th><td>242</td></tr>
+          <tr data-day="1"><th scope="row">Monday</th><td>353</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td>379</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>391</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>392</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>376</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>270</td></tr>
+          <tr data-day="7"><th scope="row">Sunday</th><td>242</td></tr>
           </tbody>
       </table>
       <p class="source">Venues with an active happy hour on MapChat as of December 2026, by the days it runs. Usual hours cover at least half of the venues that list a time.</p>
     </section>
     <section class="wrap">
-      <h2>Where to find happy hour in Sarasota</h2>
-      <p>The neighborhoods and towns with the most venues running a happy hour.</p>
-      <ul class="styles hoods">
-        <li>Sarasota <b>200</b></li>
-        <li>Bradenton <b>75</b></li>
-        <li>Venice <b>46</b></li>
-        <li>Englewood <b>17</b></li>
-        <li>Lakewood Ranch <b>13</b></li>
-        <li>Bradenton Beach <b>12</b></li>
-        <li>Longboat Key <b>10</b></li>
-        <li>North Port <b>9</b></li>
-      </ul>
+      <h2>Happy hour in Sarasota by neighborhood</h2>
+      <p>The neighborhoods and towns with the most venues running a happy hour, how many also run one on Saturday, and the usual hours.</p>
+      <table class="nights">
+          <thead><tr><th scope="col">Area</th><th scope="col">Venues</th><th scope="col">On Saturday</th><th scope="col">Usual hours</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Sarasota</th><td>200</td><td>123</td><td>2 to 4 PM until 6 to 6:30 PM</td></tr>
+          <tr><th scope="row">Bradenton</th><td>75</td><td>52</td><td>2 to 3 PM until 6 to 6:30 PM</td></tr>
+          <tr><th scope="row">Venice</th><td>46</td><td>32</td><td>2 to 4 PM until 6 PM</td></tr>
+          <tr><th scope="row">Englewood</th><td>17</td><td>8</td><td>Varies</td></tr>
+          <tr><th scope="row">Lakewood Ranch</th><td>13</td><td>6</td><td>3 PM until 6 to 7 PM</td></tr>
+          <tr><th scope="row">Bradenton Beach</th><td>12</td><td>8</td><td>Varies</td></tr>
+          <tr><th scope="row">Longboat Key</th><td>10</td><td>6</td><td>Varies</td></tr>
+          </tbody>
+      </table>
+      <p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+      <div class="page-cta">
+        <a class="btn primary" href="https://apps.apple.com/us/app/mapchat-social/id6761695226" target="_blank" rel="noopener noreferrer">Get it for iPhone</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.mapchat.mobile" target="_blank" rel="noopener noreferrer">Get it for Android</a>
+      </div>
     </section>
     <section class="wrap qa">
       <h2>Good questions</h2>
@@ -175,13 +183,14 @@
       <h3>Is there happy hour on weekends in Sarasota?</h3>
       <p>At some places. Of the 430 venues with a happy hour on MapChat, 270 run one on Saturday and 242 on Sunday. Thursday has the most, with 392.</p>
       <h3>Where are the most happy hours in Sarasota?</h3>
-      <p>Sarasota, Bradenton and Venice have the most venues with a happy hour on MapChat.</p>
+      <p>Sarasota, Bradenton and Venice have the most venues with a happy hour on MapChat. Sarasota has 200, and 123 of them run one on Saturday.</p>
       <h3>How do I find a happy hour near me right now?</h3>
       <p>Open MapChat. It lists happy hours near you with the days and times they run, so you can see what is on right now. The app is free on iPhone and Android.</p>
     </section>
     <section class="wrap">
       <h2>More in Sarasota</h2>
       <ul class="links">
+        <li><a href="/trivia/sarasota">Trivia in Sarasota</a></li>
         <li><a href="/live-music/sarasota">Live music in Sarasota</a></li>
         <li><a href="/cities/sarasota">All of Sarasota</a></li>
       </ul>
@@ -204,7 +213,7 @@
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/games">Games</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>

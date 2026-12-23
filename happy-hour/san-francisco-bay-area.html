@@ -94,7 +94,7 @@
           "name": "Where are the most happy hours in the Bay Area?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "San Francisco, San Jose and Oakland have the most venues with a happy hour on MapChat."
+            "text": "San Francisco, San Jose and Oakland have the most venues with a happy hour on MapChat. San Francisco has 497, and 195 of them run one on Saturday."
           }
         },
         {
@@ -116,6 +116,7 @@
   <link rel="stylesheet" href="/assets/cities.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/track-store-clicks.js"></script>
+  <script defer src="/assets/today.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -143,30 +144,40 @@
       <table class="days">
           <thead><tr><th scope="col">Day</th><th scope="col">Venues</th></tr></thead>
           <tbody>
-          <tr><th scope="row">Monday</th><td>1,288</td></tr>
-          <tr><th scope="row">Tuesday</th><td>1,519</td></tr>
-          <tr><th scope="row">Wednesday</th><td>1,615</td></tr>
-          <tr><th scope="row">Thursday</th><td>1,636</td></tr>
-          <tr><th scope="row">Friday</th><td>1,460</td></tr>
-          <tr><th scope="row">Saturday</th><td>632</td></tr>
-          <tr><th scope="row">Sunday</th><td>563</td></tr>
+          <tr data-day="1"><th scope="row">Monday</th><td>1,288</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td>1,519</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>1,615</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>1,636</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>1,460</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>632</td></tr>
+          <tr data-day="7"><th scope="row">Sunday</th><td>563</td></tr>
           </tbody>
       </table>
       <p class="source">Venues with an active happy hour on MapChat as of December 2026, by the days it runs. Usual hours cover at least half of the venues that list a time.</p>
     </section>
     <section class="wrap">
-      <h2>Where to find happy hour in the Bay Area</h2>
-      <p>The neighborhoods and towns with the most venues running a happy hour.</p>
-      <ul class="styles hoods">
-        <li>San Francisco <b>497</b></li>
-        <li>San Jose <b>154</b></li>
-        <li>Oakland <b>125</b></li>
-        <li>Walnut Creek <b>54</b></li>
-        <li>Berkeley <b>53</b></li>
-        <li>Santa Rosa <b>52</b></li>
-        <li>Napa <b>43</b></li>
-        <li>Palo Alto <b>39</b></li>
-      </ul>
+      <h2>Happy hour in the Bay Area by neighborhood</h2>
+      <p>The neighborhoods and towns with the most venues running a happy hour, how many also run one on Saturday, and the usual hours.</p>
+      <table class="nights">
+          <thead><tr><th scope="col">Area</th><th scope="col">Venues</th><th scope="col">On Saturday</th><th scope="col">Usual hours</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">San Francisco</th><td>497</td><td>195</td><td>3 to 5 PM until 6 to 7 PM</td></tr>
+          <tr><th scope="row">San Jose</th><td>154</td><td>41</td><td>3 to 4 PM until 6 to 7 PM</td></tr>
+          <tr><th scope="row">Oakland</th><td>125</td><td>41</td><td>3 to 5 PM until 6 to 7 PM</td></tr>
+          <tr><th scope="row">Walnut Creek</th><td>54</td><td>16</td><td>3 to 3:30 PM until 5:30 to 6 PM</td></tr>
+          <tr><th scope="row">Berkeley</th><td>53</td><td>21</td><td>3 to 4 PM until 6 to 6:30 PM</td></tr>
+          <tr><th scope="row">Santa Rosa</th><td>52</td><td>15</td><td>3 PM until 5:30 to 6 PM</td></tr>
+          <tr><th scope="row">Napa</th><td>43</td><td>10</td><td>3 to 4 PM until 5:30 to 6 PM</td></tr>
+          <tr><th scope="row">Palo Alto</th><td>39</td><td>13</td><td>3 to 4 PM until 5 to 6 PM</td></tr>
+          <tr><th scope="row">Livermore</th><td>38</td><td>8</td><td>2:30 to 4 PM until 5 to 6 PM</td></tr>
+          <tr><th scope="row">Danville</th><td>35</td><td>10</td><td>3 to 4 PM until 5 to 6 PM</td></tr>
+          </tbody>
+      </table>
+      <p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+      <div class="page-cta">
+        <a class="btn primary" href="https://apps.apple.com/us/app/mapchat-social/id6761695226" target="_blank" rel="noopener noreferrer">Get it for iPhone</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.mapchat.mobile" target="_blank" rel="noopener noreferrer">Get it for Android</a>
+      </div>
     </section>
     <section class="wrap qa">
       <h2>Good questions</h2>
@@ -175,13 +186,15 @@
       <h3>Is there happy hour on weekends in the Bay Area?</h3>
       <p>At some places. Of the 1,967 venues with a happy hour on MapChat, 632 run one on Saturday and 563 on Sunday. Thursday has the most, with 1,636.</p>
       <h3>Where are the most happy hours in the Bay Area?</h3>
-      <p>San Francisco, San Jose and Oakland have the most venues with a happy hour on MapChat.</p>
+      <p>San Francisco, San Jose and Oakland have the most venues with a happy hour on MapChat. San Francisco has 497, and 195 of them run one on Saturday.</p>
       <h3>How do I find a happy hour near me right now?</h3>
       <p>Open MapChat. It lists happy hours near you with the days and times they run, so you can see what is on right now. The app is free on iPhone and Android.</p>
     </section>
     <section class="wrap">
       <h2>More in the Bay Area</h2>
       <ul class="links">
+        <li><a href="/trivia/san-francisco-bay-area">Trivia in Bay Area</a></li>
+        <li><a href="/live-music/san-francisco-bay-area">Live music in Bay Area</a></li>
         <li><a href="/cities/san-francisco-bay-area">All of Bay Area</a></li>
       </ul>
       <h3 class="sub">Happy hour in other cities</h3>
@@ -203,7 +216,7 @@
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/games">Games</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>

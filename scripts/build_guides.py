@@ -7,7 +7,7 @@ import re
 from build_cities import (DAYS, FOOT, HEAD, MIN_NIGHTS, ROOT, SITE, STORES, crumbs, day, esc, graph, join, month,
                           rough)
 
-MIN_PAGE = 100  # a city gets its own page for a kind of night only with this many venues
+MIN_PAGE = 65  # a city gets its own page for a kind of night only with this many venues
 
 # slug -> (key in cities.json, Title Case, lower case)
 KINDS = {
@@ -19,6 +19,8 @@ HH = "happy-hour"
 LABELS = {"trivia": "Trivia", "karaoke": "Karaoke", "live-music": "Live music", HH: "Happy hour"}
 APP = ("MapChat is a free app for iPhone and Android that shows what's on near you tonight, "
        "who's checked in, and an easy way to join in.")
+NAMES = f"""<p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+      {STORES}"""
 
 
 def has_page(c, kind):
@@ -77,7 +79,7 @@ def links(pairs):
 
 
 def day_table(days, head, first="Night"):
-    rows = "\n".join(f"          <tr><th scope=\"row\">{DAYS[i + 1]}</th><td>{n:,}</td></tr>" for i, n in enumerate(days))
+    rows = "\n".join(f"          <tr data-day=\"{i + 1}\"><th scope=\"row\">{DAYS[i + 1]}</th><td>{n:,}</td></tr>" for i, n in enumerate(days))
     return f"""<table class="days">
           <thead><tr><th scope="col">{first}</th><th scope="col">{head}</th></tr></thead>
           <tbody>
@@ -86,8 +88,18 @@ def day_table(days, head, first="Night"):
       </table>"""
 
 
-def hood_list(hoods):
-    return "\n".join(f"        <li>{esc(h)} <b>{n}</b></li>" for h, n in hoods)
+def hood_table(hoods, heads, cells):
+    """One row per neighborhood. cells(row) gives the columns after the name."""
+    rows = "\n".join(
+        f"          <tr><th scope=\"row\">{esc(h[0])}</th>" + "".join(f"<td>{x}</td>" for x in cells(h)) + "</tr>"
+        for h in hoods)
+    head = "".join(f"<th scope=\"col\">{x}</th>" for x in ("Area",) + heads)
+    return f"""<table class="nights">
+          <thead><tr>{head}</tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+      </table>"""
 
 
 def city_links(c, data, kind):
@@ -106,10 +118,10 @@ def night_page(c, data, kind):
     start = c["start"].get(key)
     url = f"{SITE}/{kind}/{c['slug']}"
     head = big[0] + big[1:].lower()
-    title = fit(lambda x: f"{big} in {x}: Best Nights and Times | MapChat", c)
+    title = fit(lambda x: f"{big} in {x}: Busiest Nights and Areas | MapChat", c)
     top = f"{day(best)} {are(best, 'is the biggest night', 'are the biggest nights')}"
     desc = (f"MapChat lists {noun} at {n:,} venues in {c['in_short']}. {top}"
-            + (f" and the usual start is {start}." if start else ".") + " See every night of the week.")
+            + (f" and the usual start is {start}." if start else ".") + " Counts by night and area.")
     lede = (f"MapChat lists {noun} at {n:,} bars, restaurants and venues in {c['in']}. "
             f"{top}, with {max(days):,} venues" + (f", and the usual start is {start}." if start else "."))
     runner = next((d, m) for d, m in order if d not in best)
@@ -123,17 +135,21 @@ def night_page(c, data, kind):
                    f"start time on MapChat."))
     if len(hoods) >= 3:
         qa.append((f"Where is the most {noun} in {c['in_short']}?",
-                   f"{join(h for h, _ in hoods[:3])} have the most venues listing {noun} on MapChat."))
+                   f"{join(h[0] for h in hoods[:3])} have the most venues listing {noun} on MapChat. "
+                   + " ".join(f"In {h[0]} it is {h[1]} venues, mostly on {day(h[2])}." for h in hoods[:1] if h[2])))
     qa.append((f"How do I find {noun} near me tonight?",
                f"Open MapChat and look at what's on tonight. It shows {noun} near you with the start time and who's "
                f"checked in. The app is free on iPhone and Android."))
     here, there = city_links(c, data, kind)
+    rooms = ("" if kind != "karaoke" else "\n      <p class=\"source\">This counts venues with karaoke nights on their "
+             "calendar. Karaoke bars with private rooms that sing every night may not show up here. Search for "
+             "karaoke in the app to see those too.</p>")
     where = "" if len(hoods) < 3 else f"""    <section class="wrap">
-      <h2>Where to find {noun} in {esc(c['in_short'])}</h2>
-      <p>The neighborhoods and towns with the most venues listing {noun}.</p>
-      <ul class="styles hoods">
-{hood_list(hoods)}
-      </ul>
+      <h2>{LABELS[kind]} in {esc(c['in_short'])} by neighborhood</h2>
+      <p>The neighborhoods and towns with the most venues listing {noun}, the night most of them host it, and when it usually starts.</p>
+      {hood_table(hoods, ("Venues", "Biggest night", "Usual start"),
+                  lambda h: (h[1], day(h[2]) if h[2] else "Varies", h[3] or "Varies"))}
+      {NAMES}
     </section>
 """
     ld = graph(
@@ -152,7 +168,7 @@ def night_page(c, data, kind):
     <section class="wrap">
       <h2>{LABELS[kind]} by night of the week</h2>
       {day_table(days, "Venues")}
-      <p class="source">Venues with at least one {noun} listing on MapChat from {data['window']}. A venue that hosts on two nights counts on both.</p>
+      <p class="source">Venues with at least one {noun} listing on MapChat from {data['window']}. A venue that hosts on two nights counts on both.</p>{rooms}
     </section>
 {where}    <section class="wrap qa">
       <h2>Good questions</h2>
@@ -194,17 +210,18 @@ def happy_page(c, data):
            f"{sun:,} on Sunday. {day(best)} {are(best, 'has', 'have')} the most, with {max(days):,}.")]
     if len(hoods) >= 3:
         qa.append((f"Where are the most happy hours in {c['in_short']}?",
-                   f"{join(x for x, _ in hoods[:3])} have the most venues with a happy hour on MapChat."))
+                   f"{join(h[0] for h in hoods[:3])} have the most venues with a happy hour on MapChat. "
+                   f"{hoods[0][0]} has {hoods[0][1]}, and {hoods[0][2]} of them run one on Saturday."))
     qa.append(("How do I find a happy hour near me right now?",
                "Open MapChat. It lists happy hours near you with the days and times they run, so you can see what is "
                "on right now. The app is free on iPhone and Android."))
     here, there = city_links(c, data, HH)
     where = "" if len(hoods) < 3 else f"""    <section class="wrap">
-      <h2>Where to find happy hour in {esc(c['in_short'])}</h2>
-      <p>The neighborhoods and towns with the most venues running a happy hour.</p>
-      <ul class="styles hoods">
-{hood_list(hoods)}
-      </ul>
+      <h2>Happy hour in {esc(c['in_short'])} by neighborhood</h2>
+      <p>The neighborhoods and towns with the most venues running a happy hour, how many also run one on Saturday, and the usual hours.</p>
+      {hood_table(hoods, ("Venues", "On Saturday", "Usual hours"),
+                  lambda h: (h[1], h[2], f"{h[3]} until {h[4]}" if h[3] and h[4] else "Varies"))}
+      {NAMES}
     </section>
 """
     ld = graph(
@@ -252,7 +269,10 @@ def groups(pairs):
 
 
 def other_guides(kind):
-    return links([(LABELS[k] + " by city", f"/{k}/") for k in LABELS if k != kind] + [("All cities", "/cities/")])
+    return links([(LABELS[k] + " by city", f"/{k}/") for k in LABELS if k != kind]
+                 + ([("Bars with pool tables", "/pool-tables")] if kind else [])
+                 + [("All cities", "/cities/"), ("Going out alone", "/going-out-alone"),
+                    ("Safety and privacy", "/safety")])
 
 
 def city_cell(c, kind):
@@ -330,7 +350,7 @@ def happy_hub(data):
     when = groups((hours(c), c["in_short"]) for c in cities)
     start = groups((c["hh"]["start"], c["short"]) for c in cities)[0]
     url = f"{SITE}/{HH}/"
-    title = "Happy Hour by City: Usual Hours and Weekend Deals | MapChat"
+    title = "Happy Hour by City: Usual Start and End Times | MapChat"
     finding = f"MapChat lists happy hours at {rough(total)} bars and restaurants in {len(cities)} areas across the US."
     desc = f"{finding} See the usual happy hour times in each city."
     lede = (f"{finding} The usual start is {start[0]} in {len(start[1])} of them, and {sat:,} of those places "
@@ -386,6 +406,63 @@ def happy_hub(data):
 """)
 
 
+def pool_hub(data):
+    cities = [c for c in data["cities"] if "pool" in c]
+    total = sum(c["pool"][0] for c in cities)
+    url = f"{SITE}/pool-tables"
+    title = "Bars With Pool Tables by City and Neighborhood | MapChat"
+    lede = (f"MapChat lists {rough(total)} bars and venues with a pool table in {len(cities)} areas across the US. "
+            f"In the app you can filter the map for pool tables and see the ones near you.")
+    desc = (f"MapChat lists {rough(total)} bars and venues with a pool table in {len(cities)} US areas. "
+            f"See how many are in each city and which neighborhoods have the most.")
+    top = sorted(cities, key=lambda c: -c["pool"][0])[:4]
+    qa = [("How do I find a bar with a pool table near me?",
+           "Open MapChat and filter the map for pool tables. It shows the bars near you that have one, what's on "
+           "there tonight and who's checked in. The app is free on iPhone and Android.")]
+    qa += [(f"Where can I play pool in {c['in_short']}?",
+            f"MapChat lists {rough(c['pool'][0])} places with a pool table in {c['in']}."
+            + (f" Good places to start are {join(c['pool'][1])}." if len(c["pool"][1]) > 1 else ""))
+           for c in top]
+    rows = "\n".join(
+        f"          <tr><th scope=\"row\"><a href=\"/cities/{c['slug']}\">{esc(c['short'])}</a></th>"
+        f"<td>{rough(c['pool'][0])}</td><td>{esc(', '.join(c['pool'][1]))}</td></tr>" for c in cities)
+    ld = graph(
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
+         "dateModified": data["updated"], "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#app"}},
+        crumbs(("Home", f"{SITE}/"), ("Pool tables", url)),
+        faq_ld(qa))
+    return page(title, desc, url, ld, f"""    <section class="wrap hero">
+      <p class="crumbs"><a href="/">MapChat</a> / Pool tables</p>
+      <h1>Bars with pool tables, city by city</h1>
+      <p class="lede">{esc(lede)}</p>
+      {STORES}
+    </section>
+    <section class="wrap">
+      <h2>How many, and where to look</h2>
+      <table class="nights">
+          <thead><tr><th scope="col">City</th><th scope="col">Places</th><th scope="col">Most are in</th></tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+      </table>
+      <p class="source">Venues tagged with a pool table on MapChat as of {month(data)}. Tables come and go, so call ahead if your night depends on it.</p>
+      {NAMES}
+    </section>
+    <section class="wrap qa">
+      <h2>Good questions</h2>
+{faq_html(qa)}
+    </section>
+    <section class="wrap">
+      <h2>More to go out for</h2>
+      <ul class="links">
+{other_guides("")}
+        <li><a href="/games">Games to play at the bar</a></li>
+      </ul>
+      <p class="source">Page updated {month(data)}.</p>
+    </section>
+""")
+
+
 def written(path, data):
     """A page from content/: a JSON header in an HTML comment, then the body. [[name]] fills in a number."""
     text = path.read_text(encoding="utf-8")
@@ -394,6 +471,10 @@ def written(path, data):
     fill = {"total": rough(data["total_venues"]), "areas": str(len(data["cities"])), "month": month(data),
             "happy": rough(sum(c["happy_hour"] for c in data["cities"])), "trivia": rough(key["Trivia"]),
             "karaoke": rough(key["Karaoke"]), "music": rough(key["Live music"]), "stores": STORES}
+    for name, k in (("trivia", "Trivia"), ("karaoke", "Karaoke"), ("music", "Live music")):  # busiest night overall
+        days = [sum(c["detail"][k]["days"][i] for c in data["cities"]) for i in range(7)]
+        fill[name + "_day"] = DAYS[days.index(max(days)) + 1]
+        fill[name + "_day_n"] = rough(max(days))
     fill_in = lambda s: re.sub(r"\[\[(\w+)\]\]", lambda m: fill[m[1]], s)
     meta = json.loads(fill_in(meta))
     qa = [tuple(x) for x in meta.get("faq", [])]
@@ -430,6 +511,7 @@ def build(data):
     for c in data["cities"]:
         if has_page(c, HH):
             put(f"/{HH}/{c['slug']}", happy_page(c, data))
+    put("/pool-tables", pool_hub(data))
     for src in sorted((ROOT / "content").glob("*.html")):
         put(*written(src, data))
     return paths

@@ -132,6 +132,7 @@
   <link rel="stylesheet" href="/assets/cities.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/track-store-clicks.js"></script>
+  <script defer src="/assets/today.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -160,7 +161,7 @@
           <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th><th scope="col">Usual start</th></tr></thead>
           <tbody>
           <tr><th scope="row"><a href="/live-music/sarasota">Live music</a></th><td>201</td><td>Saturday</td><td>6 to 8 PM</td></tr>
-          <tr><th scope="row">Trivia</th><td>69</td><td>Tuesday</td><td>7 PM</td></tr>
+          <tr><th scope="row"><a href="/trivia/sarasota">Trivia</a></th><td>69</td><td>Tuesday</td><td>7 PM</td></tr>
           <tr><th scope="row">Karaoke</th><td>51</td><td>Saturday</td><td>7 to 9 PM</td></tr>
           <tr><th scope="row">Bingo</th><td>34</td><td>Monday</td><td>6 to 7 PM</td></tr>
           <tr><th scope="row">DJ nights</th><td>21</td><td>Friday</td><td>8 to 10 PM</td></tr>
@@ -170,15 +171,36 @@
       <p class="source">Venues with at least one listing on MapChat from December 23, 2026 to January 22, 2027. Biggest night is the day with the most venues hosting. Usual start covers at least half of the venues that list a time.</p>
       <h3 class="sub">Good places to look</h3>
       <div class="areas">
-        <div><h3>Live music</h3><p>Sarasota, Bradenton, Venice</p></div>
-        <div><h3>Trivia</h3><p>Sarasota, Bradenton, Venice</p></div>
-        <div><h3>Karaoke</h3><p>Sarasota, Bradenton, Venice</p></div>
+        <div><h3>Most of it is in</h3><p>Sarasota, Bradenton, Venice</p></div>
       </div>
       <h3 class="sub">More on Sarasota</h3>
       <ul class="links">
+        <li><a href="/trivia/sarasota">Trivia in Sarasota</a></li>
         <li><a href="/live-music/sarasota">Live music in Sarasota</a></li>
         <li><a href="/happy-hour/sarasota">Happy hour in Sarasota</a></li>
       </ul>
+    </section>
+    <section class="wrap">
+      <h2>What's on each night in Sarasota</h2>
+      <p>How many venues have each thing on, night by night. Weeknights are the easy ones to walk into: trivia and karaoke give you something to do, so nobody minds if you come alone.</p>
+      <table class="nights week">
+          <thead><tr><th scope="col">Night</th><th scope="col">Trivia</th><th scope="col">Karaoke</th><th scope="col">Live music</th><th scope="col">Happy hour</th></tr></thead>
+          <tbody>
+          <tr data-day="1"><th scope="row">Mon</th><td>13</td><td>4</td><td>52</td><td>353</td></tr>
+          <tr data-day="2"><th scope="row">Tue</th><td>22</td><td>9</td><td>55</td><td>379</td></tr>
+          <tr data-day="3"><th scope="row">Wed</th><td>21</td><td>12</td><td>65</td><td>391</td></tr>
+          <tr data-day="4"><th scope="row">Thu</th><td>18</td><td>13</td><td>101</td><td>392</td></tr>
+          <tr data-day="5"><th scope="row">Fri</th><td>1</td><td>14</td><td>151</td><td>376</td></tr>
+          <tr data-day="6"><th scope="row">Sat</th><td>1</td><td>15</td><td>154</td><td>270</td></tr>
+          <tr data-day="7"><th scope="row">Sun</th><td>1</td><td>8</td><td>92</td><td>242</td></tr>
+          </tbody>
+      </table>
+      <p class="source">Venues with at least one listing that night on MapChat from December 23, 2026 to January 22, 2027. Happy hour counts venues that run one that day.</p>
+      <p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+      <div class="page-cta">
+        <a class="btn primary" href="https://apps.apple.com/us/app/mapchat-social/id6761695226" target="_blank" rel="noopener noreferrer">Get it for iPhone</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.mapchat.mobile" target="_blank" rel="noopener noreferrer">Get it for Android</a>
+      </div>
     </section>
     <section class="wrap">
       <h2>Where to go in Sarasota</h2>
@@ -214,7 +236,7 @@
       <p>MapChat covers Sarasota, Osprey, Nokomis, Bradenton, Palmetto, Ellenton, Lakewood Ranch, Longboat Key, Holmes Beach, Bradenton Beach, Anna Maria, Siesta Key, Venice and Englewood, among others.</p>
     </section>
     <section class="wrap">
-      <h2>More cities</h2>
+      <h2>More cities and guides</h2>
       <ul class="links">
         <li><a href="/cities/new-york">New York</a></li>
         <li><a href="/cities/san-francisco-bay-area">Bay Area</a></li>
@@ -227,6 +249,9 @@
         <li><a href="/cities/hilton-head">Hilton Head</a></li>
         <li><a href="/cities/savannah">Savannah</a></li>
         <li><a href="/cities/monadnock">Monadnock</a></li>
+        <li><a href="/going-out-alone">Going out alone</a></li>
+        <li><a href="/make-friends">Making friends as an adult</a></li>
+        <li><a href="/safety">Safety and privacy</a></li>
       </ul>
       <p class="source">Page updated December 2026.</p>
     </section>
@@ -235,7 +260,7 @@
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/games">Games</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>

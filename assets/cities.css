@@ -62,3 +62,6 @@ footer a{color:#cfcfd6;padding:4px 0}
 @media(max-width:480px){.compare th,.compare td,.nights th,.nights td{font-size:14px;padding-right:6px}.compare thead th,.nights thead th{font-size:11px}}
 @media(max-width:380px){.nav{gap:10px}.nav nav{gap:10px}}
 @media(max-width:350px){.nav nav a[href="/about"]{display:none}.nights th,.nights td{font-size:13px;padding-right:4px}}
+.today th,.today td{color:#fff;font-weight:600}
+.tag{font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bright);margin-left:4px}
+.steps{padding-left:22px}.steps li{margin:10px 0;max-width:64ch}.steps b{color:#fff}

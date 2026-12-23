@@ -135,6 +135,7 @@ HEAD = """<!DOCTYPE html>
   <link rel="stylesheet" href="/assets/cities.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/track-store-clicks.js"></script>
+  <script defer src="/assets/today.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -159,7 +160,7 @@ FOOT = """  </main>
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/games">Games</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>
@@ -209,10 +210,37 @@ def city_page(c, data):
         f"        <div><h3>{esc(a)}</h3>" + (f"<p>{esc(', '.join(ps))}</p>" if ps else "") + "</div>"
         for a, ps in c["areas"])
     styles = "\n".join(f"        <li>{esc(k[0].upper() + k[1:])}</li>" for k in c["styles"])
-    spots = "\n".join(f"        <div><h3>{esc(k)}</h3><p>{esc(', '.join(v))}</p></div>" for k, v in c["spots"].items())
+    same = len({tuple(sorted(v)) for v in c["spots"].values()}) == 1  # one line beats the same towns three times
+    spots = "\n".join(f"        <div><h3>{esc(k)}</h3><p>{esc(', '.join(v))}</p></div>"
+                      for k, v in ([("Most of it is in", next(iter(c["spots"].values()), []))] if same else c["spots"].items())
+                      if v)
+    cols = [k for k in ("Trivia", "Karaoke", "Live music") if c["nights"].get(k, [0])[0] >= MIN_NIGHTS]
+    per = {k: c["detail"][k]["days"] for k in cols}
+    if c.get("hh"):
+        per["Happy hour"] = c["hh"]["days"]
+    week = "" if not per else f"""    <section class="wrap">
+      <h2>What's on each night in {esc(c['in_short'])}</h2>
+      <p>How many venues have each thing on, night by night. Weeknights are the easy ones to walk into: trivia and karaoke give you something to do, so nobody minds if you come alone.</p>
+      <table class="nights week">
+          <thead><tr><th scope="col">Night</th>{''.join(f'<th scope="col">{esc(k)}</th>' for k in per)}</tr></thead>
+          <tbody>
+""" + "\n".join(
+        f"          <tr data-day=\"{i + 1}\"><th scope=\"row\">{DAYS[i + 1][:3]}</th>"
+        + "".join(f"<td>{v[i]:,}</td>" for v in per.values()) + "</tr>" for i in range(7)) + f"""
+          </tbody>
+      </table>
+      <p class="source">Venues with at least one listing that night on MapChat from {data['window']}. Happy hour counts venues that run one that day.</p>
+      <p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+      {STORES}
+    </section>
+"""
     questions = "\n".join(f"      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in qa)
     others = "\n".join(f"        <li><a href=\"/cities/{o['slug']}\">{esc(o['short'])}</a></li>"
                        for o in data["cities"] if o is not c)
+    others += """
+        <li><a href="/going-out-alone">Going out alone</a></li>
+        <li><a href="/make-friends">Making friends as an adult</a></li>
+        <li><a href="/safety">Safety and privacy</a></li>"""
     note = f"\n      <p class=\"note\">{esc(c['note'])}</p>" if c.get("note") else ""
     return HEAD.format(title=esc(title), desc=esc(desc), url=url, ld=ld) + f"""    <section class="wrap hero">
       <p class="crumbs"><a href="/">MapChat</a> / <a href="/cities/">Cities</a> / {esc(c['short'])}</p>
@@ -235,7 +263,7 @@ def city_page(c, data):
 {spots}
       </div>
 {more_html}    </section>
-    <section class="wrap">
+{week}    <section class="wrap">
       <h2>Where to go in {esc(c['in_short'])}</h2>
       <div class="areas">
 {areas}
@@ -250,7 +278,7 @@ def city_page(c, data):
 {questions}
     </section>
     <section class="wrap">
-      <h2>More cities</h2>
+      <h2>More cities and guides</h2>
       <ul class="links">
 {others}
       </ul>
@@ -278,7 +306,7 @@ def hub(data):
         for c in data["cities"])
     def cell(c, kind):
         n, d = c["nights"].get(kind, (0, None))
-        return f"{day(d, short=True)} ({n:,})" if n >= MIN_NIGHTS else "Too few to call"
+        return f"{day(d, short=True)} ({max(c['detail'][kind]['days']):,})" if n >= MIN_NIGHTS else "Too few to call"
 
     kinds = ("Trivia", "Karaoke", "Live music")
     rows = "\n".join(
@@ -303,7 +331,7 @@ def hub(data):
 {rows}
           </tbody>
       </table>
-      <p class="source">The day with the most venues hosting, with the number of venues that have at least one listing on MapChat from {data['window']}. The Bay Area is still filling in.</p>
+      <p class="source">The day with the most venues hosting, and how many host that night, from listings on MapChat from {data['window']}. The Bay Area is still filling in.</p>
     </section>
 """ + FOOT
 
