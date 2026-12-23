@@ -33,10 +33,21 @@ def join(items):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def day(d, short=False):
+    """1 -> Monday; a tie like [5, 6] -> Friday and Saturday."""
+    names = [DAYS[x][:3] if short else DAYS[x] for x in (d if isinstance(d, list) else [d])]
+    return "/".join(names) if short else join(names)
+
+
 def month(data):
     names = "January February March April May June July August September October November December".split()
     y, m, _ = data["updated"].split("-")
     return f"{names[int(m) - 1]} {y}"
+
+
+def start_at(c, spots):
+    """The 'Good places to start' sentence. Left out where it would send you to the city you asked about."""
+    return f"Good places to start are {join(spots)}. " if len(spots) > 1 and c["short"] not in spots else ""
 
 
 def faqs(c, data):
@@ -51,15 +62,25 @@ def faqs(c, data):
         n, d = nights["Trivia"]
         out.append((
             f"What night is trivia in {c['in_short']}?",
-            f"{DAYS[d]} is the biggest trivia night. MapChat lists trivia at {n} venues in {c['in']}. "
-            f"The app shows which ones are on tonight.",
+            f"{day(d)} {'are the biggest trivia nights' if isinstance(d, list) else 'is the biggest trivia night'}. MapChat lists trivia at {n} venues in {c['in']}. "
+            + (f"The usual start is {c['start']['Trivia']}. " if "Trivia" in c["start"] else "")
+            + "The app shows which ones are on tonight.",
         ))
     if "Karaoke" in nights:
         n, d = nights["Karaoke"]
         out.append((
             f"Where can I find karaoke in {c['in_short']}?",
-            f"MapChat lists karaoke at {n} venues in {c['in']}, and {DAYS[d]} has the most to pick from. "
-            f"The map shows the ones closest to you.",
+            f"MapChat lists karaoke at {n} venues in {c['in']}, and {day(d)} {'have' if isinstance(d, list) else 'has'} the most to pick from. "
+            + start_at(c, c["spots"].get("Karaoke", []))
+            + "The map shows the ones closest to you.",
+        ))
+    if "pool" in c:
+        n, spots = c["pool"]
+        out.append((
+            f"Where can I play pool in {c['in_short']}?",
+            f"MapChat lists {rough(n)} places with a pool table in {c['in']}. "
+            + start_at(c, spots)
+            + "Filter the map for pool tables to see the ones near you.",
         ))
     if c["slug"] == "boston":
         out.append((
@@ -172,12 +193,14 @@ def city_page(c, data):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]},
     )
     nights = [(k, *v) for k, v in c["nights"].items() if v[0] >= MIN_NIGHTS]
-    rows = "\n".join(f"          <tr><th scope=\"row\">{esc(k)}</th><td>{n:,}</td><td>{DAYS[d]}</td></tr>"
+    rows = "\n".join(f"          <tr><th scope=\"row\">{esc(k)}</th><td>{n:,}</td><td>{day(d)}</td>"
+                     f"<td>{c['start'].get(k, 'Varies')}</td></tr>"
                      for k, n, d in nights)
     areas = "\n".join(
         f"        <div><h3>{esc(a)}</h3>" + (f"<p>{esc(', '.join(ps))}</p>" if ps else "") + "</div>"
         for a, ps in c["areas"])
     styles = "\n".join(f"        <li>{esc(k[0].upper() + k[1:])}</li>" for k in c["styles"])
+    spots = "\n".join(f"        <div><h3>{esc(k)}</h3><p>{esc(', '.join(v))}</p></div>" for k, v in c["spots"].items())
     questions = "\n".join(f"      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in qa)
     others = "\n".join(f"        <li><a href=\"/cities/{o['slug']}\">{esc(o['short'])}</a></li>"
                        for o in data["cities"] if o is not c)
@@ -191,13 +214,17 @@ def city_page(c, data):
     </section>
     <section class="wrap">
       <h2>What people go out for, and when</h2>
-      <table>
-          <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th></tr></thead>
+      <table class="nights">
+          <thead><tr><th scope="col">What's on</th><th scope="col">Venues</th><th scope="col">Biggest night</th><th scope="col">Usual start</th></tr></thead>
           <tbody>
 {rows}
           </tbody>
       </table>
-      <p class="source">Venues with at least one listing on MapChat from {data['window']}. Biggest night is the day with the most venues hosting.</p>
+      <p class="source">Venues with at least one listing on MapChat from {data['window']}. Biggest night is the day with the most venues hosting. Usual start covers at least half of the venues that list a time.</p>
+      <h3 class="sub">Good places to look</h3>
+      <div class="areas">
+{spots}
+      </div>
     </section>
     <section class="wrap">
       <h2>Where to go in {esc(c['in_short'])}</h2>
@@ -242,7 +269,7 @@ def hub(data):
         for c in data["cities"])
     def cell(c, kind):
         n, d = c["nights"].get(kind, (0, None))
-        return f"{DAYS[d][:3]} ({n:,})" if n >= MIN_NIGHTS else "Too few to call"
+        return f"{day(d, short=True)} ({n:,})" if n >= MIN_NIGHTS else "Too few to call"
 
     kinds = ("Trivia", "Karaoke", "Live music")
     rows = "\n".join(
