@@ -1,3 +1,25 @@
+# mapchat.social
+
+The marketing site for MapChat Social. Static files served by GitHub Pages from `main`; a push to `main` is live in about a minute.
+
+## City pages
+
+`/cities/`, the 12 city pages and `sitemap.xml` are generated. To add a city or refresh the numbers:
+
+1. Edit `data/cities.json` (one entry per area; set `updated`, `window` and `total_venues` too).
+2. Add the city to the list and the structured data in `index.html`, and to `llms.txt`. Update the "12 areas" and "41,000+" wording in `index.html`, `about.html` and `llms.txt` if it changed.
+3. Run `python3 scripts/build_cities.py`. It fails if the home page or `llms.txt` is missing a city.
+
+What the numbers mean: `venues` is venues visible in the app. `nights` is `[venues with that kind of event in the next 30 days, busiest weekday (1 = Monday)]`. `happy_hour` is venues with an active happy hour. `styles` is a plain list, most common first; the tag counts are not published because tagging differs between cities. Only totals are published, not named weekly events, because static listings go stale.
+
+## Images
+
+Pages use the `.webp` files in `assets/`. The `.jpg` and `.png` originals stay as the sources; re-export the `.webp` when one changes.
+
+---
+
+The rest of this file is the original May 2026 setup log for the email-verified page, kept for reference.
+
 # app.mapchat.social — Email-Verified Landing Page (deployment kit)
 
 This directory is the **staging copy** of files served at `app.mapchat.social` from the standalone repo `mapchat-butterfly/mapchat-app-landing` ([github.com/MapChat-Butterfly/mapchat-app-landing](https://github.com/MapChat-Butterfly/mapchat-app-landing)). They are NOT part of the MapChat mobile app build.

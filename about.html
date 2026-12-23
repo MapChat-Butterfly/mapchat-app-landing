@@ -8,7 +8,7 @@
 
   <!-- Primary SEO -->
   <title>About MapChat | The Social App for Third Places</title>
-  <meta name="description" content="MapChat is the social app for third places: 4,000+ bars, restaurants, and venues mapped so people nearby can actually meet. Here is why we built it.">
+  <meta name="description" content="MapChat is the social app for third places: 41,000+ bars, restaurants, and venues mapped so people nearby can actually meet. Here is why we built it.">
   <link rel="canonical" href="https://mapchat.social/about">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0a0a0a">
@@ -29,44 +29,129 @@
   <meta name="twitter:title" content="About MapChat | The Social App for Third Places">
   <meta name="twitter:description" content="The cure for loneliness has an address. MapChat maps the third places around you and helps the strangers inside them become friends.">
   <meta name="twitter:image" content="https://mapchat.social/assets/og-image.png">
-  <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Structured data: Organization -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MapChat",
-    "url": "https://mapchat.social",
-    "logo": "https://mapchat.social/assets/icon.png",
-    "sameAs": [
-      "https://www.instagram.com/mapchatsocial/",
-      "https://www.tiktok.com/@mapchat",
-      "https://www.linkedin.com/company/mapchatsocial/"
-    ],
-    "description": "MapChat is a location-based social discovery app built around third places: the bars, restaurants, and nightlife venues where community happens. Its mission is to help end the loneliness epidemic by helping people in the same physical space actually connect.",
-    "foundingLocation": { "@type": "Place", "name": "Los Angeles, California" },
-    "founder": { "@type": "Person", "name": "Benji Steely-Boehlke", "jobTitle": "Founder & CEO" },
-    "areaServed": ["Los Angeles", "Washington, D.C.", "Monadnock Region, New Hampshire"]
-  }
-  </script>
-
-  <!-- Structured data: Mobile application -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    "name": "MapChat",
-    "operatingSystem": "iOS, Android",
-    "applicationCategory": "SocialNetworkingApplication",
-    "url": "https://mapchat.social",
-    "installUrl": "https://apps.apple.com/us/app/mapchat-social/id6761695226",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "A social discovery app that maps third places, shows you who is out, and helps people nearby meet in real life."
-  }
-  </script>
+  <!-- Structured data: same company and app entities as the home page (matched by @id) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mapchat.social/#org",
+      "name": "MapChat",
+      "alternateName": "MapChat Social",
+      "url": "https://mapchat.social/",
+      "logo": "https://mapchat.social/assets/icon.png",
+      "email": "hello@mapchat.social",
+      "description": "MapChat is a location-based social discovery app built around third places: the bars, restaurants, and nightlife venues where community happens. Its mission is to help end the loneliness epidemic by helping people in the same physical space actually connect.",
+      "disambiguatingDescription": "The Los Angeles company behind the MapChat Social app (App Store ID 6761695226, Google Play com.mapchat.mobile). Not affiliated with other apps named MapChat.",
+      "sameAs": [
+        "https://www.instagram.com/mapchatsocial/",
+        "https://www.tiktok.com/@mapchat",
+        "https://www.linkedin.com/company/mapchatsocial/"
+      ],
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Los Angeles, California"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Benji Steely-Boehlke",
+        "jobTitle": "Founder & CEO"
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "New York City"
+        },
+        {
+          "@type": "Place",
+          "name": "San Francisco Bay Area"
+        },
+        {
+          "@type": "Place",
+          "name": "Los Angeles"
+        },
+        {
+          "@type": "Place",
+          "name": "Dallas-Fort Worth"
+        },
+        {
+          "@type": "Place",
+          "name": "Orlando"
+        },
+        {
+          "@type": "Place",
+          "name": "Boston"
+        },
+        {
+          "@type": "Place",
+          "name": "Washington, D.C."
+        },
+        {
+          "@type": "Place",
+          "name": "Seattle"
+        },
+        {
+          "@type": "Place",
+          "name": "Sarasota and Bradenton"
+        },
+        {
+          "@type": "Place",
+          "name": "Hilton Head and the Lowcountry"
+        },
+        {
+          "@type": "Place",
+          "name": "Savannah"
+        },
+        {
+          "@type": "Place",
+          "name": "Monadnock and Southern New Hampshire"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mapchat.social/#website",
+      "name": "MapChat Social",
+      "alternateName": "MapChat",
+      "url": "https://mapchat.social/",
+      "publisher": {
+        "@id": "https://mapchat.social/#org"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://mapchat.social/#app",
+      "name": "MapChat Social",
+      "alternateName": "MapChat",
+      "operatingSystem": "iOS, Android",
+      "applicationCategory": "SocialNetworkingApplication",
+      "url": "https://mapchat.social/",
+      "installUrl": [
+        "https://apps.apple.com/us/app/mapchat-social/id6761695226",
+        "https://play.google.com/store/apps/details?id=com.mapchat.mobile"
+      ],
+      "sameAs": [
+        "https://apps.apple.com/us/app/mapchat-social/id6761695226",
+        "https://play.google.com/store/apps/details?id=com.mapchat.mobile"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://mapchat.social/#org"
+      },
+      "description": "MapChat Social is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's out, and an easy way to meet people there through waves and games."
+    }
+  ]
+}
+</script>
 
   <!-- Structured data: Breadcrumbs -->
   <script type="application/ld+json">
@@ -88,7 +173,7 @@
     "mainEntity": [
       { "@type": "Question", "name": "What is MapChat?", "acceptedAnswer": { "@type": "Answer", "text": "MapChat is a location-based social discovery app built around third places: the bars, restaurants, and nightlife venues where community happens. It maps what is going on around you, shows you who is out, and gives you an easy way in: a wave, a game, a seat at the table. It is live on iOS and Android." } },
       { "@type": "Question", "name": "What is a third place?", "acceptedAnswer": { "@type": "Answer", "text": "A third place is anywhere community gathers outside of home (the first place) and work (the second). Sociologist Ray Oldenburg coined the term in 1989. Corner bars, coffee shops, barbershops, bookstores, and diners are all classic third places." } },
-      { "@type": "Question", "name": "Why start with bars and restaurants?", "acceptedAnswer": { "@type": "Answer", "text": "Because they are the third places already built for strangers: open late, low commitment, and designed for lingering. We have hand-catalogued more than 4,000 bars, restaurants, and nightlife venues across greater Los Angeles, Washington, D.C., and the Monadnock region of New Hampshire, and other kinds of third places will join the map as we grow." } },
+      { "@type": "Question", "name": "Why start with bars and restaurants?", "acceptedAnswer": { "@type": "Answer", "text": "Because they are the third places already built for strangers: open late, low commitment, and designed for lingering. We have mapped more than 41,000 bars, restaurants, and venues in 12 areas across the US, from New York and Los Angeles to Savannah and the Monadnock region of New Hampshire, and other kinds of third places will join the map as we grow." } },
       { "@type": "Question", "name": "How is MapChat different from other social apps?", "acceptedAnswer": { "@type": "Answer", "text": "Most social platforms make money by keeping you on a screen, so they are engineered to maximize scrolling. MapChat is engineered to end the scroll: we measure success by what happens off the app, in person, at a real table." } },
       { "@type": "Question", "name": "Is MapChat a dating app?", "acceptedAnswer": { "@type": "Answer", "text": "No. MapChat is built around places, not profiles, and it is for every kind of real-life connection: new friends, familiar regulars, neighbors, and the occasional spark. If something more starts over a game of Imprompto, we will be delighted for you." } }
     ]
@@ -296,7 +381,7 @@
     .foot-social a:hover{background:var(--electric);border-color:var(--electric);color:#fff}
     .foot-social ion-icon{font-size:18px}
     .foot-links{display:flex;gap:48px;flex-wrap:wrap}
-    .foot-col h4{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-dark);margin-bottom:14px;font-weight:700}
+    .foot-col .foot-h{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-dark);margin-bottom:14px;font-weight:700}
     .foot-col a{display:block;color:#cfcfd6;font-family:var(--font-sys);font-size:.97rem;margin-bottom:11px;transition:color .2s}
     .foot-col a:hover{color:#fff}
     .foot-bottom{max-width:var(--maxw);margin:0 auto;padding:0 24px 36px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--mute-dark);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--hair-dark);padding-top:26px}
@@ -310,6 +395,7 @@
   <!-- Cloudflare Web Analytics — cookieless; beacon token configured in assets/analytics.js -->
   <script defer src="assets/analytics.js"></script>
   <script defer src="assets/track-store-clicks.js"></script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -318,7 +404,7 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="/" aria-label="MapChat home">
-        <img src="assets/icon.png" alt="MapChat butterfly logo" />
+        <img src="assets/icon-96.png" width="32" height="32" alt="MapChat butterfly logo" />
         MapChat
       </a>
       <nav class="nav-links" aria-label="Page sections">
@@ -327,7 +413,7 @@
         <a href="#play">Play</a>
         <a href="#proof">The story</a>
         <a href="#faq">Q&amp;A</a>
-        <a class="nav-cta" href="/">Get the app</a>
+        <a class="nav-cta" href="/#get">Get the app</a>
       </nav>
     </div>
   </header>
@@ -342,13 +428,13 @@
         <h1 id="hero-h1">The cure for loneliness <span class="glow">has an address.</span></h1>
         <p class="hero-sub">Actually, it has thousands of them. <strong>MapChat is the social app for third places:</strong> we map the bars, restaurants, and nightlife venues around you, show you who is out, and help the strangers in the room become friends.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="/">Get the app</a>
+          <a class="btn btn-primary" href="/#get">Get the app</a>
           <a class="btn btn-ghost" href="#problem">Read our story</a>
         </div>
         <div class="hero-pills">
           <span class="pill"><b>Live</b> on iOS &amp; Android</span>
-          <span class="pill"><b>4,000+</b> venues mapped</span>
-          <span class="pill"><b>LA</b> &middot; <b>D.C.</b> &middot; <b>NH</b></span>
+          <span class="pill"><b>41,000+</b> venues mapped</span>
+          <a class="pill" href="/cities/"><b>12</b> areas across the US</a>
         </div>
       </div>
 
@@ -433,7 +519,7 @@
               <svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 20 C11 20, 4 13.5, 4 8.5 C4 4.9, 7 2, 11 2 C15 2, 18 4.9, 18 8.5 C18 13.5, 11 20, 11 20 Z" fill="none" stroke="#1f4dff" stroke-width="1.7"/><circle cx="11" cy="8.5" r="2.4" fill="#1f4dff"/></svg>
             </div>
             <h3>A living map of third places</h3>
-            <p>Over 4,000 venues hand-catalogued by real people: happy hours, live music, house rules, parking, and whether your dog can come. The details that turn "maybe" into "I'm on my way."</p>
+            <p>More than 41,000 venues in 12 areas: happy hours, live music, house rules, parking, and whether your dog can come. The details that turn "maybe" into "I'm on my way."</p>
           </article>
           <article class="feature">
             <div class="f-glyph" aria-hidden="true">
@@ -467,7 +553,7 @@
         <h2 id="h-play">Play is permission.</h2>
         <p class="lede">Every third place that ever worked has a game in it somewhere. Darts. Dominoes. Pool. The pub quiz. Games are the oldest social technology humans have, because they solve the exact problem that keeps strangers strange: <em>nobody knows how to start.</em></p>
         <p>A game hands you the start. It gives you a reason to be in the room, a role once you are there, and a built-in thing to say to the person beside you. You are not interrupting. You are not performing. You are just playing, and everything else follows.</p>
-        <p>That is why games are the heart of MapChat, not a feature bolted on. Our party games are played live in the venue with the real people around you, and Chrys, our mascot, does the hosting, so no human has to carry the social labor of organizing. <strong>Imprompto</strong>, our first game, turns any bar into a prompt-card party the whole room can join from their phones. <strong>Crowd Oracle</strong>, <strong>Pair Play</strong>, and more are on the way.</p>
+        <p>That is why games are the heart of MapChat, not a feature bolted on. Our party games are played live in the venue with the real people around you, and Chrys, our mascot, does the hosting, so no human has to carry the social labor of organizing. <strong>Imprompto</strong>, our first game, turns any bar into a prompt-card party the whole room can join from their phones. Since then we have added <strong>Crowd Oracle</strong>, <strong>Pair Play</strong>, <strong>Emoji Off</strong>, <strong>Trivia Night</strong>, and card games like Spades and Hearts.</p>
         <p>And play earns its keep three times over.</p>
         <div class="values">
           <div class="value">
@@ -489,26 +575,26 @@
       <section class="stop reveal" id="proof" aria-labelledby="h-proof">
         <p class="stop-eyebrow">Pin 05 <span class="tag">&middot; The proof</span></p>
         <h2 id="h-proof">From caterpillar to butterfly, in public.</h2>
-        <p>We named our launch arc after a metamorphosis, because that is the bet we are making about people. The <strong>Caterpillar Crawl</strong> brought roughly forty strangers through Koreatown bars to answer one question: will people really show up to meet people? They did. The <strong>Chrysalis Crawl</strong> takes over the NoHo Arts District on <strong>June 29</strong>. And on <strong>July 24, 2026</strong>, the <strong>Butterfly Crawl</strong> takes flight: a crawl of crawls, a series of interconnected routes running across Los Angeles on the same night. Trace them on the map and you will see why we picked the name.</p>
-        <p>The caterpillar was one crawl. The chrysalis, one neighborhood. The butterfly is the whole city, wings open.</p>
-        <p>To be clear, the crawls are the launch parties, not the product. The product is the other 363 nights of the year: a live map of your city that makes an ordinary Tuesday easier to leave the house for.</p>
-        <p>Along the way we shipped the Butterfly release of MapChat to both app stores and hand-catalogued thousands of venues, because a map of community is only useful if someone actually walks the streets and gets the details right.</p>
+        <p>We named our launch arc after a metamorphosis, because that is the bet we are making about people. The <strong>Caterpillar Crawl</strong> brought roughly forty strangers through Koreatown bars to answer one question: will people really show up to meet people? They did. The <strong>Chrysalis Crawl</strong> came next, in the NoHo Arts District. And in <strong>July 2026</strong> came the <strong>Butterfly Crawl</strong>, the one the whole arc was named for.</p>
+        <p>Then the map took off. MapChat started in Los Angeles and is now live in <a href="/cities/">12 areas across the US</a>.</p>
+        <p>To be clear, the crawls are the launch parties, not the product. The product is every other night of the year: a live map of your city that makes an ordinary Tuesday easier to leave the house for.</p>
+        <p>Along the way we shipped the Butterfly release of MapChat to both app stores and grew the map from 4,000 venues to more than 41,000, because a map of community is only useful if your corner is on it.</p>
         <div class="band" role="list" aria-label="MapChat traction">
           <div class="band-item" role="listitem">
             <div class="band-num">Live</div>
             <div class="band-label">On iOS and Android app stores</div>
           </div>
           <div class="band-item" role="listitem">
-            <div class="band-num">4,000+</div>
-            <div class="band-label">Venues hand-catalogued and mapped</div>
+            <div class="band-num">41,000+</div>
+            <div class="band-label">Bars, restaurants and venues mapped</div>
           </div>
           <div class="band-item" role="listitem">
-            <div class="band-num">3 regions</div>
-            <div class="band-label">Los Angeles &middot; Washington, D.C. &middot; Monadnock, NH</div>
+            <div class="band-num">12 areas</div>
+            <div class="band-label">From New York and LA to Savannah and Monadnock, NH</div>
           </div>
           <div class="band-item" role="listitem">
-            <div class="band-num">July 24</div>
-            <div class="band-label">The Butterfly Crawl: interconnected crawls across all of L.A.</div>
+            <div class="band-num">10,000+</div>
+            <div class="band-label">Venues with happy hours listed</div>
           </div>
         </div>
       </section>
@@ -528,7 +614,7 @@
           </div>
           <div class="value">
             <h3>We show up in person</h3>
-            <p>Every venue we map and every night we host, we are there, doing the exact thing we are asking you to do.</p>
+            <p>We host the nights, play the games, and sit at the bar, doing the exact thing we are asking you to do.</p>
           </div>
         </div>
       </section>
@@ -576,7 +662,7 @@
         </details>
         <details>
           <summary>Why start with bars and restaurants?</summary>
-          <p>Because they are the third places already built for strangers: open late, low commitment, and designed for lingering. We have hand-catalogued more than 4,000 bars, restaurants, and nightlife venues across greater Los Angeles, Washington, D.C., and the Monadnock region of New Hampshire, and other kinds of third places will join the map as we grow.</p>
+          <p>Because they are the third places already built for strangers: open late, low commitment, and designed for lingering. We have mapped more than 41,000 bars, restaurants, and venues in 12 areas across the US, from New York and Los Angeles to Savannah and the Monadnock region of New Hampshire, and other kinds of third places will join the map as we grow.</p>
         </details>
         <details>
           <summary>How is MapChat different from other social apps?</summary>
@@ -595,7 +681,7 @@
   <footer>
     <div class="foot-inner">
       <div class="foot-brand">
-        <img src="assets/icon.png" alt="MapChat" />
+        <img src="assets/icon-96.png" width="40" height="40" alt="MapChat" />
         <p>The social app for third places. Made with conviction in Los Angeles. Come out and play.</p>
         <div class="foot-social">
           <a href="https://www.instagram.com/mapchatsocial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
@@ -605,13 +691,14 @@
       </div>
       <div class="foot-links">
         <div class="foot-col">
-          <h4>Product</h4>
+          <p class="foot-h">Product</p>
           <a href="https://apps.apple.com/us/app/mapchat-social/id6761695226" target="_blank" rel="noopener noreferrer">iOS App Store</a>
           <a href="https://play.google.com/store/apps/details?id=com.mapchat.mobile&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Google Play</a>
+          <a href="/cities/">Cities</a>
           <a href="#faq">Q&amp;A</a>
         </div>
         <div class="foot-col">
-          <h4>Company</h4>
+          <p class="foot-h">Company</p>
           <a href="/about">About</a>
           <a href="mailto:hello@mapchat.social">Contact</a>
           <a href="mailto:press@mapchat.social">Press</a>

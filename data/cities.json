@@ -1,0 +1,92 @@
+{
+  "updated": "2026-12-23",
+  "window": "December 23, 2026 to January 22, 2027",
+  "total_venues": 41447,
+  "cities": [
+    {
+      "slug": "new-york", "name": "New York City", "short": "New York", "venues": 9552, "happy_hour": 1553,
+      "intro": "MapChat covers all five boroughs. Manhattan and Brooklyn have the most spots on the map, and Queens runs deep: Astoria, Flushing, Long Island City, Jackson Heights and Ridgewood each have a hundred or more.",
+      "areas": [["Manhattan", ["East Village", "West Village", "Lower East Side", "Upper East Side", "Upper West Side", "Harlem"]], ["Brooklyn", ["Williamsburg", "Bushwick", "Greenpoint", "Bedford-Stuyvesant", "Park Slope"]], ["Queens", ["Astoria", "Flushing", "Long Island City", "Jackson Heights", "Ridgewood", "Forest Hills", "Woodside"]], ["The Bronx", []], ["Staten Island", []]],
+      "nights": {"Live music": [579, 6], "Trivia": [328, 3], "DJ nights": [315, 5], "Karaoke": [223, 5], "Bingo": [70, 7], "Open mic": [66, 4], "Comedy": [63, 3], "Drag": [61, 7]},
+      "styles": ["cocktail lounges", "dive bars", "rooftops", "Irish pubs", "speakeasies", "jazz bars"]
+    },
+    {
+      "slug": "san-francisco-bay-area", "in": "the San Francisco Bay Area", "in_short": "the Bay Area", "name": "San Francisco Bay Area", "short": "Bay Area", "venues": 9134, "happy_hour": 1967,
+      "intro": "The Bay Area is our newest and one of our biggest maps: San Francisco and Marin, the East Bay, Silicon Valley and the Peninsula, and the North Bay up through wine country.",
+      "note": "We added the Bay Area in December 2026. Bars, restaurants and specials are mapped across the region. Event listings started in the East Bay and Silicon Valley, with San Francisco and the North Bay next, so the event counts here are still climbing.",
+      "areas": [["San Francisco and Marin", ["San Francisco", "San Rafael", "Novato", "Sausalito", "Mill Valley"]], ["East Bay", ["Oakland", "Berkeley", "Livermore", "Walnut Creek", "Fremont", "Concord", "Alameda", "Pleasanton"]], ["Silicon Valley and the Peninsula", ["San Jose", "San Mateo", "Palo Alto", "Santa Clara", "Redwood City", "Sunnyvale", "Mountain View"]], ["North Bay", ["Santa Rosa", "Napa", "Petaluma", "Sonoma", "Healdsburg"]]],
+      "nights": {"Live music": [83, 5], "Trivia": [77, 2], "Karaoke": [58, 3], "Open mic": [25, 7], "Bingo": [10, 4]},
+      "styles": ["cocktail lounges", "wine bars", "dive bars", "sports bars", "brewery taprooms", "gay bars"]
+    },
+    {
+      "slug": "los-angeles", "name": "Los Angeles", "short": "LA", "venues": 6896, "happy_hour": 2064,
+      "intro": "Los Angeles is home. MapChat was built here, and the map runs from Santa Monica and Venice through Hollywood and Koreatown to Pasadena, down to Long Beach and across the Valley.",
+      "areas": [["Central LA", ["Hollywood", "West Hollywood", "Koreatown", "DTLA", "Silver Lake"]], ["Westside", ["Santa Monica", "Venice", "Culver City", "Sawtelle"]], ["The Valley", ["Studio City", "Sherman Oaks", "Burbank", "Northridge", "Woodland Hills", "NoHo Arts District"]], ["San Gabriel Valley and Glendale", ["Pasadena", "Glendale"]], ["South Bay and Long Beach", ["Long Beach", "Torrance", "Redondo Beach"]], ["Further out", ["Santa Clarita", "Thousand Oaks", "Simi Valley"]]],
+      "nights": {"Live music": [887, 5], "Karaoke": [393, 5], "DJ nights": [372, 6], "Trivia": [315, 2], "Comedy": [108, 3], "Open mic": [82, 2], "Bingo": [68, 4], "Drag": [45, 5]},
+      "styles": ["sports bars", "dive bars", "cocktail lounges", "brewery taprooms", "rooftops", "tiki bars"]
+    },
+    {
+      "slug": "dallas-fort-worth", "in": "Dallas-Fort Worth", "in_short": "Dallas-Fort Worth", "name": "Dallas-Fort Worth", "short": "Dallas-Fort Worth", "venues": 5439, "happy_hour": 1934,
+      "intro": "MapChat covers Dallas, Fort Worth and the suburbs in between, from Deep Ellum and Bishop Arts to the Stockyards, and north through Plano, Frisco, McKinney and Denton.",
+      "areas": [["Dallas", ["Uptown", "Lower Greenville", "Deep Ellum", "Bishop Arts", "Oak Lawn", "Design District"]], ["Fort Worth", ["West 7th", "Near Southside", "Stockyards", "Downtown Fort Worth"]], ["Northern suburbs", ["Plano", "Frisco", "McKinney", "Denton", "Richardson", "Addison"]], ["Mid-Cities", ["Arlington", "Irving", "Grapevine", "Grand Prairie"]]],
+      "nights": {"Live music": [590, 6], "Karaoke": [397, 5], "Trivia": [251, 2], "DJ nights": [185, 6], "Bingo": [150, 3], "Open mic": [67, 3], "Comedy": [26, 4], "Drag": [17, 7]},
+      "styles": ["sports bars", "bars with pool tables", "cocktail lounges", "dive bars", "whiskey bars", "rooftops"]
+    },
+    {
+      "slug": "orlando", "name": "Orlando", "short": "Orlando", "venues": 2495, "happy_hour": 723,
+      "intro": "Orlando has a whole night out that never goes near a theme park. MapChat covers International Drive and Kissimmee, plus the places locals go: Mills 50, Winter Park, Downtown and Sanford.",
+      "areas": [["In the city", ["Downtown Orlando", "Mills 50", "Audubon Park", "College Park", "SODO"]], ["Near the parks", ["International Drive", "Kissimmee", "Dr. Phillips", "Hunter's Creek"]], ["North", ["Winter Park", "Sanford", "Lake Mary", "Altamonte Springs", "Oviedo"]], ["West", ["Winter Garden", "Ocoee", "Apopka"]]],
+      "nights": {"Live music": [233, 6], "Trivia": [137, 2], "Karaoke": [114, 5], "Bingo": [78, 3], "Open mic": [29, 1], "DJ nights": [19, 4]},
+      "styles": ["sports bars", "cocktail lounges", "bars with pool tables", "dive bars", "brewery taprooms", "tiki bars"]
+    },
+    {
+      "slug": "boston", "in": "Boston and across Massachusetts", "in_short": "Boston", "name": "Boston", "short": "Boston", "venues": 2067, "happy_hour": 0,
+      "intro": "This is trivia country: more Massachusetts venues on MapChat run a trivia night than in any other region we cover. The map starts in Boston, Cambridge and Somerville and keeps going to Worcester, Lowell, Salem and the Pioneer Valley.",
+      "areas": [["Boston and close by", ["Boston", "Cambridge", "Somerville", "Brookline", "Quincy", "Everett", "Revere"]], ["North", ["Salem", "Lowell", "Lawrence", "Peabody", "Lynn"]], ["West of the city", ["Waltham", "Newton", "Framingham", "Worcester"]], ["South", ["Brockton", "Weymouth", "Norwood", "Plymouth"]], ["Western Massachusetts", ["Springfield", "Holyoke", "Northampton", "Amherst"]]],
+      "nights": {"Live music": [491, 5], "Trivia": [413, 2], "Karaoke": [222, 4], "DJ nights": [199, 6], "Open mic": [82, 3], "Bingo": [77, 3], "Comedy": [34, 3], "Drag": [21, 5]},
+      "styles": ["sports bars", "cocktail lounges", "gastropubs", "dive bars", "Irish pubs", "speakeasies"]
+    },
+    {
+      "slug": "washington-dc", "in": "the Washington, D.C. area", "in_short": "DC", "name": "Washington, D.C.", "short": "DC", "venues": 1758, "happy_hour": 845,
+      "intro": "MapChat covers the whole DMV: the District, Northern Virginia, the Maryland suburbs, and on up to Baltimore and Annapolis.",
+      "areas": [["Washington, D.C.", ["Georgetown", "Capitol Hill", "H Street NE", "Shaw", "Adams Morgan", "Dupont Circle", "Columbia Heights"]], ["Northern Virginia", ["Old Town Alexandria", "Clarendon", "Crystal City", "Tysons", "Fairfax", "Leesburg", "Manassas"]], ["Maryland suburbs", ["Silver Spring", "Bethesda", "Gaithersburg", "Rockville", "Columbia"]], ["Baltimore and Annapolis", ["Fells Point", "Canton", "Hampden", "Federal Hill", "Annapolis"]]],
+      "nights": {"Live music": [412, 5], "Trivia": [240, 3], "Karaoke": [170, 5], "DJ nights": [166, 5], "Bingo": [38, 3], "Open mic": [36, 3], "Comedy": [28, 6], "Drag": [17, 5]},
+      "styles": ["gastropubs", "cocktail lounges", "wine bars", "dive bars", "rooftops", "Irish pubs"]
+    },
+    {
+      "slug": "seattle", "name": "Seattle", "short": "Seattle", "venues": 1527, "happy_hour": 534,
+      "intro": "Seattle on MapChat goes neighborhood by neighborhood. Capitol Hill leads, then Ballard, Belltown and Pioneer Square, with plenty in Fremont, the U District and West Seattle.",
+      "areas": [["Central", ["Capitol Hill", "Belltown", "Pioneer Square", "South Lake Union", "Queen Anne", "Downtown"]], ["North", ["Ballard", "Fremont", "University District", "Wallingford", "Phinney Ridge", "Greenwood", "Green Lake"]], ["South and West", ["Georgetown", "Columbia City", "Alaska Junction", "White Center", "SODO"]]],
+      "nights": {"Trivia": [132, 2], "Live music": [104, 5], "Karaoke": [80, 4], "DJ nights": [59, 6], "Open mic": [30, 2], "Bingo": [28, 2], "Drag": [27, 7], "Comedy": [15, 4]},
+      "styles": ["cocktail lounges", "dive bars", "bars with pool tables", "wine bars", "brewery taprooms", "gay bars"]
+    },
+    {
+      "slug": "sarasota", "in": "the Sarasota and Bradenton area", "in_short": "Sarasota", "name": "Sarasota and Bradenton", "short": "Sarasota", "venues": 1415, "happy_hour": 430,
+      "intro": "On the Suncoast, live music is the main event: it is on the calendar at about 200 venues. MapChat covers Sarasota and Bradenton, the island towns, and south to Venice and Englewood.",
+      "areas": [["Sarasota", ["Sarasota", "Osprey", "Nokomis"]], ["Bradenton area", ["Bradenton", "Palmetto", "Ellenton", "Lakewood Ranch"]], ["The islands", ["Longboat Key", "Holmes Beach", "Bradenton Beach", "Anna Maria", "Siesta Key"]], ["South county", ["Venice", "Englewood", "North Port"]]],
+      "nights": {"Live music": [201, 6], "Trivia": [69, 2], "Karaoke": [51, 6], "Bingo": [34, 1], "DJ nights": [21, 5], "Open mic": [15, 4]},
+      "styles": ["sports bars", "wine bars", "bars with pool tables", "cocktail lounges", "dive bars", "tiki bars"]
+    },
+    {
+      "slug": "hilton-head", "name": "Hilton Head and the Lowcountry", "short": "Hilton Head", "venues": 557, "happy_hour": 119,
+      "intro": "Vacation island, yes, and also a place where the regulars know which night is which. MapChat covers Hilton Head Island, Bluffton and Beaufort, out to Daufuskie and Fripp.",
+      "areas": [["The islands", ["Hilton Head Island", "Daufuskie Island", "Saint Helena Island", "Fripp Island"]], ["On the mainland", ["Bluffton", "Beaufort", "Port Royal", "Hardeeville", "Okatie", "Ridgeland"]]],
+      "nights": {"Live music": [76, 5], "Trivia": [29, 3], "Bingo": [13, 1], "Karaoke": [10, 3], "DJ nights": [8, 5]},
+      "styles": ["sports bars", "wine bars", "cocktail lounges", "bars with pool tables"]
+    },
+    {
+      "slug": "savannah", "name": "Savannah", "short": "Savannah", "venues": 424, "happy_hour": 143,
+      "intro": "Savannah punches above its size: about one in three venues on the map has something on the calendar this month. MapChat covers the city plus Pooler, Tybee Island and Richmond Hill.",
+      "areas": [["Savannah area", ["Savannah", "Pooler", "Tybee Island", "Richmond Hill", "Garden City", "Thunderbolt", "Port Wentworth"]]],
+      "nights": {"Live music": [83, 5], "Karaoke": [36, 5], "Trivia": [33, 3], "Bingo": [19, 3], "Open mic": [12, 2], "DJ nights": [12, 5]},
+      "styles": ["cocktail lounges", "sports bars", "bars with pool tables", "dive bars", "rooftops", "speakeasies"]
+    },
+    {
+      "slug": "monadnock", "in": "the Monadnock region and southern New Hampshire", "in_short": "the Monadnock region", "name": "Monadnock and Southern New Hampshire", "short": "Monadnock", "venues": 183, "happy_hour": 22,
+      "intro": "Small towns need third places too. MapChat covers Keene, Peterborough and the Monadnock region, east to Manchester and Nashua, and over the river to Brattleboro, Vermont.",
+      "areas": [["Monadnock region", ["Keene", "Peterborough"]], ["Southern New Hampshire", ["Manchester", "Nashua", "Bedford", "Merrimack", "Milford"]], ["Across the line", ["Brattleboro, VT", "Bellows Falls, VT", "Greenfield, MA"]]],
+      "nights": {"Live music": [39, 6], "Trivia": [15, 2], "Karaoke": [12, 6], "Open mic": [8, 1], "DJ nights": [8, 6]},
+      "styles": ["sports bars", "cocktail lounges", "bars with pool tables", "brewery taprooms", "dive bars"]
+    }
+  ]
+}

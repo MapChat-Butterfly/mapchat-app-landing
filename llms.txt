@@ -1,0 +1,36 @@
+# MapChat Social
+
+> MapChat Social is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's out, and an easy way to meet people there through waves and games.
+
+MapChat Social (often just "MapChat") is made by MapChat in Los Angeles, founded by Benji Steely-Boehlke. It is not affiliated with other apps named MapChat.
+
+- Price: free
+- App Store: https://apps.apple.com/us/app/mapchat-social/id6761695226
+- Google Play: https://play.google.com/store/apps/details?id=com.mapchat.mobile
+- Coverage: 41,000+ bars, restaurants and venues in 12 US areas as of December 2026
+- Not a dating app: it is built around places, for new friends, regulars and neighbors
+- Privacy: other people see you at a venue only when you check in, and chats open only when a wave is mutual. Venues may also receive information about your visits; see the privacy policy
+- Contact: hello@mapchat.social, press@mapchat.social
+
+## Pages
+
+- [Home](https://mapchat.social/): what the app does, games and common questions
+- [About](https://mapchat.social/about): the mission, third places and the company story
+- [Privacy policy](https://mapchat.social/privacy-policy)
+- [Terms](https://mapchat.social/tos)
+
+## Cities
+
+- [All cities](https://mapchat.social/cities/)
+- [New York City](https://mapchat.social/cities/new-york)
+- [San Francisco Bay Area](https://mapchat.social/cities/san-francisco-bay-area)
+- [Los Angeles](https://mapchat.social/cities/los-angeles)
+- [Dallas-Fort Worth](https://mapchat.social/cities/dallas-fort-worth)
+- [Orlando](https://mapchat.social/cities/orlando)
+- [Boston](https://mapchat.social/cities/boston)
+- [Washington, D.C.](https://mapchat.social/cities/washington-dc)
+- [Seattle](https://mapchat.social/cities/seattle)
+- [Sarasota and Bradenton](https://mapchat.social/cities/sarasota)
+- [Hilton Head and the Lowcountry](https://mapchat.social/cities/hilton-head)
+- [Savannah](https://mapchat.social/cities/savannah)
+- [Monadnock and Southern New Hampshire](https://mapchat.social/cities/monadnock)

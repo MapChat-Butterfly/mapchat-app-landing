@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- iOS Smart App Banner: native "View in App Store" bar on iPhone Safari -->
 <meta name="apple-itunes-app" content="app-id=6761695226" />
-<title>MapChat Social: Come out and play</title>
-<meta name="description" content="MapChat shows you what's happening around you right now, who's out, where they're going, and an easy way in. Find bars, restaurants and events nearby, wave to break the ice, and play in-venue games. Come out and play." />
+<title>MapChat Social: Find bars, events and people near you</title>
+<meta name="description" content="See what's on tonight near you: trivia, karaoke, live music and happy hours at 41,000+ venues in 12 US areas. See who's out, wave, play a game. Free app." />
 <link rel="canonical" href="https://mapchat.social/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
 
 <!-- Open Graph -->
-<meta property="og:title" content="MapChat Social: Come out and play" />
+<meta property="og:title" content="MapChat Social: Find bars, events and people near you" />
 <meta property="og:description" content="See what's happening around you, who's going, and an easy way in. No cold DMs. Just walk in and play." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MapChat Social" />
@@ -24,55 +24,206 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="MapChat Social: Come out and play" />
+<meta name="twitter:title" content="MapChat Social: Find bars, events and people near you" />
 <meta name="twitter:description" content="See what's happening around you, who's going, and an easy way in. No cold DMs. Just walk in and play." />
 <meta name="twitter:image" content="https://mapchat.social/assets/og-image.png" />
 
-<link rel="icon" type="image/png" href="assets/icon.png" />
-<link rel="apple-touch-icon" href="assets/icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="preload" as="image" type="image/webp" href="assets/hero-home.webp" fetchpriority="high" />
 <link rel="manifest" href="site.webmanifest" />
 
 <!-- Structured data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "MapChat",
-  "url": "https://mapchat.social",
-  "logo": "https://mapchat.social/assets/icon.png",
-  "sameAs": [
-    "https://www.instagram.com/mapchatsocial/",
-    "https://www.tiktok.com/@mapchat",
-    "https://www.linkedin.com/company/mapchatsocial/"
-  ],
-  "description": "MapChat is a location-based social discovery app built around third places: the bars, restaurants, and nightlife venues where community happens. Its mission is to help end the loneliness epidemic by helping people in the same physical space actually connect.",
-  "foundingLocation": { "@type": "Place", "name": "Los Angeles, California" },
-  "founder": { "@type": "Person", "name": "Benji Steely-Boehlke", "jobTitle": "Founder & CEO" },
-  "areaServed": ["Los Angeles", "Washington, D.C.", "New York City", "Boston", "Monadnock Region, New Hampshire"]
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mapchat.social/#org",
+      "name": "MapChat",
+      "alternateName": "MapChat Social",
+      "url": "https://mapchat.social/",
+      "logo": "https://mapchat.social/assets/icon.png",
+      "email": "hello@mapchat.social",
+      "description": "MapChat is a location-based social discovery app built around third places: the bars, restaurants, and nightlife venues where community happens. Its mission is to help end the loneliness epidemic by helping people in the same physical space actually connect.",
+      "disambiguatingDescription": "The Los Angeles company behind the MapChat Social app (App Store ID 6761695226, Google Play com.mapchat.mobile). Not affiliated with other apps named MapChat.",
+      "sameAs": [
+        "https://www.instagram.com/mapchatsocial/",
+        "https://www.tiktok.com/@mapchat",
+        "https://www.linkedin.com/company/mapchatsocial/"
+      ],
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Los Angeles, California"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Benji Steely-Boehlke",
+        "jobTitle": "Founder & CEO"
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "New York City"
+        },
+        {
+          "@type": "Place",
+          "name": "San Francisco Bay Area"
+        },
+        {
+          "@type": "Place",
+          "name": "Los Angeles"
+        },
+        {
+          "@type": "Place",
+          "name": "Dallas-Fort Worth"
+        },
+        {
+          "@type": "Place",
+          "name": "Orlando"
+        },
+        {
+          "@type": "Place",
+          "name": "Boston"
+        },
+        {
+          "@type": "Place",
+          "name": "Washington, D.C."
+        },
+        {
+          "@type": "Place",
+          "name": "Seattle"
+        },
+        {
+          "@type": "Place",
+          "name": "Sarasota and Bradenton"
+        },
+        {
+          "@type": "Place",
+          "name": "Hilton Head and the Lowcountry"
+        },
+        {
+          "@type": "Place",
+          "name": "Savannah"
+        },
+        {
+          "@type": "Place",
+          "name": "Monadnock and Southern New Hampshire"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mapchat.social/#website",
+      "name": "MapChat Social",
+      "alternateName": "MapChat",
+      "url": "https://mapchat.social/",
+      "publisher": {
+        "@id": "https://mapchat.social/#org"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://mapchat.social/#app",
+      "name": "MapChat Social",
+      "alternateName": "MapChat",
+      "operatingSystem": "iOS, Android",
+      "applicationCategory": "SocialNetworkingApplication",
+      "url": "https://mapchat.social/",
+      "installUrl": [
+        "https://apps.apple.com/us/app/mapchat-social/id6761695226",
+        "https://play.google.com/store/apps/details?id=com.mapchat.mobile"
+      ],
+      "sameAs": [
+        "https://apps.apple.com/us/app/mapchat-social/id6761695226",
+        "https://play.google.com/store/apps/details?id=com.mapchat.mobile"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://mapchat.social/#org"
+      },
+      "description": "MapChat Social is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's out, and an easy way to meet people there through waves and games."
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "MapChat Social",
-  "url": "https://mapchat.social"
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is MapChat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MapChat (MapChat Social in the app stores) is a free iPhone and Android app for going out. It shows you what's happening tonight at bars, restaurants and venues near you, who's checked in, and an easy way to meet them: wave, or jump into a game together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is MapChat free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Download, find what's happening near you, wave, and play for free. We'll always keep the core experience of getting out and meeting people free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I'm genuinely shy. Is this actually for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Especially for you. MapChat is built around removing the scary parts of going out: you can see who's there before you arrive, a wave does the introduction for you, and the games give the whole room a shared thing to talk about. No cold opening lines, no performing, just easy, low-stakes ways in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it find places and people near me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MapChat uses your location to surface bars, restaurants and events within walking distance, and shows live activity: who's interested, who's checked in, and where it's busy right now. You're only visible in a venue when you choose to check in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe? Who can see me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You're in control. You only appear in a venue room when you check in, chats only open when a wave is mutual, and you can unmatch or hide at any time. We never show your exact live location to strangers, just that you're at a venue, when you choose to be. Venues may also receive information about your visits. Our privacy policy has the details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the in-venue games?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Think Jackbox, but the players are the real people around you. Imprompto is a prompt-card party game hosted by our mascot Chrys, and everyone in the venue can join from their phone. There's also Crowd Oracle, Pair Play, Emoji Off and Trivia Night, plus card games like Spades and Hearts. On a night in, there's a new daily game to keep your streak going."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which cities is MapChat in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MapChat is live in 12 areas across the US: New York City, the San Francisco Bay Area, Los Angeles, Dallas-Fort Worth, Orlando, Boston and Massachusetts, Washington, D.C. (with Baltimore), Seattle, Sarasota and Bradenton, Hilton Head, Savannah, and the Monadnock region of New Hampshire. That's more than 41,000 bars, restaurants and venues, and we're adding more. See every city."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get my bar or restaurant on MapChat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Email hello@mapchat.social with your venue's name and city. We'll get you on the map, or update your hours, happy hours and events if you're already there."
+      }
+    }
+  ]
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "MapChat Social",
-  "operatingSystem": "iOS, Android",
-  "applicationCategory": "SocialNetworkingApplication",
-  "url": "https://mapchat.social",
-  "installUrl": "https://apps.apple.com/us/app/mapchat-social/id6761695226",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "A social discovery app that maps third places, shows you who is out, and helps people nearby meet in real life."
-}
-</script>
-
 <!-- Fonts: marketing layer = Space Grotesk display + Caveat hand -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -147,7 +298,7 @@ body{
   overflow-x:clip;
 }
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 
 /* ---------- shared furniture ---------- */
@@ -211,6 +362,12 @@ p{line-height:1.5}
 .store .s-top{font-size:10px;letter-spacing:.04em;opacity:.85;font-family:var(--font-sys);text-transform:uppercase}
 .store .s-big{font-size:18px;font-weight:600;line-height:1.1;font-family:var(--font-sys);letter-spacing:-0.01em}
 
+/* ---------- CITIES ---------- */
+.cities-sub{font-family:var(--font-sys);font-size:18px;color:#c9c9cf;max-width:560px;margin-top:22px}
+.cities-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 32px;margin-top:40px}
+.cities-list a{display:block;padding:17px 0;border-bottom:1px solid var(--hair-dark);font-size:19px;font-weight:600;letter-spacing:-.01em;transition:color .2s}
+.cities-list a:hover{color:#7d9bff}
+
 /* ---------- NAV ---------- */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
@@ -236,6 +393,8 @@ p{line-height:1.5}
 .nav-links a:hover{color:#fff}
 .nav-cta{padding:10px 20px;font-size:15px}
 .nav-toggle{display:none;font-size:26px;color:#fff}
+.nav-toggle svg{display:inline-block}
+ion-icon{display:inline-block;width:1em;height:1em} /* hold the space while icons load */
 
 /* ---------- HERO ---------- */
 .hero{
@@ -258,11 +417,13 @@ p{line-height:1.5}
   font-family:var(--font-sys);font-size:clamp(17px,2.1vw,20px);
   color:#c9c9cf;max-width:520px;margin:26px 0 0;line-height:1.55;
 }
-.hero-cities{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:20px 0 0;max-width:100%;
+.hero-cities{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px 8px;margin:20px 0 0;max-width:100%;
   font-family:var(--font-sys);font-size:14.5px;color:#aeb6cc;
   border:1px solid var(--hair-dark);background:rgba(255,255,255,.03);border-radius:9999px;padding:8px 15px}
-.hero-cities ion-icon{color:var(--electric-bright);font-size:17px}
+.hero-cities ion-icon{color:var(--electric-bright);font-size:17px;flex:none}
 .hero-cities strong{color:#fff;font-weight:600}
+.faq-a a{color:var(--electric);text-decoration:underline}
+.hero-cities a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:34px}
 .hero-rating{display:flex;align-items:center;gap:10px;margin-top:24px;margin-left:104px;color:#bdbdc4;font-family:var(--font-sys);font-size:14px}
 /* hero newsletter signup + add-your-city */
@@ -599,7 +760,7 @@ p{line-height:1.5}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .step{background:rgba(22,22,26,.72);border:1px solid var(--stroke-dark);border-radius:0;padding:32px 28px;position:relative;backdrop-filter:blur(6px)}
 .step .sn{font-family:var(--font-mono);font-size:13px;color:var(--electric-bright);letter-spacing:.1em}
-.step .mascot{height:96px;margin:8px 0 16px}
+.step .mascot{width:auto;height:96px;margin:8px 0 16px}
 .step h3{font-size:24px;letter-spacing:-0.02em;color:#fff}
 .step p{font-family:var(--font-sys);font-size:15px;color:#b6bcc9;margin-top:12px;line-height:1.55}
 .step .edge{position:absolute;top:0;left:0;width:100%;height:4px;background:var(--electric)}
@@ -644,7 +805,9 @@ p{line-height:1.5}
 .faq-q{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 4px;font-family:var(--font-display);font-size:clamp(18px,2.4vw,23px);font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
 .faq-q ion-icon{font-size:24px;color:var(--electric);flex:none;transition:transform .3s var(--ease)}
 .faq-item.open .faq-q ion-icon{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.faq-h{font:inherit;letter-spacing:inherit}
+.faq-a{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .35s var(--ease), visibility .35s}
+.faq-item.open .faq-a{visibility:visible}
 .faq-a p{font-family:var(--font-sys);font-size:16px;color:#4a4a4a;line-height:1.6;padding:0 4px 26px;max-width:680px}
 
 /* ---------- FINAL CTA / EMAIL ---------- */
@@ -680,7 +843,7 @@ p{line-height:1.5}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:48px}
 .foot-brand img{width:40px;margin-bottom:14px}
 .foot-brand p{font-family:var(--font-sys);font-size:14px;color:var(--mute-dark);line-height:1.55;max-width:260px}
-.foot-col h5{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-dark);margin-bottom:16px}
+.foot-col .foot-h{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-dark);margin-bottom:16px;font-weight:700;line-height:inherit}
 .foot-col a{display:block;font-family:var(--font-sys);font-size:15px;color:#cfcfd6;margin-bottom:11px;transition:color .2s}
 .foot-col a:hover{color:#fff}
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:28px;border-top:1px solid var(--hair-dark)}
@@ -689,6 +852,11 @@ p{line-height:1.5}
 .foot-social a{width:38px;height:38px;border-radius:50%;border:1px solid var(--hair-dark);display:flex;align-items:center;justify-content:center;color:#cfcfd6;transition:all .2s}
 .foot-social a:hover{background:var(--electric);border-color:var(--electric);color:#fff}
 .foot-social ion-icon{font-size:18px}
+
+/* ---------- keyboard access (same as about.html) ---------- */
+a:focus-visible,button:focus-visible{outline:2px solid var(--electric-bright);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--electric);color:#fff;padding:12px 18px;z-index:200}
+.skip:focus{left:0}
 
 /* ---------- reveal animation ---------- */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease), transform .7s var(--ease)}
@@ -800,61 +968,64 @@ p{line-height:1.5}
   /* footer: brand on top, link columns side by side */
   .foot-grid{grid-template-columns:repeat(3,1fr);gap:26px 12px}
   .foot-brand{grid-column:1/-1}
-  .foot-col h4{font-size:.62rem;letter-spacing:.08em;margin-bottom:11px}
   .foot-col a{font-size:12.5px;margin-bottom:9px}
   .stats-grid{grid-template-columns:1fr}
   .stat + .stat{border-left:none;border-top:1px solid rgba(255,255,255,.18)}
   .stat:nth-child(3){border-top:1px solid rgba(255,255,255,.18)}
 }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}.faq-a{max-height:none;visibility:visible}</style></noscript>
 
 <!-- Cloudflare Web Analytics — cookieless; beacon token configured in assets/analytics.js -->
 <script defer src="assets/analytics.js"></script>
 <script defer src="assets/track-store-clicks.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- ===================== NAV ===================== -->
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="#top" class="brand">
-      <img src="assets/icon.png" alt="MapChat butterfly logo" />
+      <img src="assets/icon-96.png" width="34" height="34" alt="MapChat butterfly logo" />
       <span class="name">MapChat</span>
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="#games">Games</a>
+      <a href="#cities">Cities</a>
       <a href="#faq">FAQ</a>
     </div>
     <a href="#get" class="btn btn-primary nav-cta">Get the app</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu"><ion-icon name="menu-outline"></ion-icon></button>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg width="26" height="26" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" aria-hidden="true"><path d="M80 160h352M80 256h352M80 352h352"/></svg></button>
   </div>
 </nav>
 
+<main id="main">
 <!-- ===================== HERO ===================== -->
-<header class="hero" id="top">
+<section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="kicker"><span class="dot"></span>Location-based social discovery</span>
       <h1>Come out <br/>and <span class="play">PLAY.</span></h1>
       <span class="scribble" style="position:static;display:inline-block;margin:16px 0 0;transform:none">no cold DMs · no standing by the bar alone</span>
       <p class="hero-sub">MapChat shows you what's happening around you right now, who's out, where they're going, and an easy way in. Wave to break the ice, let the games do the talking, and turn "I should go out more" into tonight.</p>
-      <p class="hero-cities"><ion-icon name="location"></ion-icon> Now live in <strong>LA</strong>, <strong>DC</strong>, <strong>New York</strong>, <strong>Boston</strong> &amp; <strong>Monadnock</strong></p>
+      <p class="hero-cities"><ion-icon name="location"></ion-icon> <span>Now live in <strong>LA</strong>, <strong>New York</strong>, <strong>DC</strong>, <strong>Dallas</strong>, <strong>the Bay Area</strong> &amp; <a href="#cities">more cities</a></span></p>
 
       <!-- hero mascot cast: desktop = absolute scattered arch overlay; mobile = stacked contained row -->
       <div class="hero-cast" aria-hidden="true">
         <svg class="cast-path" viewBox="0 0 320 100" preserveAspectRatio="none"><path d="M 14 86 C 92 84 134 60 176 50 S 256 22 306 14" /></svg>
         <figure class="cast-node n-wiggles">
-          <img src="assets/mascot-wiggles.png" alt="" />
+          <img src="assets/mascot-wiggles.webp" width="200" height="110" alt="" />
           <figcaption>the “maybe”</figcaption>
         </figure>
         <figure class="cast-node n-chrys">
-          <img src="assets/mascot-chrys.png" alt="" />
+          <img src="assets/mascot-chrys.webp" width="180" height="250" alt="" />
           <figcaption>the wave</figcaption>
         </figure>
         <figure class="cast-node n-flutters">
-          <img src="assets/mascot-flutters.png" alt="" />
+          <img src="assets/mascot-flutters.webp" width="327" height="258" alt="" />
           <figcaption>the night</figcaption>
         </figure>
       </div>
@@ -877,7 +1048,7 @@ p{line-height:1.5}
       <div class="phone">
         <div class="notch"></div>
         <div class="screen">
-          <img src="assets/hero-home.jpg" class="screen-img" alt="MapChat home screen showing tonight's events and specials near you in Los Angeles" />
+          <img src="assets/hero-home.webp" width="600" height="1300" fetchpriority="high" class="screen-img" alt="MapChat home screen showing tonight's events and specials near you in Los Angeles" />
         </div>
       </div>
     </div>
@@ -885,7 +1056,7 @@ p{line-height:1.5}
 
   <!-- desktop: rising arch across the hero (copy -> phone) -->
   <svg class="hero-path" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true"><path d="M 55 690 C 300 685 520 645 705 595 S 1095 285 1400 155" /></svg>
-</header>
+</section>
 
 <!-- ===================== CLAIM (Why MapChat exists) ===================== -->
 <section class="section claim">
@@ -914,21 +1085,21 @@ p{line-height:1.5}
       <div class="step reveal">
         <div class="edge"></div>
         <div class="sn">STEP 01</div>
-        <img src="assets/mascot-wiggles.png" class="mascot" alt="Wiggles" />
+        <img src="assets/mascot-wiggles.webp" width="200" height="110" loading="lazy" class="mascot" alt="Wiggles" />
         <h3>Open the map</h3>
         <p>See what's happening around you right now, who's out, where it's busy, and what's worth leaving the house for tonight.</p>
       </div>
       <div class="step reveal">
         <div class="edge"></div>
         <div class="sn">STEP 02</div>
-        <img src="assets/mascot-chrys.png" class="mascot" alt="Chrys" />
-        <h3>Wave & play</h3>
+        <img src="assets/mascot-chrys.webp" width="180" height="250" loading="lazy" class="mascot" alt="Chrys" />
+        <h3>Wave &amp; play</h3>
         <p>Check in, wave at the room, and jump into a game. The icebreaker happens for you, no opening line to overthink.</p>
       </div>
       <div class="step reveal">
         <div class="edge"></div>
         <div class="sn">STEP 03</div>
-        <img src="assets/mascot-flutters.png" class="mascot" alt="Flutters" />
+        <img src="assets/mascot-flutters.webp" width="327" height="258" loading="lazy" class="mascot" alt="Flutters" />
         <h3>Actually connect</h3>
         <p>Waves become chats, chats become plans, and "I never go out" quietly turns into your regular Friday. That's the whole point.</p>
       </div>
@@ -942,7 +1113,7 @@ p{line-height:1.5}
     <div class="screens-head reveal">
       <span class="kicker"><span class="dot"></span>A look inside</span>
       <h2 class="display">Everything you need to walk in easy.</h2>
-      <p>From your couch to a table full of people, in four taps.</p>
+      <p>From your couch to a table full of people.</p>
     </div>
     <div class="screens-grid">
 
@@ -953,7 +1124,7 @@ p{line-height:1.5}
           <div class="phone">
             <div class="notch"></div>
             <div class="screen">
-              <img src="assets/hero-map.jpg" class="screen-img" alt="MapChat live map of events near you" loading="lazy" />
+              <img src="assets/hero-map.webp" width="600" height="1300" class="screen-img" alt="MapChat live map of events near you" loading="lazy" />
             </div>
           </div>
         </div>
@@ -966,7 +1137,7 @@ p{line-height:1.5}
           <div class="phone">
             <div class="notch"></div>
             <div class="screen">
-              <img src="assets/hero-venue.jpg" class="screen-img" alt="MapChat venue screen showing who's here now at a bar in Studio City" loading="lazy" />
+              <img src="assets/hero-venue.webp" width="600" height="1300" class="screen-img" alt="MapChat venue screen showing who's here now at a bar in Studio City" loading="lazy" />
             </div>
           </div>
         </div>
@@ -979,7 +1150,7 @@ p{line-height:1.5}
           <div class="phone">
             <div class="notch"></div>
             <div class="screen">
-              <img src="assets/hero-games.jpg" class="screen-img" alt="MapChat Games screen showing party games: Imprompto, Emoji Off and Pair Play" loading="lazy" />
+              <img src="assets/hero-games.webp" width="600" height="1300" class="screen-img" alt="MapChat Games screen showing party games: Imprompto, Emoji Off and Pair Play" loading="lazy" />
             </div>
           </div>
         </div>
@@ -992,7 +1163,7 @@ p{line-height:1.5}
           <div class="phone">
             <div class="notch"></div>
             <div class="screen">
-              <img src="assets/hero-waves.jpg" class="screen-img" alt="MapChat Social screen showing waves from people nearby" loading="lazy" />
+              <img src="assets/hero-waves.webp" width="600" height="1300" class="screen-img" alt="MapChat Social screen showing waves from people nearby" loading="lazy" />
             </div>
           </div>
         </div>
@@ -1019,7 +1190,7 @@ p{line-height:1.5}
       <div class="phone">
         <div class="notch"></div>
         <div class="screen">
-          <img src="assets/hero-games.jpg" class="screen-img" alt="MapChat Games screen showing party games: Imprompto, Emoji Off and Pair Play" loading="lazy" />
+          <img src="assets/hero-games.webp" width="600" height="1300" class="screen-img" alt="MapChat Games screen showing party games: Imprompto, Emoji Off and Pair Play" loading="lazy" />
         </div>
       </div>
     </div>
@@ -1029,27 +1200,27 @@ p{line-height:1.5}
 <!-- ===================== TRENDING TONIGHT (poster wall + overlapping text) ===================== -->
 <section class="section trending" id="trending">
   <div class="trend-collage" aria-hidden="true">
-    <div class="ctile tg1"><span class="ct-name">Taco Tuesday Throwdown</span><span class="ct-meta">La Cevicheria</span></div>
-    <div class="ctile tg2"><span class="ct-name">Vinyl &amp; Vino</span><span class="ct-meta">The Brig</span></div>
-    <div class="ctile tg3"><span class="ct-name">Karaoke Catastrophe</span><span class="ct-meta">Townhouse</span></div>
-    <div class="ctile tg4"><span class="ct-name">Trivia for Show-Offs</span><span class="ct-meta">Abbot's Pizza</span></div>
-    <div class="ctile tg5"><span class="ct-name">Silent Disco</span><span class="ct-meta">The Rooftop</span></div>
-    <div class="ctile tg6"><span class="ct-name">Open Mic Night</span><span class="ct-meta">Café Collage</span></div>
-    <div class="ctile tg7"><span class="ct-name">Board-Game Bar Crawl</span><span class="ct-meta">Hopfields</span></div>
-    <div class="ctile tg2"><span class="ct-name">Natural Wine Night</span><span class="ct-meta">Tasting Room</span></div>
-    <div class="ctile tg4"><span class="ct-name">Rooftop Sunset Set</span><span class="ct-meta">Sky Bar</span></div>
-    <div class="ctile tg6"><span class="ct-name">Salsa &amp; Sangria</span><span class="ct-meta">El Patio</span></div>
-    <div class="ctile tg3"><span class="ct-name">Comedy Cellar</span><span class="ct-meta">The Basement</span></div>
-    <div class="ctile tg1"><span class="ct-name">Pub Quiz Pandemonium</span><span class="ct-meta">The Anchor</span></div>
-    <div class="ctile tg5"><span class="ct-name">Late-Night Ramen Run</span><span class="ct-meta">Slurp Bar</span></div>
-    <div class="ctile tg7"><span class="ct-name">Jazz &amp; Whiskey</span><span class="ct-meta">Blue Note</span></div>
-    <div class="ctile tg2"><span class="ct-name">Beer Pong League</span><span class="ct-meta">Hopfields</span></div>
-    <div class="ctile tg4"><span class="ct-name">Sketch Comedy Night</span><span class="ct-meta">The Loft</span></div>
-    <div class="ctile tg6"><span class="ct-name">Tiki Tuesday</span><span class="ct-meta">Lost Lagoon</span></div>
-    <div class="ctile tg3"><span class="ct-name">Vinyl &amp; Vino</span><span class="ct-meta">The Brig</span></div>
-    <div class="ctile tg5"><span class="ct-name">Karaoke Catastrophe</span><span class="ct-meta">Townhouse</span></div>
-    <div class="ctile tg1"><span class="ct-name">Open Mic Night</span><span class="ct-meta">Café Collage</span></div>
-    <div class="ctile tg7"><span class="ct-name">Silent Disco</span><span class="ct-meta">The Rooftop</span></div>
+    <div class="ctile tg1"><span class="ct-name">Taco Tuesday Throwdown</span><span class="ct-meta">Taqueria</span></div>
+    <div class="ctile tg2"><span class="ct-name">Vinyl &amp; Vino</span><span class="ct-meta">Wine bar</span></div>
+    <div class="ctile tg3"><span class="ct-name">Karaoke Catastrophe</span><span class="ct-meta">Karaoke bar</span></div>
+    <div class="ctile tg4"><span class="ct-name">Trivia for Show-Offs</span><span class="ct-meta">Neighborhood pub</span></div>
+    <div class="ctile tg5"><span class="ct-name">Silent Disco</span><span class="ct-meta">Rooftop bar</span></div>
+    <div class="ctile tg6"><span class="ct-name">Open Mic Night</span><span class="ct-meta">Café</span></div>
+    <div class="ctile tg7"><span class="ct-name">Board-Game Bar Crawl</span><span class="ct-meta">Taproom</span></div>
+    <div class="ctile tg2"><span class="ct-name">Natural Wine Night</span><span class="ct-meta">Wine bar</span></div>
+    <div class="ctile tg4"><span class="ct-name">Rooftop Sunset Set</span><span class="ct-meta">Rooftop bar</span></div>
+    <div class="ctile tg6"><span class="ct-name">Salsa &amp; Sangria</span><span class="ct-meta">Patio bar</span></div>
+    <div class="ctile tg3"><span class="ct-name">Stand-Up Showcase</span><span class="ct-meta">Basement club</span></div>
+    <div class="ctile tg1"><span class="ct-name">Pub Quiz Pandemonium</span><span class="ct-meta">Corner pub</span></div>
+    <div class="ctile tg5"><span class="ct-name">Late-Night Ramen Run</span><span class="ct-meta">Ramen bar</span></div>
+    <div class="ctile tg7"><span class="ct-name">Jazz &amp; Whiskey</span><span class="ct-meta">Jazz bar</span></div>
+    <div class="ctile tg2"><span class="ct-name">Beer Pong League</span><span class="ct-meta">Taproom</span></div>
+    <div class="ctile tg4"><span class="ct-name">Sketch Comedy Night</span><span class="ct-meta">Black box theater</span></div>
+    <div class="ctile tg6"><span class="ct-name">Tiki Tuesday</span><span class="ct-meta">Tiki bar</span></div>
+    <div class="ctile tg3"><span class="ct-name">Vinyl &amp; Vino</span><span class="ct-meta">Wine bar</span></div>
+    <div class="ctile tg5"><span class="ct-name">Karaoke Catastrophe</span><span class="ct-meta">Karaoke bar</span></div>
+    <div class="ctile tg1"><span class="ct-name">Open Mic Night</span><span class="ct-meta">Café</span></div>
+    <div class="ctile tg7"><span class="ct-name">Silent Disco</span><span class="ct-meta">Rooftop bar</span></div>
   </div>
   <div class="trend-scrim" aria-hidden="true"></div>
   <div class="wrap">
@@ -1134,7 +1305,7 @@ p{line-height:1.5}
 <section class="section founder" id="story">
   <div class="wrap founder-grid">
     <div class="founder-photo reveal">
-      <img src="assets/founder.jpg" alt="Benji Steely-Boehlke, founder of MapChat" loading="lazy" />
+      <img src="assets/founder.webp" width="1000" height="1333" alt="Benji Steely-Boehlke, founder of MapChat" loading="lazy" />
       <div class="founder-cap">
         <div class="fc-name">Benji Steely-Boehlke</div>
         <div class="fc-role">Founder, MapChat</div>
@@ -1153,6 +1324,31 @@ p{line-height:1.5}
   </div>
 </section>
 
+<!-- ===================== CITIES (keep in step with data/cities.json; scripts/build_cities.py checks) ===================== -->
+<section class="section cities" id="cities">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker"><span class="dot"></span>Where we're live</span>
+      <h2 class="display" style="margin-top:18px">Find your city.</h2>
+      <p class="cities-sub">41,000+ bars, restaurants and venues on the map, and growing. Pick your city to see which nights are biggest.</p>
+    </div>
+    <ul class="cities-list reveal">
+      <li><a href="/cities/new-york">New York City</a></li>
+      <li><a href="/cities/san-francisco-bay-area">San Francisco Bay Area</a></li>
+      <li><a href="/cities/los-angeles">Los Angeles</a></li>
+      <li><a href="/cities/dallas-fort-worth">Dallas-Fort Worth</a></li>
+      <li><a href="/cities/orlando">Orlando</a></li>
+      <li><a href="/cities/boston">Boston</a></li>
+      <li><a href="/cities/washington-dc">Washington, D.C.</a></li>
+      <li><a href="/cities/seattle">Seattle</a></li>
+      <li><a href="/cities/sarasota">Sarasota and Bradenton</a></li>
+      <li><a href="/cities/hilton-head">Hilton Head and the Lowcountry</a></li>
+      <li><a href="/cities/savannah">Savannah</a></li>
+      <li><a href="/cities/monadnock">Monadnock and Southern New Hampshire</a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ===================== FAQ ===================== -->
 <section class="section faq" id="faq">
   <div class="wrap">
@@ -1162,28 +1358,36 @@ p{line-height:1.5}
     </div>
     <div id="faqList">
       <div class="faq-item reveal">
-        <button class="faq-q">Is MapChat free? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>Yes. Download, find what's happening near you, wave, and play for free. We'll always keep the core experience of getting out and meeting people free.</p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">What is MapChat? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>MapChat (MapChat Social in the app stores) is a free iPhone and Android app for going out. It shows you what's happening tonight at bars, restaurants and venues near you, who's checked in, and an easy way to meet them: wave, or jump into a game together.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">I'm genuinely shy. Is this actually for me? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>Especially for you. MapChat is built around removing the scary parts of going out: you can see who's there before you arrive, a wave does the introduction for you, and the games give the whole room a shared thing to talk about. No cold opening lines, no performing, just easy, low-stakes ways in.</p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">Is MapChat free? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>Yes. Download, find what's happening near you, wave, and play for free. We'll always keep the core experience of getting out and meeting people free.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">How does it find places and people near me? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>MapChat uses your location to surface bars, restaurants and events within walking distance, and shows live activity: who's interested, who's checked in, and where it's busy right now. You're only visible in a venue when you choose to check in.</p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">I'm genuinely shy. Is this actually for me? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Especially for you. MapChat is built around removing the scary parts of going out: you can see who's there before you arrive, a wave does the introduction for you, and the games give the whole room a shared thing to talk about. No cold opening lines, no performing, just easy, low-stakes ways in.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">Is it safe? Who can see me? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>You're in control. You only appear in a venue room when you check in, chats only open when a wave is mutual, and you can unmatch or hide at any time. We never show your exact live location to strangers, just that you're at a venue, when you choose to be.</p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">How does it find places and people near me? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>MapChat uses your location to surface bars, restaurants and events within walking distance, and shows live activity: who's interested, who's checked in, and where it's busy right now. You're only visible in a venue when you choose to check in.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">What are the in-venue games? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>Think Jackbox, but the players are the real people around you. Our first game, Imprompto, is a prompt-card party game hosted by our mascot Chrys. Everyone in the venue can join from their phone. More games (Crowd Oracle, Pair Play and others) are on the way.</p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">Is it safe? Who can see me? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>You're in control. You only appear in a venue room when you check in, chats only open when a wave is mutual, and you can unmatch or hide at any time. We never show your exact live location to strangers, just that you're at a venue, when you choose to be. Venues may also receive information about your visits. <a href="/privacy-policy">Our privacy policy has the details.</a></p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">Which cities is MapChat in? <ion-icon name="add-outline"></ion-icon></button>
-        <div class="faq-a"><p>MapChat is live right now in <strong>LA</strong>, <strong>DC</strong>, <strong>New York</strong>, <strong>Boston</strong>, and <strong>Monadnock</strong>, on both iOS and Android, and we're lighting up new cities one by one. Download the app to see what's happening near you, and if your area is quiet, your check-ins help bring it to life.</p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">What are the in-venue games? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Think Jackbox, but the players are the real people around you. Imprompto is a prompt-card party game hosted by our mascot Chrys, and everyone in the venue can join from their phone. There's also Crowd Oracle, Pair Play, Emoji Off and Trivia Night, plus card games like Spades and Hearts. On a night in, there's a new daily game to keep your streak going.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3 class="faq-h"><button class="faq-q" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">Which cities is MapChat in? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>MapChat is live in 12 areas across the US: New York City, the San Francisco Bay Area, Los Angeles, Dallas-Fort Worth, Orlando, Boston and Massachusetts, Washington, D.C. (with Baltimore), Seattle, Sarasota and Bradenton, Hilton Head, Savannah, and the Monadnock region of New Hampshire. That's more than 41,000 bars, restaurants and venues, and we're adding more. <a href="/cities/">See every city.</a></p></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3 class="faq-h"><button class="faq-q" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">How do I get my bar or restaurant on MapChat? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Email <a href="mailto:hello@mapchat.social">hello@mapchat.social</a> with your venue's name and city. We'll get you on the map, or update your hours, happy hours and events if you're already there.</p></div>
       </div>
     </div>
   </div>
@@ -1210,9 +1414,9 @@ p{line-height:1.5}
       <div class="final-signup">
         <p class="news-prompt">New spots and events drop every week. Want the heads-up?</p>
         <form class="email-form" id="emailForm">
-          <input type="email" id="emailInput" placeholder="Your email" maxlength="254" required />
+          <input type="email" id="emailInput" name="email" aria-label="Your email" autocomplete="email" placeholder="Your email" maxlength="254" required />
           <span class="hn-city-wrap">
-            <input type="text" name="city" class="hn-city" placeholder="Your city (where should we land next?)" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cityList" autocomplete="off" />
+            <input type="text" name="city" class="hn-city" aria-label="Your city" placeholder="Your city (where should we land next?)" maxlength="80" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cityList" autocomplete="off" />
             <div class="city-list" id="cityList" role="listbox" aria-label="City suggestions"></div>
           </span>
           <input type="text" name="company" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -1220,37 +1424,40 @@ p{line-height:1.5}
           <button type="submit" class="btn btn-primary">Save me a spot</button>
         </form>
         <div class="email-note">No spam, just new cities, new games, and the occasional nudge to go outside.</div>
-        <div class="email-ok" id="emailOk">See you out there <svg class="ok-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g transform="rotate(-13 24 26)"><path d="M12.5 14.5h9l-1.1 11.2a3.3 3.3 0 0 1-6.8 0z" fill="#6fb8ff"/><rect x="16.4" y="28" width="1.6" height="6.5" rx=".8" fill="#6fb8ff"/><rect x="13" y="34" width="8.4" height="2.2" rx="1.1" fill="#6fb8ff"/></g><g transform="rotate(13 24 26)"><path d="M26.5 14.5h9l-1.1 11.2a3.3 3.3 0 0 1-6.8 0z" fill="#3f7fff"/><rect x="30.4" y="28" width="1.6" height="6.5" rx=".8" fill="#3f7fff"/><rect x="27" y="34" width="8.4" height="2.2" rx="1.1" fill="#3f7fff"/></g><path d="M24 7.5v3.2M20.8 9.4l1.7 1.7M27.2 9.4l-1.7 1.7" stroke="#ffd56b" stroke-width="1.9" stroke-linecap="round"/></svg> We'll buzz you the second your city's live.</div>
-        <div class="email-err" id="emailErr">Hmm, that didn't go through. Mind trying again in a moment?</div>
-        <div class="email-blocked" id="emailBlocked">That looks like a disposable email address — mind using a real one? That's where the heads-up lands.</div>
+        <div class="email-ok" id="emailOk" role="status">See you out there <svg class="ok-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g transform="rotate(-13 24 26)"><path d="M12.5 14.5h9l-1.1 11.2a3.3 3.3 0 0 1-6.8 0z" fill="#6fb8ff"/><rect x="16.4" y="28" width="1.6" height="6.5" rx=".8" fill="#6fb8ff"/><rect x="13" y="34" width="8.4" height="2.2" rx="1.1" fill="#6fb8ff"/></g><g transform="rotate(13 24 26)"><path d="M26.5 14.5h9l-1.1 11.2a3.3 3.3 0 0 1-6.8 0z" fill="#3f7fff"/><rect x="30.4" y="28" width="1.6" height="6.5" rx=".8" fill="#3f7fff"/><rect x="27" y="34" width="8.4" height="2.2" rx="1.1" fill="#3f7fff"/></g><path d="M24 7.5v3.2M20.8 9.4l1.7 1.7M27.2 9.4l-1.7 1.7" stroke="#ffd56b" stroke-width="1.9" stroke-linecap="round"/></svg> We'll buzz you when there's something good.</div>
+        <div class="email-err" id="emailErr" role="alert">Hmm, that didn't go through. Mind trying again in a moment?</div>
+        <div class="email-blocked" id="emailBlocked" role="alert">That looks like a disposable email address. Mind using a real one? That's where the heads-up lands.</div>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ===================== FOOTER ===================== -->
 <footer class="footer">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="assets/icon.png" alt="MapChat" loading="lazy" />
+        <img src="assets/icon-96.png" width="96" height="96" alt="MapChat" loading="lazy" />
         <p>MapChat is a location-based social-discovery app. Find what's happening nearby, see who's going, wave to break the ice, and play. Come out and play.</p>
       </div>
       <div class="foot-col">
-        <h5>Product</h5>
+        <p class="foot-h">Product</p>
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#games">Games</a>
+        <a href="/cities/">Cities</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="foot-col">
-        <h5>Get the app</h5>
+        <p class="foot-h">Get the app</p>
         <a href="https://apps.apple.com/us/app/mapchat-social/id6761695226" target="_blank" rel="noopener noreferrer">iOS · App Store</a>
         <a href="https://play.google.com/store/apps/details?id=com.mapchat.mobile&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Android · Google Play</a>
-        <a href="#get">Get launch news</a>
+        <a href="#get">Get the newsletter</a>
       </div>
       <div class="foot-col">
-        <h5>Company</h5>
+        <p class="foot-h">Company</p>
         <a href="/about">About</a>
         <a href="/privacy-policy">Privacy</a>
         <a href="/tos">Terms</a>
@@ -1276,9 +1483,16 @@ onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
 
 /* mobile menu */
 const toggle = document.getElementById('navToggle');
-toggle.addEventListener('click', () => nav.classList.toggle('open'));
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+};
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 document.querySelectorAll('#navLinks a, .nav-cta').forEach(a =>
-  a.addEventListener('click', () => nav.classList.remove('open')));
+  a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+});
 
 /* scroll reveal */
 const io = new IntersectionObserver((entries) => {
@@ -1294,8 +1508,9 @@ document.querySelectorAll('.faq-item').forEach(item => {
     const open = item.classList.contains('open');
     document.querySelectorAll('.faq-item').forEach(o => {
       o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null;
+      o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
     });
-    if (!open){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    if (!open){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; q.setAttribute('aria-expanded', 'true'); }
   });
 });
 
