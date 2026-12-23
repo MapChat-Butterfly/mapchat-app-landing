@@ -1,0 +1,35 @@
+name: Tell search engines what changed
+
+# After the site updates, send the sitemap's pages to IndexNow, which Bing and
+# the assistants built on it read. The key file at the site root proves the
+# site is ours. It is public by design.
+
+on:
+  push:
+    branches: [main]
+    paths: ["sitemap.xml", "**.html", "llms.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the site to publish
+        run: sleep 150
+      - name: Send the sitemap's pages to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          key = "ae3aca3fe2962fe4256f83ea7ed80e82"
+          urls = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml").read())
+          body = json.dumps({"host": "mapchat.social", "key": key,
+                             "keyLocation": f"https://mapchat.social/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow answered", r.status, "for", len(urls), "pages")
+          PY

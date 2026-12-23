@@ -60,8 +60,11 @@ def place(c):
 
 def fit(make, c):
     """A title with the city's full name, or its short one when that runs long."""
-    long = make(place(c))
-    return long if len(long) <= 65 else make(c["short"])
+    for name in (place(c), c["short"]):
+        title = make(name)
+        if len(title) <= 62:
+            return title
+    return title.replace(" | MapChat", "")
 
 
 def page(title, desc, url, ld, body):
@@ -483,7 +486,7 @@ def pool_hub(data):
       <p class="source">Venues tagged with a pool table on MapChat as of {month(data)}. Tables come and go, so call ahead if your night depends on it.</p>
       {ALL_NAMES}
     </section>
-{picks_section("pool", cities, "Pool tables")}    <section class="wrap qa">
+{picks_section("pool", cities, "Pool tables")}{know_section("pool", "Pool tables")}    <section class="wrap qa">
       <h2>Good questions</h2>
 {faq_html(qa)}
     </section>
@@ -587,6 +590,103 @@ def picked_names(key, c):
             else f" One that has been around a while: {names[0]}.")
 
 
+# Features whose DC row in data/cities.json names neighborhoods in D.C., Arlington and Alexandria,
+# not the whole DC and Baltimore area, where the top spots by count are far suburbs.
+DC_CORE = {"arcade", "board-games", "darts", "hookah", "jukebox", "sunday-ticket", "patio", "shuffleboard", "rooftop"}
+
+KNOW = {
+    "pool": [
+        ("What it costs", "Most bar tables are coin operated, usually a dollar or two a game. Pool halls rent tables by the hour instead."),
+        ("How to get a game", "The usual bar rule is to put your quarters on the rail to claim the next game. The winner keeps the table, so it's an easy way to meet whoever is playing."),
+        ("Agree on the rules first", "Bar rules for eight ball vary from place to place. Ask before the break whether shots have to be called."),
+    ],
+    "darts": [
+        ("The two bar games", "501, where you count down to exactly zero, and Cricket, where you close out 15 through 20 and the bullseye."),
+        ("Two kinds of board", "Steel tip boards are bristle and you keep score by hand. Soft tip boards are electronic and keep score for you."),
+        ("How to get a game", "Put your name on the chalkboard if there is one, or ask whoever is playing if you can take on the winner."),
+    ],
+    "arcade": [
+        ("Check the age rule", "Most arcade bars are 21 and up at night. Some let all ages in during the day."),
+        ("How you pay", "Machines run on quarters, tokens or a reloadable card, depending on the bar. Some bars run free play nights."),
+        ("An easy way in", "Two player cabinets do the introductions for you. Asking a stranger for a round of a racing or fighting game is normal here."),
+    ],
+    "board-games": [
+        ("Cafe or bar", "Board game cafes usually charge a small table fee for the use of the library. Bars with a shelf of games usually don't."),
+        ("You don't need to know the rules", "Many cafes have staff who will pick a game for your group and teach it."),
+        ("Going alone", "Look for an open play or meetup night, where the point is to join a table of people you don't know yet."),
+    ],
+    "pinball": [
+        ("What it costs", "Most machines cost between 50 cents and a dollar a game. Plenty still take quarters, so bring some."),
+        ("Leagues welcome beginners", "A lot of pinball bars host a weekly league or a monthly tournament. It's a room full of people who want to talk about the game."),
+        ("Not sure what to shoot for", "Newer machines show the goals on a screen. On older ones, read the card under the glass near the flippers."),
+    ],
+    "shuffleboard": [
+        ("How it works", "You play one on one or in pairs, taking turns sliding four weights each down the table. Only the side with the weight furthest down scores that round."),
+        ("How long a game is", "Most bar games go to 15 or 21 points."),
+        ("Mind the table", "It's dusted with fine wax so the weights glide. Don't lean on it or set a drink on it."),
+    ],
+    "cornhole": [
+        ("The setup", "Two boards sit 27 feet apart. A bag on the board is worth one point and a bag in the hole is worth three."),
+        ("The scoring", "Points cancel out, so only the difference between the two sides counts each round. First to 21 wins."),
+        ("When to find it", "It's mostly a brewery and patio game, so expect it when the weather is good. Many breweries run a weekly cornhole night."),
+    ],
+    "dog-friendly": [
+        ("It usually means the patio", "Health rules in most places keep pets out of rooms where food is made or served. Service animals are the exception."),
+        ("Before you go", "Bring a leash and water, and check the bar's own rules. Some set hours for dogs."),
+        ("An easy opener", "A dog starts conversations for you. People will come over."),
+    ],
+    "rooftop": [
+        ("They're seasonal", "In colder cities many rooftops close for winter, or enclose and heat the space."),
+        ("Check the door policy", "Popular ones take reservations, charge a cover on weekend nights or have a dress code."),
+        ("The easy time to go", "Right at opening, or around sunset on a weeknight."),
+    ],
+    "patio": [
+        ("Patio covers a lot", "Sidewalk tables, back gardens, beer gardens and decks all count."),
+        ("Seating", "Most patios are first come, first served, even where the dining room takes reservations."),
+        ("Hours", "Many stay open in cooler months with heaters or fire pits. Outdoor seating often closes earlier than the bar because of noise rules."),
+    ],
+    "fireplace": [
+        ("Gas or wood", "Most are gas now. The bars that still burn wood tend to say so."),
+        ("The seats go first", "Get there early on a cold night, or go on a weeknight."),
+        ("It's seasonal", "The season runs roughly from late fall to early spring. Many places don't light the fire in summer."),
+    ],
+    "jukebox": [
+        ("Most are digital now", "You pay by card or through an app such as TouchTunes, and can pick from a huge catalog."),
+        ("The old ones are special", "A few bars keep a CD or 45 jukebox with a hand picked selection. Regulars are proud of those."),
+        ("Jukebox manners", "You can usually pay extra to jump the queue. Read the room before you play ten songs in a row."),
+    ],
+    "hookah": [
+        ("How it works", "You order by flavor and the table usually shares one hookah. A session lasts about an hour."),
+        ("Age", "The federal minimum age to buy tobacco is 21, so most lounges are 21 and up."),
+        ("Good to know", "Some lounges serve no alcohol and stay open late. Hookah smoke carries health risks like other tobacco smoke."),
+    ],
+    "soccer": [
+        ("The hours are different", "European matches air in the morning and early afternoon in the US, so soccer bars often open early on weekends."),
+        ("Supporters clubs", "Many soccer bars are home to the local supporters club for one team. Everyone is welcome, and it gets loud."),
+        ("Big matches", "For derbies, cup finals and the World Cup, get there early. Some bars charge a cover or sell tickets."),
+    ],
+    "sunday-ticket": [
+        ("What it is", "NFL Sunday Ticket carries the Sunday afternoon games that aren't on local TV. It's how one bar can show every game at once."),
+        ("Find your team's bar", "Many bars are the local home for one out of town team's fans. Ask which game has the sound on."),
+        ("West Coast mornings", "The early games kick off at 1 PM Eastern, which is 10 AM Pacific, so bars out west open for breakfast."),
+    ],
+}
+
+
+def know_section(key, label):
+    items = KNOW.get(key)
+    if not items:
+        return ""
+    lines = "\n".join(f"        <li><b>{esc(h)}.</b> {esc(t)}</li>" for h, t in items)
+    return f"""    <section class="wrap">
+      <h2>{esc(label)}: good to know</h2>
+      <ul class="steps">
+{lines}
+      </ul>
+    </section>
+"""
+
+
 def picks_section(key, cities, label):
     """A short named list under the table. Only cities with checked picks get a line."""
     lines = "\n".join(
@@ -628,7 +728,9 @@ def feature_page(f, data):
     lede = (f"MapChat lists {rough(total)} {f['places']} in {len(cities)} areas across the US. "
             f"Search the app for {f['search']} to see the ones near you.")
     desc = (f"MapChat lists {rough(total)} {f['places']} in {len(cities)} US areas. "
-            f"See how many are in each city and which neighborhoods have the most.")
+            f"See how many are in each city and which neighborhoods to start with.")
+    dc_note = (". For the DC area we show neighborhoods in D.C., Arlington and Alexandria"
+               if key in DC_CORE and any(c["slug"] == "washington-dc" for c in cities) else "")
     qa = [(f"How do I find {f['places']} near me?",
            f"Open MapChat and search for {f['search']}. It shows the places near you, what's on there tonight and "
            f"who's checked in. The app is free on iPhone and Android.")]
@@ -658,15 +760,15 @@ def feature_page(f, data):
     <section class="wrap">
       <h2>How many, and where to look</h2>
       <table class="nights">
-          <thead><tr><th scope="col">City</th><th scope="col">Places</th><th scope="col">Most are in</th></tr></thead>
+          <thead><tr><th scope="col">City</th><th scope="col">Places</th><th scope="col">Where to look</th></tr></thead>
           <tbody>
 {rows}
           </tbody>
       </table>
-      <p class="source">Venues tagged for this on MapChat as of {month(data)}, in cities with {MIN_ROW} or more. Things change, so call ahead if your night depends on it.</p>
+      <p class="source">Venues tagged for this on MapChat as of {month(data)}, in cities with {MIN_ROW} or more. The neighborhoods are the ones with the most{dc_note}. Things change, so call ahead if your night depends on it.</p>
       {ALL_NAMES}
     </section>
-{picks_section(key, cities, f["label"])}    <section class="wrap qa">
+{picks_section(key, cities, f["label"])}{know_section(key, f["label"])}    <section class="wrap qa">
       <h2>Good questions</h2>
 {faq_html(qa)}
     </section>
