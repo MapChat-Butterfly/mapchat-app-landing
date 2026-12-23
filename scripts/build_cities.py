@@ -290,9 +290,9 @@ def city_page(c, data):
 def hub(data):
     url = f"{SITE}/cities/"
     n = len(data["cities"])
-    title = "Biggest Trivia, Karaoke and Live Music Nights by City | MapChat"
+    title = f"MapChat Cities: {n} US Areas and Their Biggest Nights"
     desc = (f"MapChat is live in {n} areas across the US, from New York and Los Angeles to Savannah and Sarasota, "
-            f"with {rough(data['total_venues'])} bars, restaurants and venues on the map.")
+            f"with {rough(data['total_venues'])} venues. See each city's biggest trivia, karaoke and live music night.")
     ld = graph(
         {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
          "dateModified": data["updated"], "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#app"},
@@ -336,11 +336,21 @@ def hub(data):
 """ + FOOT
 
 
+def changed(name):
+    """The day a hand-written page last changed, from git. None outside a checkout."""
+    import subprocess
+    try:
+        return subprocess.run(["git", "log", "-1", "--format=%cs", "--", name], cwd=ROOT, capture_output=True,
+                              text=True, check=True).stdout.strip() or None
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 def sitemap(data, more=()):
     day = data["updated"]
     pages = [("/", day), ("/cities/", day)] + [(f"/cities/{c['slug']}", day) for c in data["cities"]]
     pages += [(p, day) for p in more]
-    pages += [("/about", day), ("/privacy-policy", None), ("/tos", None)]
+    pages += [("/about", day), ("/privacy-policy", changed("privacy-policy.html")), ("/tos", changed("tos.html"))]
     body = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n" + (f"    <lastmod>{d}</lastmod>\n" if d else "") + "  </url>\n"
                    for p, d in pages)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

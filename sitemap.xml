@@ -65,10 +65,6 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://mapchat.social/trivia/san-francisco-bay-area</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
     <loc>https://mapchat.social/trivia/los-angeles</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -134,10 +130,6 @@
   </url>
   <url>
     <loc>https://mapchat.social/live-music/new-york</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://mapchat.social/live-music/san-francisco-bay-area</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
@@ -254,8 +246,10 @@
   </url>
   <url>
     <loc>https://mapchat.social/privacy-policy</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://mapchat.social/tos</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

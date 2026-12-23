@@ -26,6 +26,8 @@ NAMES = f"""<p>The venue names, the exact times and who's checked in are in the 
 def has_page(c, kind):
     if kind == HH:
         return "hh" in c and c["happy_hour"] >= MIN_PAGE
+    if c.get("note"):  # a city still filling in: its event counts would undersell it
+        return False
     return c["nights"].get(KINDS[kind][0], [0])[0] >= MIN_PAGE
 
 
@@ -105,7 +107,7 @@ def hood_table(hoods, heads, cells):
 def city_links(c, data, kind):
     """This city's other pages, then the same kind of night elsewhere."""
     here = [(f"{LABELS[k]} in {c['short']}", f"/{k}/{c['slug']}") for k in LABELS if k != kind and has_page(c, k)]
-    here.append((f"All of {c['short']}", f"/cities/{c['slug']}"))
+    here.append((f"All of {c['in_short']}", f"/cities/{c['slug']}"))
     there = [(o["short"], f"/{kind}/{o['slug']}") for o in data["cities"] if o is not c and has_page(o, kind)]
     return here, there
 
@@ -128,11 +130,13 @@ def night_page(c, data, kind):
     quiet = order[-1]
     qa = [(f"What night is {noun} in {c['in_short']}?",
            f"{top} for {noun} in {c['in']}, with {max(days):,} venues on MapChat. "
-           f"{DAYS[runner[0]]} is next with {runner[1]:,}, and {DAYS[quiet[0]]} is the quietest with {quiet[1]:,}.")]
+           f"{DAYS[runner[0]]} is next with {runner[1]:,}"
+           + (f", and {DAYS[quiet[0]]} is the quietest with {quiet[1]:,}." if quiet[1] and order[-2][1] != quiet[1] else "."))]
     if start:
         qa.append((f"What time does {noun} start in {c['in_short']}?",
-                   f"The usual start is {start}. That covers at least half of the venues in {c['in']} that list a "
-                   f"start time on MapChat."))
+                   f"{LABELS[kind]} in {c['name']} usually starts "
+                   + (f"between {start.replace(' to ', ' and ')}" if " to " in start else f"at {start}") + ". That covers at least half of the venues "
+                   f"in {c['in']} that list a start time on MapChat."))
     if len(hoods) >= 3:
         qa.append((f"Where is the most {noun} in {c['in_short']}?",
                    f"{join(h[0] for h in hoods[:3])} have the most venues listing {noun} on MapChat. "
@@ -141,7 +145,9 @@ def night_page(c, data, kind):
                f"Open MapChat and look at what's on tonight. It shows {noun} near you with the start time and who's "
                f"checked in. The app is free on iPhone and Android."))
     here, there = city_links(c, data, kind)
-    rooms = ("" if kind != "karaoke" else "\n      <p class=\"source\">This counts venues with karaoke nights on their "
+    late = ("" if not c.get("note") else f"\n      <p class=\"source\">MapChat added {esc(c['in_short'])} in December 2026 "
+            "and event listings are still being added, so these counts run low.</p>")
+    rooms = late + ("" if kind != "karaoke" else "\n      <p class=\"source\">This counts venues with karaoke nights on their "
              "calendar. Karaoke bars with private rooms that sing every night may not show up here. Search for "
              "karaoke in the app to see those too.</p>")
     where = "" if len(hoods) < 3 else f"""    <section class="wrap">
@@ -480,9 +486,15 @@ def written(path, data):
     qa = [tuple(x) for x in meta.get("faq", [])]
     fill["faq"] = faq_html(qa)
     url = SITE + meta["path"]
-    nodes = [{"@type": meta.get("type", "WebPage"), "@id": url, "url": url, "name": meta["title"],
-              "description": meta["desc"], "dateModified": data["updated"], "isPartOf": {"@id": f"{SITE}/#website"},
-              "about": {"@id": f"{SITE}/#app"}},
+    node = {"@type": meta.get("type", "WebPage"), "@id": url, "url": url, "name": meta["title"],
+            "description": meta["desc"], "dateModified": data["updated"], "isPartOf": {"@id": f"{SITE}/#website"},
+            "about": {"@id": f"{SITE}/#app"}}
+    ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "MapChat", "url": f"{SITE}/"}
+    if node["@type"] == "Article":
+        node.update(headline=meta["title"].split(" | ")[0], datePublished=meta.get("published", data["updated"]),
+                    author=dict(ORG), publisher=dict(ORG),
+                    image=f"{SITE}/assets/og-image.png")
+    nodes = [node,
              crumbs(("Home", f"{SITE}/"), (meta["crumb"], url))]
     if qa:
         nodes.append(faq_ld(qa))
