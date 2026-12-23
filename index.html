@@ -6,14 +6,14 @@
 <!-- iOS Smart App Banner: native "View in App Store" bar on iPhone Safari -->
 <meta name="apple-itunes-app" content="app-id=6761695226" />
 <title>MapChat Social: Find bars, events and people near you</title>
-<meta name="description" content="See what's on tonight near you: trivia, karaoke, live music and happy hours at 41,000+ venues in 12 US areas. See who's out, wave, play a game. Free app." />
+<meta name="description" content="See what's on tonight near you: trivia, karaoke, live music and happy hours at 41,000+ venues in 12 US areas. See who's checked in, wave, play a game. Free app." />
 <link rel="canonical" href="https://mapchat.social/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
 
 <!-- Open Graph -->
 <meta property="og:title" content="MapChat Social: Find bars, events and people near you" />
-<meta property="og:description" content="See what's happening around you, who's going, and an easy way in. No cold DMs. Just walk in and play." />
+<meta property="og:description" content="See what's on around you tonight, who's checked in, and an easy way in. No cold DMs. Just walk in and play." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MapChat Social" />
 <meta property="og:locale" content="en_US" />
@@ -25,7 +25,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="MapChat Social: Find bars, events and people near you" />
-<meta name="twitter:description" content="See what's happening around you, who's going, and an easy way in. No cold DMs. Just walk in and play." />
+<meta name="twitter:description" content="See what's on around you tonight, who's checked in, and an easy way in. No cold DMs. Just walk in and play." />
 <meta name="twitter:image" content="https://mapchat.social/assets/og-image.png" />
 
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
@@ -186,7 +186,15 @@
       "name": "How does it find places and people near me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MapChat uses your location to surface bars, restaurants and events within walking distance, and shows live activity: who's interested, who's checked in, and where it's busy right now. You're only visible in a venue when you choose to check in."
+        "text": "MapChat uses your location to surface bars, restaurants and events within walking distance, and shows what's on tonight, who's interested and who's checked in. We're new, so some nights you'll be the first one in. You're only visible in a venue when you choose to check in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search for a certain kind of bar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, pretty much any kind. Look for a pool table (2,200+ places have one), darts, a rooftop, a patio or a wheelchair-accessible spot, or go by the kind of place: tiki bar, speakeasy, sports bar, gay bar, woman-owned, Black-owned and more. Then see what's on there tonight and who's checked in."
       }
     },
     {
@@ -1007,10 +1015,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--electric-bright);ou
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="kicker"><span class="dot"></span>Location-based social discovery</span>
+      <span class="kicker"><span class="dot"></span>What's on tonight, near you</span>
       <h1>Come out <br/>and <span class="play">PLAY.</span></h1>
       <span class="scribble" style="position:static;display:inline-block;margin:16px 0 0;transform:none">no cold DMs · no standing by the bar alone</span>
-      <p class="hero-sub">MapChat shows you what's happening around you right now, who's out, where they're going, and an easy way in. Wave to break the ice, let the games do the talking, and turn "I should go out more" into tonight.</p>
+      <p class="hero-sub">MapChat shows you what's on around you tonight, from trivia and karaoke to happy hour, who's checked in, and an easy way in. Wave to break the ice, let the games do the talking, and turn "I should go out more" into tonight.</p>
       <p class="hero-cities"><ion-icon name="location"></ion-icon> <span>Now live in <strong>LA</strong>, <strong>New York</strong>, <strong>DC</strong>, <strong>Dallas</strong>, <strong>the Bay Area</strong> &amp; <a href="#cities">more cities</a></span></p>
 
       <!-- hero mascot cast: desktop = absolute scattered arch overlay; mobile = stacked contained row -->
@@ -1087,7 +1095,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--electric-bright);ou
         <div class="sn">STEP 01</div>
         <img src="assets/mascot-wiggles.webp" width="200" height="110" loading="lazy" class="mascot" alt="Wiggles" />
         <h3>Open the map</h3>
-        <p>See what's happening around you right now, who's out, where it's busy, and what's worth leaving the house for tonight.</p>
+        <p>See what's on around you right now, from trivia to happy hour, who's checked in, and what's worth leaving the house for tonight.</p>
       </div>
       <div class="step reveal">
         <div class="edge"></div>
@@ -1119,7 +1127,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--electric-bright);ou
 
       <!-- Explore map -->
       <article class="screen-card reveal">
-        <div class="sc-cap"><h3>A live map of tonight</h3><p>See where it's busy, right now.</p></div>
+        <div class="sc-cap"><h3>A live map of tonight</h3><p>See what's on near you, right now.</p></div>
         <div class="phone-wrap">
           <div class="phone">
             <div class="notch"></div>
@@ -1132,7 +1140,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--electric-bright);ou
 
       <!-- Home feed -->
       <article class="screen-card reveal">
-        <div class="sc-cap"><h3>See who's going</h3><p>Live headcounts before you commit.</p></div>
+        <div class="sc-cap"><h3>See who's there</h3><p>Know who's checked in before you go.</p></div>
         <div class="phone-wrap">
           <div class="phone">
             <div class="notch"></div>
@@ -1371,23 +1379,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--electric-bright);ou
       </div>
       <div class="faq-item reveal">
         <h3 class="faq-h"><button class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">How does it find places and people near me? <ion-icon name="add-outline"></ion-icon></button></h3>
-        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>MapChat uses your location to surface bars, restaurants and events within walking distance, and shows live activity: who's interested, who's checked in, and where it's busy right now. You're only visible in a venue when you choose to check in.</p></div>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>MapChat uses your location to surface bars, restaurants and events within walking distance, and shows what's on tonight, who's interested and who's checked in. We're new, so some nights you'll be the first one in. You're only visible in a venue when you choose to check in.</p></div>
       </div>
       <div class="faq-item reveal">
-        <h3 class="faq-h"><button class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">Is it safe? Who can see me? <ion-icon name="add-outline"></ion-icon></button></h3>
-        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>You're in control. You only appear in a venue room when you check in, chats only open when a wave is mutual, and you can unmatch or hide at any time. We never show your exact live location to strangers, just that you're at a venue, when you choose to be. Venues may also receive information about your visits. <a href="/privacy-policy">Our privacy policy has the details.</a></p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">Can I search for a certain kind of bar? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Yes, pretty much any kind. Look for a pool table (2,200+ places have one), darts, a rooftop, a patio or a wheelchair-accessible spot, or go by the kind of place: tiki bar, speakeasy, sports bar, gay bar, woman-owned, Black-owned and more. Then see what's on there tonight and who's checked in.</p></div>
       </div>
       <div class="faq-item reveal">
-        <h3 class="faq-h"><button class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">What are the in-venue games? <ion-icon name="add-outline"></ion-icon></button></h3>
-        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Think Jackbox, but the players are the real people around you. Imprompto is a prompt-card party game hosted by our mascot Chrys, and everyone in the venue can join from their phone. There's also Crowd Oracle, Pair Play, Emoji Off and Trivia Night, plus card games like Spades and Hearts. On a night in, there's a new daily game to keep your streak going.</p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">Is it safe? Who can see me? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>You're in control. You only appear in a venue room when you check in, chats only open when a wave is mutual, and you can unmatch or hide at any time. We never show your exact live location to strangers, just that you're at a venue, when you choose to be. Venues may also receive information about your visits. <a href="/privacy-policy">Our privacy policy has the details.</a></p></div>
       </div>
       <div class="faq-item reveal">
-        <h3 class="faq-h"><button class="faq-q" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">Which cities is MapChat in? <ion-icon name="add-outline"></ion-icon></button></h3>
-        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>MapChat is live in 12 areas across the US: New York City, the San Francisco Bay Area, Los Angeles, Dallas-Fort Worth, Orlando, Boston and Massachusetts, Washington, D.C. (with Baltimore), Seattle, Sarasota and Bradenton, Hilton Head, Savannah, and the Monadnock region of New Hampshire. That's more than 41,000 bars, restaurants and venues, and we're adding more. <a href="/cities/">See every city.</a></p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">What are the in-venue games? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>Think Jackbox, but the players are the real people around you. Imprompto is a prompt-card party game hosted by our mascot Chrys, and everyone in the venue can join from their phone. There's also Crowd Oracle, Pair Play, Emoji Off and Trivia Night, plus card games like Spades and Hearts. On a night in, there's a new daily game to keep your streak going.</p></div>
       </div>
       <div class="faq-item reveal">
-        <h3 class="faq-h"><button class="faq-q" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">How do I get my bar or restaurant on MapChat? <ion-icon name="add-outline"></ion-icon></button></h3>
-        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Email <a href="mailto:hello@mapchat.social">hello@mapchat.social</a> with your venue's name and city. We'll get you on the map, or update your hours, happy hours and events if you're already there.</p></div>
+        <h3 class="faq-h"><button class="faq-q" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">Which cities is MapChat in? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>MapChat is live in 12 areas across the US: New York City, the San Francisco Bay Area, Los Angeles, Dallas-Fort Worth, Orlando, Boston and Massachusetts, Washington, D.C. (with Baltimore), Seattle, Sarasota and Bradenton, Hilton Head, Savannah, and the Monadnock region of New Hampshire. That's more than 41,000 bars, restaurants and venues, and we're adding more. <a href="/cities/">See every city.</a></p></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3 class="faq-h"><button class="faq-q" id="faq-q9" aria-expanded="false" aria-controls="faq-a9">How do I get my bar or restaurant on MapChat? <ion-icon name="add-outline"></ion-icon></button></h3>
+        <div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9"><p>Email <a href="mailto:hello@mapchat.social">hello@mapchat.social</a> with your venue's name and city. We'll get you on the map, or update your hours, happy hours and events if you're already there.</p></div>
       </div>
     </div>
   </div>

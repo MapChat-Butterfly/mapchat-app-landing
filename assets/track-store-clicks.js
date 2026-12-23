@@ -9,7 +9,8 @@
  * First-party + cookieless: reuses the SAME public Supabase "publishable" key as
  * the waitlist form. Row-Level Security allows INSERT only with this key — it can
  * never read, change, or delete data. No personal data is captured: just which
- * store, which area of the page (cta/footer), and the page path.
+ * store, which area of the page (cta/footer), the page path, and how the visit
+ * started: its campaign tags or, without any, the referring site's hostname.
  *
  * Reliable: the store links open in a new tab (target="_blank"), so this page
  * stays alive and the insert completes; `keepalive` is added as a backstop in
@@ -21,6 +22,10 @@
   var KEY = 'sb_publishable_A0eaeoNBE4Fqpd-ngVOPgg_RnUS770_';
   // sessionStorage key holding the first-touch campaign tags for this visit.
   var UTM_KEY = 'mc_utm';
+  // sessionStorage key holding the hostname of the site that sent this visit. Kept
+  // apart from UTM_KEY because the waitlist form reads that one, and an email
+  // signup should not record it.
+  var REF_KEY = 'mc_ref';
 
   function storeOf(href) {
     if (!href) return null;
@@ -87,7 +92,48 @@
     };
   }
 
+  // Hostname only (never the full URL) of the outside site this page was opened
+  // from; null for direct visits and for moves within mapchat.social.
+  function referrerHost() {
+    try {
+      var host = new URL(document.referrer).hostname.replace(/^www\./, '');
+      return host && host !== location.hostname.replace(/^www\./, '') ? host : null;
+    } catch (err) {
+      return null; // empty referrer
+    }
+  }
+
+  // First outside site of the session wins, so it survives in-site navigation.
+  function captureReferrerOnLoad() {
+    try {
+      var host = referrerHost();
+      if (host && !sessionStorage.getItem(REF_KEY)) sessionStorage.setItem(REF_KEY, host);
+    } catch (err) {
+      /* storage blocked: readSource falls back to this page's referrer */
+    }
+  }
+
+  // Campaign tags win. Without any, record the referring site the way analytics
+  // tools do: source = its hostname, medium = "referral".
+  function readSource() {
+    var utm = readUtm();
+    if (utm.utm_source || utm.utm_medium || utm.utm_campaign) return utm;
+    var host = null;
+    try {
+      host = sessionStorage.getItem(REF_KEY);
+    } catch (err) {
+      /* fall through */
+    }
+    host = cap100(host || referrerHost());
+    if (host) {
+      utm.utm_source = host;
+      utm.utm_medium = 'referral';
+    }
+    return utm;
+  }
+
   captureUtmOnLoad();
+  captureReferrerOnLoad();
 
   document.addEventListener(
     'click',
@@ -97,7 +143,7 @@
       var store = storeOf(link.getAttribute('href'));
       if (!store) return;
 
-      var utm = readUtm();
+      var utm = readSource();
       try {
         fetch(ENDPOINT, {
           method: 'POST',
