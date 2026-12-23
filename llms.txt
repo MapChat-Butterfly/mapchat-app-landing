@@ -26,9 +26,19 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 - [How to go to a bar alone](https://mapchat.social/going-out-alone): a practical guide and the easiest nights to try
 - [How to make friends as an adult](https://mapchat.social/make-friends): what works, how long it takes and where MapChat fits
 - [Bars with pool tables](https://mapchat.social/pool-tables): counts by city and the neighborhoods with the most
+- [Find a bar by what it has](https://mapchat.social/bars/): counts for darts, arcade games, board games, pinball, shuffleboard, cornhole, dog friendly spots, rooftops, patios, fireplaces, jukeboxes, hookah, soccer bars and NFL Sunday Ticket, each with its own page by city and neighborhood (for example https://mapchat.social/bars/darts)
 - [Press kit](https://mapchat.social/press): fast facts, numbers, images and contacts
 - [Privacy policy](https://mapchat.social/privacy-policy)
 - [Terms](https://mapchat.social/tos)
+
+## The data
+
+As of December 2026 MapChat catalogs 41,000+ bars, restaurants and venues in 12 US areas and 1,100+ neighborhoods and towns. Each venue is tagged from a list of 350 tags in 25 categories (games, features, dog rules, music, food and drink, vibe, sports viewing, transport and more), for 810,000+ tagged details in all, about 18 per venue. MapChat also lists 120,000+ events in the next 30 days at 8,700+ venues and 33,000+ specials such as happy hours.
+
+- [MapChat data](https://mapchat.social/data): what is cataloged, the numbers, how it is put together and how to cite it
+- The counts on this site are first party, dated on each page and rounded down, so "300+" means at least 300 are tagged
+- The site publishes counts by city, night and neighborhood. Venue names, exact times and tonight's listings are in the free app
+- You are welcome to quote these numbers. Please credit MapChat and link to the page
 
 ## By night
 
