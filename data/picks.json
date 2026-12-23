@@ -1,0 +1,44 @@
+{
+ "checked": "2026-12-23",
+ "picks": {
+  "arcade": {
+   "san-francisco-bay-area": [["Emporium Arcade Bar", "NoPa"], ["The Detour", "Castro"]],
+   "dallas-fort-worth": [["Barcadia", "Knox-Henderson"]],
+   "washington-dc": [["Penn Social", "Penn Quarter"]],
+   "los-angeles": [["EightyTwo", "Arts District"], ["Blipsy Bar", "Koreatown"], ["Player One", "North Hollywood"]],
+   "new-york": [["Ace Bar", "East Village"]]
+  },
+  "darts": {
+   "san-francisco-bay-area": [["The Bitter End", "Inner Richmond"]],
+   "boston": [["Brendan Behan Pub", "Jamaica Plain"], ["Irish Village", "Brighton"]],
+   "dallas-fort-worth": [["A Great Notion", "Fort Worth"], ["The Loophole", "Denton"]],
+   "washington-dc": [["Rocket Bar", "Chinatown"], ["Crystal City Sports Pub", "Crystal City"]],
+   "new-york": [["Soccer Tavern", "Sunset Park"], ["The Wolfhound", "Astoria"]]
+  },
+  "dog-friendly": {
+   "san-francisco-bay-area": [["Barebottle Brewing Company", "Bernal Heights"], ["Temescal Brewing", "Temescal, Oakland"], ["Rossotti's Alpine Inn", "Portola Valley"]],
+   "dallas-fort-worth": [["Truck Yard", "Lower Greenville"], ["Oak St. Drafthouse & Cocktail Parlor", "Denton"], ["Turning Point Beer", "Bedford"]],
+   "washington-dc": [["Virtue Feed & Grain", "Old Town Alexandria"]],
+   "los-angeles": [["The Pub at Golden Road", "Atwater Village"], ["Blue Dog Beer Tavern", "Sherman Oaks"], ["Highland Park Brewery", "Chinatown"]],
+   "new-york": [["KCBC", "Bushwick"]]
+  },
+  "pool": {
+   "san-francisco-bay-area": [["Moby Dick", "Castro"], ["The Dutch Goose", "Menlo Park"]],
+   "boston": [["The Next Page Cafe", "Weymouth"]],
+   "dallas-fort-worth": [["Pockets Restaurant & Sports Club", "Euless"], ["Oak Cliff Social Club", "Bishop Arts"], ["Delaney's Irish Pub & Scratch Kitchen", "McKinney"]],
+   "los-angeles": [["Hinano Cafe", "Venice"]],
+   "new-york": [["Phoenix Bar", "East Village"]]
+  },
+  "rooftop": {
+   "san-francisco-bay-area": [["Charmaine's Rooftop Bar & Lounge", "Mid-Market"], ["Mad Oak Bar 'N' Yard", "Downtown Oakland"], ["Loft Bar & Bistro", "Downtown San Jose"]],
+   "dallas-fort-worth": [["Happiest Hour", "Harwood District"], ["Terilli's", "Lower Greenville"]],
+   "washington-dc": [["Jack Rose Dining Saloon", "Adams Morgan"], ["Red Derby", "Columbia Heights"]]
+  },
+  "board-games": {
+   "boston": [["Samuel Adams Boston Brewery", "Jamaica Plain"]],
+   "washington-dc": [["Board Room", "Dupont Circle"]],
+   "los-angeles": [["Three Weavers Brewing Company", "Inglewood"]],
+   "new-york": [["Boobie Trap", "Bushwick"], ["Treadwell Park", "Upper East Side"]]
+  }
+ }
+}

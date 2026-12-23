@@ -454,7 +454,8 @@ def pool_hub(data):
            "there tonight and who's checked in. The app is free on iPhone and Android.")]
     qa += [(f"Where can I play pool in {c['in_short']}?",
             f"MapChat lists {rough(c['pool'][0])} places with a pool table in {c['in']}."
-            + (f" Good places to start are {join(c['pool'][1])}." if len(c["pool"][1]) > 1 else ""))
+            + (f" Good places to start are {join(c['pool'][1])}." if len(c["pool"][1]) > 1 else "")
+            + picked_names("pool", c))
            for c in top]
     rows = "\n".join(
         f"          <tr><th scope=\"row\"><a href=\"/cities/{c['slug']}\">{esc(c['short'])}</a></th>"
@@ -481,7 +482,7 @@ def pool_hub(data):
       <p class="source">Venues tagged with a pool table on MapChat as of {month(data)}. Tables come and go, so call ahead if your night depends on it.</p>
       {NAMES}
     </section>
-    <section class="wrap qa">
+{picks_section("pool", cities)}    <section class="wrap qa">
       <h2>Good questions</h2>
 {faq_html(qa)}
     </section>
@@ -568,6 +569,43 @@ def big(n):
     return f"{n // step * step:,}+"
 
 
+_PICKS = ROOT / "data" / "picks.json"
+PICKS = json.loads(_PICKS.read_text(encoding="utf-8")) if _PICKS.exists() else {"picks": {}}
+
+
+def picked(key, c):
+    """Named places for one feature in one city: [[name, neighborhood], ...]. See data/picks.json."""
+    return PICKS["picks"].get(key, {}).get(c["slug"], [])
+
+
+def picked_names(key, c):
+    names = [n for n, _ in picked(key, c)]
+    if not names:
+        return ""
+    return (f" Long-running places to start with include {join(names)}." if len(names) > 1
+            else f" One long-running place to start with is {names[0]}.")
+
+
+def picks_section(key, cities):
+    """A short named list under the table. Only cities with checked picks get a line."""
+    lines = "\n".join(
+        f"        <li><b>{esc(c['short'])}:</b> "
+        + ", ".join(f"{esc(n)} ({esc(h)})" if h else esc(n) for n, h in picked(key, c)) + "</li>"
+        for c in cities if picked(key, c))
+    if not lines:
+        return ""
+    when = month({"updated": PICKS["checked"]})
+    return f"""    <section class="wrap">
+      <h2>Long-running places to start</h2>
+      <p>A few names in our biggest cities for this. Every one has been open five years or more.</p>
+      <ul class="steps">
+{lines}
+      </ul>
+      <p class="source">Picked by MapChat and checked against recent listings and local coverage in {when}. Not ranked, and nobody paid to be here. The full list near you is in the app.</p>
+    </section>
+"""
+
+
 def feat(c, key):
     return c.get("features", {}).get(key, [0, []])
 
@@ -595,7 +633,8 @@ def feature_page(f, data):
            f"who's checked in. The app is free on iPhone and Android.")]
     qa += [(f["ask"].format(x=c["in_short"]),
             f"MapChat lists {rough(feat(c, key)[0])} {f['places']} in {c['in']}."
-            + (f" Good places to start are {join(feat(c, key)[1])}." if len(feat(c, key)[1]) > 1 else ""))
+            + (f" Good places to start are {join(feat(c, key)[1])}." if len(feat(c, key)[1]) > 1 else "")
+            + picked_names(key, c))
            for c in cities[:5]]
     rows = "\n".join(
         f"          <tr><th scope=\"row\"><a href=\"/cities/{c['slug']}\">{esc(c['short'])}</a></th>"
@@ -626,7 +665,7 @@ def feature_page(f, data):
       <p class="source">Venues tagged for this on MapChat as of {month(data)}, in cities with {MIN_ROW} or more. Things change, so call ahead if your night depends on it.</p>
       {NAMES}
     </section>
-    <section class="wrap qa">
+{picks_section(key, cities)}    <section class="wrap qa">
       <h2>Good questions</h2>
 {faq_html(qa)}
     </section>
