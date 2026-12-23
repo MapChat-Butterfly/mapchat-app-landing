@@ -29,14 +29,13 @@
    "new-york": [["Phoenix Bar", "East Village"]]
   },
   "rooftop": {
-   "san-francisco-bay-area": [["Charmaine's Rooftop Bar & Lounge", "Mid-Market"], ["Mad Oak Bar 'N' Yard", "Downtown Oakland"], ["Loft Bar & Bistro", "Downtown San Jose"]],
+   "san-francisco-bay-area": [["Mad Oak Bar 'N' Yard", "Downtown Oakland"], ["Loft Bar & Bistro", "Downtown San Jose"]],
    "dallas-fort-worth": [["Happiest Hour", "Harwood District"], ["Terilli's", "Lower Greenville"]],
    "washington-dc": [["Jack Rose Dining Saloon", "Adams Morgan"], ["Red Derby", "Columbia Heights"]]
   },
   "board-games": {
    "washington-dc": [["Board Room", "Dupont Circle"]],
-   "los-angeles": [["Three Weavers Brewing Company", "Inglewood"]],
-   "new-york": [["Boobie Trap", "Bushwick"]]
+   "los-angeles": [["Three Weavers Brewing Company", "Inglewood"]]
   }
  }
 }
