@@ -54,3 +54,5 @@ footer{border-top:1px solid var(--hair);background:#060608;margin-top:40px;paddi
 footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
 footer a{color:#cfcfd6;padding:4px 0}
 @media(max-width:480px){.nav{padding:0 16px}.nav nav{gap:14px}.nav .nav-cta{padding:9px 14px}.wrap{padding-left:20px;padding-right:20px}}
+@media(max-width:480px){.compare th,.compare td{font-size:14px;padding-right:6px}.compare thead th{font-size:11px}}
+@media(max-width:380px){.nav{gap:10px}.nav nav{gap:10px}}

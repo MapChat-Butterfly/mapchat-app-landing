@@ -93,7 +93,7 @@ HEAD = """<!DOCTYPE html>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MapChat Social">
+  <meta property="og:site_name" content="MapChat">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
@@ -136,7 +136,7 @@ STORES = f"""<div class="page-cta">
 FOOT = """  </main>
   <footer>
     <div class="wrap">
-      <p>MapChat Social is a free app for finding what's happening nearby and meeting the people there. Come out and play.</p>
+      <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
         <a href="/">Home</a><a href="/cities/">Cities</a><a href="/about">About</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
@@ -226,7 +226,7 @@ def city_page(c, data):
 def hub(data):
     url = f"{SITE}/cities/"
     n = len(data["cities"])
-    title = "Cities Where MapChat Is Live | MapChat Social"
+    title = "Biggest Trivia, Karaoke and Live Music Nights by City | MapChat"
     desc = (f"MapChat is live in {n} areas across the US, from New York and Los Angeles to Savannah and Sarasota, "
             f"with {rough(data['total_venues'])} bars, restaurants and venues on the map.")
     ld = graph(
@@ -240,6 +240,15 @@ def hub(data):
     cards = "\n".join(
         f"        <li><a href=\"/cities/{c['slug']}\"><b>{esc(c['name'])}</b><span>{rough(c['venues'])} venues</span></a></li>"
         for c in data["cities"])
+    def cell(c, kind):
+        n, d = c["nights"].get(kind, (0, None))
+        return f"{DAYS[d][:3]} ({n:,})" if n >= MIN_NIGHTS else "Too few to call"
+
+    kinds = ("Trivia", "Karaoke", "Live music")
+    rows = "\n".join(
+        f"          <tr><th scope=\"row\"><a href=\"/cities/{c['slug']}\">{esc(c['short'])}</a></th>"
+        + "".join(f"<td>{cell(c, k)}</td>" for k in kinds) + "</tr>"
+        for c in data["cities"])
     return HEAD.format(title=esc(title), desc=esc(desc), url=url, ld=ld) + f"""    <section class="wrap hero">
       <p class="crumbs"><a href="/">MapChat</a> / Cities</p>
       <h1>Where MapChat is live</h1>
@@ -249,6 +258,16 @@ def hub(data):
       </ul>
       <p>Don't see your city? <a href="/#get">Tell us where to land next.</a></p>
       {STORES}
+    </section>
+    <section class="wrap">
+      <h2>The biggest night for trivia, karaoke and live music</h2>
+      <table class="compare">
+          <thead><tr><th scope="col">City</th><th scope="col">Trivia</th><th scope="col">Karaoke</th><th scope="col">Live music</th></tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+      </table>
+      <p class="source">The day with the most venues hosting, with the number of venues that have at least one listing on MapChat from {data['window']}. The Bay Area is still filling in.</p>
     </section>
 """ + FOOT
 

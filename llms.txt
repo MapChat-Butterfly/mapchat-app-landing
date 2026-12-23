@@ -1,8 +1,8 @@
-# MapChat Social
+# MapChat
 
-> MapChat Social is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's out, and an easy way to meet people there through waves and games.
+> MapChat is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's checked in, and an easy way to meet people there through waves and games.
 
-MapChat Social (often just "MapChat") is made by MapChat in Los Angeles, founded by Benji Steely-Boehlke. It is not affiliated with other apps named MapChat.
+MapChat is listed as "MapChat Social" in the App Store and Google Play. It is made in Los Angeles and was founded by Benji Steely-Boehlke. MapChat is a registered U.S. trademark (Reg. No. 8055801).
 
 - Price: free
 - App Store: https://apps.apple.com/us/app/mapchat-social/id6761695226
