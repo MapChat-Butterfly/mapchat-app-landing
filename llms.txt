@@ -9,7 +9,7 @@ MapChat Social (often just "MapChat") is made by MapChat in Los Angeles, founded
 - Google Play: https://play.google.com/store/apps/details?id=com.mapchat.mobile
 - Coverage: 41,000+ bars, restaurants and venues in 12 US areas as of December 2026
 - Not a dating app: it is built around places, for new friends, regulars and neighbors
-- Privacy: you only appear at a venue when you check in, and chats open only when a wave is mutual
+- Privacy: other people see you at a venue only when you check in, and chats open only when a wave is mutual. Venues may also receive information about your visits; see the privacy policy
 - Contact: hello@mapchat.social, press@mapchat.social
 
 ## Pages

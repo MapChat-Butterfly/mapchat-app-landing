@@ -51,8 +51,8 @@ def faqs(c, data):
         n, d = nights["Trivia"]
         out.append((
             f"What night is trivia in {c['in_short']}?",
-            f"There is trivia most nights of the week, and {DAYS[d]} is the biggest. MapChat lists trivia at "
-            f"{n} venues in {c['in']}. Open the app to see which ones are on tonight.",
+            f"{DAYS[d]} is the biggest trivia night. MapChat lists trivia at {n} venues in {c['in']}. "
+            f"The app shows which ones are on tonight.",
         ))
     if "Karaoke" in nights:
         n, d = nights["Karaoke"]
@@ -159,9 +159,9 @@ def crumbs(*pairs):
 
 def city_page(c, data):
     url = f"{SITE}/cities/{c['slug']}"
-    title = f"{c['short']} Bars, Trivia, Karaoke and Live Music Tonight | MapChat"
-    desc = (f"Find what's on tonight in {c['in_short']}: {rough(c['venues'])} bars, restaurants and venues on one map, "
-            f"with trivia, karaoke, live music and specials. Free app.")
+    title = f"{c['short']} Trivia, Karaoke and Live Music Nights | MapChat"
+    desc = (f"The biggest nights for trivia, karaoke and live music in {c['in_short']}, from the "
+            f"{rough(c['venues'])} bars, restaurants and venues on MapChat. Free app.")
     qa = faqs(c, data)
     ld = graph(
         {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
@@ -177,15 +177,15 @@ def city_page(c, data):
     areas = "\n".join(
         f"        <div><h3>{esc(a)}</h3>" + (f"<p>{esc(', '.join(ps))}</p>" if ps else "") + "</div>"
         for a, ps in c["areas"])
-    styles = "\n".join(f"        <li><b>{n:,}</b> {esc(k)}</li>" for k, n in c["styles"].items())
+    styles = "\n".join(f"        <li>{esc(k[0].upper() + k[1:])}</li>" for k in c["styles"])
     questions = "\n".join(f"      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>" for q, a in qa)
     others = "\n".join(f"        <li><a href=\"/cities/{o['slug']}\">{esc(o['short'])}</a></li>"
                        for o in data["cities"] if o is not c)
     note = f"\n      <p class=\"note\">{esc(c['note'])}</p>" if c.get("note") else ""
     return HEAD.format(title=esc(title), desc=esc(desc), url=url, ld=ld) + f"""    <section class="wrap hero">
       <p class="crumbs"><a href="/">MapChat</a> / <a href="/cities/">Cities</a> / {esc(c['short'])}</p>
-      <h1>What's on tonight in {esc(c['in_short'] if c['slug'] in ('san-francisco-bay-area', 'monadnock') else c['name'])}</h1>
-      <p class="lede">MapChat is a free app that shows you what's happening near you, who's out, and an easy way to join in. It's live in {esc(c['in'])}, with {rough(c['venues'])} bars, restaurants and venues on the map.</p>
+      <h1>The biggest nights out in {esc(c['in_short'] if c['slug'] in ('san-francisco-bay-area', 'monadnock') else c['name'])}</h1>
+      <p class="lede">MapChat is a free app that shows you what's happening near you, who's checked in, and an easy way to join in. It's live in {esc(c['in'])}, with {rough(c['venues'])} bars, restaurants and venues on the map.</p>
       <p>{esc(c['intro'])}</p>{note}
       {STORES}
     </section>

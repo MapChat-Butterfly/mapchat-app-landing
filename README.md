@@ -10,7 +10,7 @@ The marketing site for MapChat Social. Static files served by GitHub Pages from 
 2. Add the city to the list and the structured data in `index.html`, and to `llms.txt`. Update the "12 areas" and "41,000+" wording in `index.html`, `about.html` and `llms.txt` if it changed.
 3. Run `python3 scripts/build_cities.py`. It fails if the home page or `llms.txt` is missing a city.
 
-What the numbers mean: `venues` is venues visible in the app. `nights` is `[venues with that kind of event in the next 30 days, busiest weekday (1 = Monday)]`. `happy_hour` is venues with an active happy hour. `styles` is venues with that tag. Only totals are published, not named weekly events, because static listings go stale.
+What the numbers mean: `venues` is venues visible in the app. `nights` is `[venues with that kind of event in the next 30 days, busiest weekday (1 = Monday)]`. `happy_hour` is venues with an active happy hour. `styles` is a plain list, most common first; the tag counts are not published because tagging differs between cities. Only totals are published, not named weekly events, because static listings go stale.
 
 ## Images
 
