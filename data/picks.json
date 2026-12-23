@@ -10,9 +10,9 @@
   },
   "darts": {
    "san-francisco-bay-area": [["The Bitter End", "Inner Richmond"]],
-   "boston": [["Brendan Behan Pub", "Jamaica Plain"], ["Irish Village", "Brighton"]],
-   "dallas-fort-worth": [["A Great Notion", "Fort Worth"], ["The Loophole", "Denton"]],
-   "washington-dc": [["Rocket Bar", "Chinatown"], ["Crystal City Sports Pub", "Crystal City"]],
+   "boston": [["Irish Village", "Brighton"]],
+   "dallas-fort-worth": [["A Great Notion", "Fort Worth"]],
+   "washington-dc": [["Rocket Bar", "Chinatown"], ["Crystal City Sports Pub", "Arlington"]],
    "new-york": [["Soccer Tavern", "Sunset Park"], ["The Wolfhound", "Astoria"]]
   },
   "dog-friendly": {
@@ -24,7 +24,6 @@
   },
   "pool": {
    "san-francisco-bay-area": [["Moby Dick", "Castro"], ["The Dutch Goose", "Menlo Park"]],
-   "boston": [["The Next Page Cafe", "Weymouth"]],
    "dallas-fort-worth": [["Pockets Restaurant & Sports Club", "Euless"], ["Oak Cliff Social Club", "Bishop Arts"], ["Delaney's Irish Pub & Scratch Kitchen", "McKinney"]],
    "los-angeles": [["Hinano Cafe", "Venice"]],
    "new-york": [["Phoenix Bar", "East Village"]]

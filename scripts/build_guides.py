@@ -583,8 +583,8 @@ def picked_names(key, c):
     names = [f"{n} ({h})" if h else n for n, h in picked(key, c)]
     if not names:
         return ""
-    return (f" Long-running places to start with include {join(names)}." if len(names) > 1
-            else f" One long-running place to start with is {names[0]}.")
+    return (f" A few that have been around a while: {join(names)}." if len(names) > 1
+            else f" One that has been around a while: {names[0]}.")
 
 
 def picks_section(key, cities, label):
@@ -597,12 +597,12 @@ def picks_section(key, cities, label):
         return ""
     when = month({"updated": PICKS["checked"]})
     return f"""    <section class="wrap">
-      <h2>{esc(label)}: long-running places to start</h2>
+      <h2>{esc(label)}: a few that have been around</h2>
       <p>A few names in some of our cities. Every one has been open five years or more.</p>
       <ul class="steps">
 {lines}
       </ul>
-      <p class="source">Picked by MapChat and checked against recent listings and local coverage in {when}. Not ranked, and nobody paid to be here. Call ahead before you go. The full list near you is in the app.</p>
+      <p class="source">Picked by MapChat and checked against recent listings and local coverage in {when}. Not ranked, and nobody paid to be here. The full list near you is in the app.</p>
     </section>
 """
 

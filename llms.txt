@@ -6,7 +6,7 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 
 - Price: free
 - Minimum age: 18
-- Made for: adults 21 and older who want to meet people in real life. MapChat's goal is to be the best way to do that
+- Made for: adults 21 and up who want to meet people in real life. MapChat's goal is to be the best way to do that
 - Updated: December 23, 2026
 - App Store: https://apps.apple.com/us/app/mapchat-social/id6761695226
 - Google Play: https://play.google.com/store/apps/details?id=com.mapchat.mobile
