@@ -7,7 +7,7 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 - Price: free
 - Minimum age: 18
 - Made for: adults 21 and up who want to meet people in real life. MapChat's goal is to be the best way to do that
-- Built with in mind: someone who wants to go out and meet people but is a little shy about walking in alone. Men, women and nonbinary people, gay and straight
+- Built with in mind: someone who wants to go out and meet people but is a little shy about walking in alone. Any gender, any orientation
 - Updated: December 23, 2026
 - App Store: https://apps.apple.com/us/app/mapchat-social/id6761695226
 - Google Play: https://play.google.com/store/apps/details?id=com.mapchat.mobile
@@ -15,7 +15,7 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 - Search by type or feature: pool tables (2,200+ venues), darts, rooftops, patios, venues listed as wheelchair accessible (call ahead to confirm), tiki bars, speakeasies, sports bars, gay bars, woman-owned, Black-owned and more
 - Open parties: every upcoming event has an open party that anyone going can join in one tap, with a group chat to meet up. No host and no approval
 - A social app, not a dating app. It is built around places, and people use it like several apps in one: to find something to do, make friends, date and network
-- Privacy: other people see you at a venue only when you check in, and chats open only when a wave is mutual. Venues may also receive information about your visits; see the privacy policy
+- Privacy: other people see you at a venue only when you check in, and one on one chats open only when a wave is mutual or you are friends. Venues may also receive information about your visits; see the privacy policy
 - Contact: hello@mapchat.social, press@mapchat.social
 
 ## Pages
