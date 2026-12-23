@@ -29,8 +29,8 @@
   <meta name="twitter:title" content="About MapChat | The Social App for Third Places">
   <meta name="twitter:description" content="The cure for loneliness has an address. MapChat maps the third places around you and helps the strangers inside them become friends.">
   <meta name="twitter:image" content="https://mapchat.social/assets/og-image.png">
-  <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Structured data: same company and app entities as the home page (matched by @id) -->
@@ -381,7 +381,7 @@
     .foot-social a:hover{background:var(--electric);border-color:var(--electric);color:#fff}
     .foot-social ion-icon{font-size:18px}
     .foot-links{display:flex;gap:48px;flex-wrap:wrap}
-    .foot-col h4{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-dark);margin-bottom:14px;font-weight:700}
+    .foot-col .foot-h{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-dark);margin-bottom:14px;font-weight:700}
     .foot-col a{display:block;color:#cfcfd6;font-family:var(--font-sys);font-size:.97rem;margin-bottom:11px;transition:color .2s}
     .foot-col a:hover{color:#fff}
     .foot-bottom{max-width:var(--maxw);margin:0 auto;padding:0 24px 36px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--mute-dark);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--hair-dark);padding-top:26px}
@@ -395,6 +395,7 @@
   <!-- Cloudflare Web Analytics — cookieless; beacon token configured in assets/analytics.js -->
   <script defer src="assets/analytics.js"></script>
   <script defer src="assets/track-store-clicks.js"></script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -412,7 +413,7 @@
         <a href="#play">Play</a>
         <a href="#proof">The story</a>
         <a href="#faq">Q&amp;A</a>
-        <a class="nav-cta" href="/">Get the app</a>
+        <a class="nav-cta" href="/#get">Get the app</a>
       </nav>
     </div>
   </header>
@@ -427,7 +428,7 @@
         <h1 id="hero-h1">The cure for loneliness <span class="glow">has an address.</span></h1>
         <p class="hero-sub">Actually, it has thousands of them. <strong>MapChat is the social app for third places:</strong> we map the bars, restaurants, and nightlife venues around you, show you who is out, and help the strangers in the room become friends.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="/">Get the app</a>
+          <a class="btn btn-primary" href="/#get">Get the app</a>
           <a class="btn btn-ghost" href="#problem">Read our story</a>
         </div>
         <div class="hero-pills">
@@ -613,7 +614,7 @@
           </div>
           <div class="value">
             <h3>We show up in person</h3>
-            <p>Every venue we map and every night we host, we are there, doing the exact thing we are asking you to do.</p>
+            <p>We host the nights, play the games, and sit at the bar, doing the exact thing we are asking you to do.</p>
           </div>
         </div>
       </section>
@@ -690,14 +691,14 @@
       </div>
       <div class="foot-links">
         <div class="foot-col">
-          <h4>Product</h4>
+          <p class="foot-h">Product</p>
           <a href="https://apps.apple.com/us/app/mapchat-social/id6761695226" target="_blank" rel="noopener noreferrer">iOS App Store</a>
           <a href="https://play.google.com/store/apps/details?id=com.mapchat.mobile&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Google Play</a>
           <a href="/cities/">Cities</a>
           <a href="#faq">Q&amp;A</a>
         </div>
         <div class="foot-col">
-          <h4>Company</h4>
+          <p class="foot-h">Company</p>
           <a href="/about">About</a>
           <a href="mailto:hello@mapchat.social">Contact</a>
           <a href="mailto:press@mapchat.social">Press</a>

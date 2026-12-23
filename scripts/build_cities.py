@@ -64,7 +64,7 @@ def faqs(c, data):
     if c["slug"] == "boston":
         out.append((
             "Does Boston have happy hour?",
-            "Not the discounted-drinks kind. Massachusetts does not allow happy hour drink specials. Plenty of "
+            f"Not the discounted-drinks kind. As of {month(data)}, Massachusetts does not allow happy hour drink specials. Plenty of "
             "bars run food deals instead, and MapChat lists those with the hours they run.",
         ))
     elif c["happy_hour"] >= 20:
@@ -102,8 +102,8 @@ HEAD = """<!DOCTYPE html>
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="/assets/icon.png">
-  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <script type="application/ld+json">
 {ld}

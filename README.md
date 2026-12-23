@@ -12,6 +12,10 @@ The marketing site for MapChat Social. Static files served by GitHub Pages from 
 
 What the numbers mean: `venues` is venues visible in the app. `nights` is `[venues with that kind of event in the next 30 days, busiest weekday (1 = Monday)]`. `happy_hour` is venues with an active happy hour. `styles` is venues with that tag. Only totals are published, not named weekly events, because static listings go stale.
 
+## Images
+
+Pages use the `.webp` files in `assets/`. The `.jpg` and `.png` originals stay as the sources; re-export the `.webp` when one changes.
+
 ---
 
 The rest of this file is the original May 2026 setup log for the email-verified page, kept for reference.
