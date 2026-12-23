@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the city pages, the /cities/ hub and sitemap.xml from data/cities.json.
+"""Build the city pages, the /cities/ hub, the guides and sitemap.xml from data/cities.json.
 
     python3 scripts/build_cities.py
 
@@ -159,7 +159,7 @@ FOOT = """  </main>
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/about">About</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/games">Games</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>
@@ -193,7 +193,16 @@ def city_page(c, data):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]},
     )
     nights = [(k, *v) for k, v in c["nights"].items() if v[0] >= MIN_NIGHTS]
-    rows = "\n".join(f"          <tr><th scope=\"row\">{esc(k)}</th><td>{n:,}</td><td>{day(d)}</td>"
+    import build_guides as g
+    deeper = {g.KINDS[k][0]: f"/{k}/{c['slug']}" for k in g.KINDS if g.has_page(c, k)}
+    name = lambda k: f"<a href=\"{deeper[k]}\">{esc(k)}</a>" if k in deeper else esc(k)
+    more = [(f"{g.LABELS[k]} in {c['short']}", f"/{k}/{c['slug']}") for k in g.LABELS if g.has_page(c, k)]
+    more_html = "" if not more else f"""      <h3 class="sub">More on {esc(c['in_short'])}</h3>
+      <ul class="links">
+{g.links(more)}
+      </ul>
+"""
+    rows = "\n".join(f"          <tr><th scope=\"row\">{name(k)}</th><td>{n:,}</td><td>{day(d)}</td>"
                      f"<td>{c['start'].get(k, 'Varies')}</td></tr>"
                      for k, n, d in nights)
     areas = "\n".join(
@@ -225,7 +234,7 @@ def city_page(c, data):
       <div class="areas">
 {spots}
       </div>
-    </section>
+{more_html}    </section>
     <section class="wrap">
       <h2>Where to go in {esc(c['in_short'])}</h2>
       <div class="areas">
@@ -299,9 +308,10 @@ def hub(data):
 """ + FOOT
 
 
-def sitemap(data):
+def sitemap(data, more=()):
     day = data["updated"]
     pages = [("/", day), ("/cities/", day)] + [(f"/cities/{c['slug']}", day) for c in data["cities"]]
+    pages += [(p, day) for p in more]
     pages += [("/about", day), ("/privacy-policy", None), ("/tos", None)]
     body = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n" + (f"    <lastmod>{d}</lastmod>\n" if d else "") + "  </url>\n"
                    for p, d in pages)
@@ -320,6 +330,10 @@ def check(data):
             bad.append(f"index.html structured data does not name {c['name']}")
         if f"/cities/{c['slug']})" not in llms:
             bad.append(f"llms.txt does not list {c['slug']}")
+    for folder in ("cities", "trivia", "karaoke", "live-music", "happy-hour", "content"):
+        for f in (ROOT / folder).glob("*.html"):
+            if "\u2014" in f.read_text(encoding="utf-8"):
+                bad.append(f"{f.relative_to(ROOT)} has an em dash")
     return bad
 
 
@@ -333,8 +347,10 @@ def main():
     for c in data["cities"]:
         (out / f"{c['slug']}.html").write_text(city_page(c, data), encoding="utf-8")
     (out / "index.html").write_text(hub(data), encoding="utf-8")
-    (ROOT / "sitemap.xml").write_text(sitemap(data), encoding="utf-8")
-    print(f"Built {len(data['cities'])} city pages, the hub and sitemap.xml")
+    import build_guides
+    more = build_guides.build(data)
+    (ROOT / "sitemap.xml").write_text(sitemap(data, more), encoding="utf-8")
+    print(f"Built {len(data['cities'])} city pages, the hub, {len(more)} guide pages and sitemap.xml")
     problems = check(data)
     for p in problems:
         print("PROBLEM:", p)

@@ -15,7 +15,9 @@
       "styles": ["cocktail lounges", "dive bars", "rooftops", "Irish pubs", "speakeasies", "jazz bars"],
       "start": {"Live music": "7 to 9 PM", "Trivia": "7 to 8 PM", "DJ nights": "8 to 10 PM", "Karaoke": "8 to 9 PM", "Bingo": "7 to 8 PM", "Open mic": "7 to 8 PM", "Comedy": "7 to 8 PM", "Drag": "6:30 to 9 PM"},
       "spots": {"Live music": ["Williamsburg", "Bushwick", "Astoria"], "Trivia": ["Astoria", "Williamsburg", "Upper West Side"], "Karaoke": ["Bushwick", "Astoria", "Bedford-Stuyvesant"]},
-      "pool": [455, ["Bushwick", "Astoria", "Flushing"]]
+      "pool": [455, ["Bushwick", "Astoria", "Flushing"]],
+      "detail": {"Live music": {"days": [96, 120, 145, 196, 278, 287, 198], "hoods": [["Williamsburg", 31], ["Bushwick", 30], ["Astoria", 29], ["Harlem", 23], ["East Village", 22], ["Chelsea", 16], ["Bedford-Stuyvesant", 14], ["Hell's Kitchen", 14]]}, "Trivia": {"days": [59, 104, 108, 51, 9, 9, 27], "hoods": [["Astoria", 27], ["Williamsburg", 20], ["Upper West Side", 16], ["Bushwick", 14], ["Upper East Side", 13], ["Park Slope", 11], ["Gowanus", 9], ["Long Island City", 9]]}, "Karaoke": {"days": [22, 37, 62, 66, 68, 45, 35], "hoods": [["Bushwick", 25], ["Astoria", 15], ["Bedford-Stuyvesant", 8], ["Ridgewood", 8], ["Sunset Park", 7], ["Washington Heights", 7], ["Bay Ridge", 5], ["Flatbush", 5]]}},
+      "hh": {"days": [1327, 1430, 1462, 1468, 1395, 569, 565], "start": "3 to 4:30 PM", "end": "6:30 to 7 PM", "hoods": [["Bushwick", 84], ["Williamsburg", 83], ["Astoria", 75], ["Upper West Side", 68], ["Upper East Side", 54], ["Greenpoint", 47], ["East Village", 44], ["Financial District", 44]]}
     },
     {
       "slug": "san-francisco-bay-area",
@@ -32,21 +34,25 @@
       "styles": ["cocktail lounges", "wine bars", "dive bars", "sports bars", "brewery taprooms", "gay bars"],
       "start": {"Live music": "6 to 7:30 PM", "Trivia": "6:30 to 7 PM", "Karaoke": "7 to 9 PM", "Open mic": "6 to 8 PM"},
       "spots": {"Live music": ["Oakland", "Mountain View", "Danville"], "Trivia": ["Oakland", "Walnut Creek", "Alameda"], "Karaoke": ["Oakland", "Walnut Creek", "Livermore"]},
-      "pool": [449, ["San Francisco", "San Jose", "Oakland"]]
+      "pool": [449, ["San Francisco", "San Jose", "Oakland"]],
+      "detail": {"Live music": {"days": [2, 9, 10, 17, 53, 51, 16], "hoods": [["Oakland", 8], ["Mountain View", 6], ["Danville", 5], ["Livermore", 5], ["Los Altos", 5]]}, "Trivia": {"days": [6, 31, 30, 9, 0, 1, 0], "hoods": [["Oakland", 13], ["Walnut Creek", 7], ["Alameda", 6], ["Berkeley", 6], ["Redwood City", 5]]}, "Karaoke": {"days": [5, 9, 19, 16, 17, 16, 5], "hoods": [["Oakland", 11], ["Walnut Creek", 6]]}},
+      "hh": {"days": [1288, 1519, 1615, 1636, 1460, 632, 563], "start": "3 to 4 PM", "end": "5:30 to 6:30 PM", "hoods": [["San Francisco", 497], ["San Jose", 154], ["Oakland", 125], ["Walnut Creek", 54], ["Berkeley", 53], ["Santa Rosa", 52], ["Napa", 43], ["Palo Alto", 39]]}
     },
     {
       "slug": "los-angeles",
       "name": "Los Angeles",
       "short": "LA",
       "venues": 6896,
-      "happy_hour": 2064,
+      "happy_hour": 2062,
       "intro": "Los Angeles is home. MapChat was built here, and the map runs from Santa Monica and Venice through Hollywood and Koreatown to Pasadena, down to Long Beach and across the Valley.",
       "areas": [["Central LA", ["Hollywood", "West Hollywood", "Koreatown", "DTLA", "Silver Lake"]], ["Westside", ["Santa Monica", "Venice", "Culver City", "Sawtelle"]], ["The Valley", ["Studio City", "Sherman Oaks", "Burbank", "Northridge", "Woodland Hills", "NoHo Arts District"]], ["San Gabriel Valley and Glendale", ["Pasadena", "Glendale"]], ["South Bay and Long Beach", ["Long Beach", "Torrance", "Redondo Beach"]], ["Further out", ["Santa Clarita", "Thousand Oaks", "Simi Valley"]]],
       "nights": {"Live music": [888, 5], "Karaoke": [393, 5], "DJ nights": [372, 6], "Trivia": [318, 2], "Comedy": [108, 3], "Open mic": [82, 2], "Bingo": [68, 4], "Drag": [45, 5]},
       "styles": ["sports bars", "dive bars", "cocktail lounges", "brewery taprooms", "rooftops", "tiki bars"],
       "start": {"Live music": "6 to 8 PM", "Karaoke": "7:30 to 9 PM", "DJ nights": "7 to 9 PM", "Trivia": "7 to 8 PM", "Comedy": "7 to 8 PM", "Open mic": "6 to 8 PM", "Bingo": "6 to 7:30 PM", "Drag": "7 to 9 PM"},
       "spots": {"Live music": ["Long Beach", "West Hollywood", "DTLA"], "Karaoke": ["Koreatown", "Long Beach", "Hollywood"], "Trivia": ["Long Beach", "Thousand Oaks", "Culver City"]},
-      "pool": [286, ["Long Beach", "Westminster", "Koreatown"]]
+      "pool": [286, ["Long Beach", "Westminster", "Koreatown"]],
+      "detail": {"Live music": {"days": [110, 162, 213, 335, 526, 514, 285], "hoods": [["Long Beach", 47], ["West Hollywood", 37], ["DTLA", 31], ["Santa Monica", 31], ["Pasadena", 28], ["Glendale", 26], ["Santa Clarita", 26], ["Hollywood", 24]]}, "Karaoke": {"days": [67, 96, 126, 138, 153, 104, 87], "hoods": [["Koreatown", 20], ["Long Beach", 19], ["Hollywood", 14], ["West Hollywood", 12], ["Santa Clarita", 10], ["Thousand Oaks", 10], ["Pasadena", 9], ["Sawtelle", 9]]}, "Trivia": {"days": [45, 120, 96, 68, 5, 1, 15], "hoods": [["Long Beach", 25], ["Thousand Oaks", 16], ["Culver City", 13], ["Santa Monica", 12], ["NoHo Arts District", 11], ["Pasadena", 11], ["Hollywood", 10], ["Sherman Oaks", 10]]}},
+      "hh": {"days": [1645, 1777, 1869, 1889, 1752, 801, 778], "start": "3 to 4 PM", "end": "6 to 7 PM", "hoods": [["Long Beach", 136], ["West Hollywood", 94], ["Santa Monica", 86], ["Pasadena", 84], ["Burbank", 51], ["Redondo Beach", 51], ["Venice", 51], ["Culver City", 50]]}
     },
     {
       "slug": "dallas-fort-worth",
@@ -62,7 +68,9 @@
       "styles": ["sports bars", "bars with pool tables", "cocktail lounges", "dive bars", "whiskey bars", "rooftops"],
       "start": {"Live music": "6:30 to 9 PM", "Karaoke": "8 to 9 PM", "Trivia": "7 to 7:30 PM", "DJ nights": "7:30 to 10 PM", "Bingo": "7 PM", "Open mic": "6 to 8 PM", "Comedy": "7 to 8 PM"},
       "spots": {"Live music": ["Plano", "Deep Ellum", "Addison"], "Karaoke": ["Plano", "Richardson", "Grand Prairie"], "Trivia": ["Addison", "Lower Greenville", "Frisco"]},
-      "pool": [447, ["Arlington", "Denton", "Plano"]]
+      "pool": [447, ["Arlington", "Denton", "Plano"]],
+      "detail": {"Live music": {"days": [39, 66, 116, 183, 365, 392, 109], "hoods": [["Plano", 34], ["Deep Ellum", 27], ["Addison", 24], ["Frisco", 22], ["McKinney", 20], ["Northwest Dallas", 19], ["Uptown", 18], ["Denton", 17]]}, "Karaoke": {"days": [32, 58, 107, 128, 137, 131, 56], "hoods": [["Plano", 24], ["Richardson", 15], ["Grand Prairie", 14], ["Addison", 13], ["Arlington", 13], ["Denton", 10], ["Frisco", 10], ["Arlington Entertainment District", 9]]}, "Trivia": {"days": [21, 103, 70, 66, 14, 5, 7], "hoods": [["Addison", 13], ["Lower Greenville", 13], ["Frisco", 11], ["Plano", 11], ["Grapevine", 8], ["McKinney", 8], ["The Colony", 8], ["Near Southside", 7]]}},
+      "hh": {"days": [1619, 1740, 1784, 1795, 1647, 423, 481], "start": "3 to 4 PM", "end": "6 to 7 PM", "hoods": [["Plano", 138], ["Uptown", 81], ["Frisco", 80], ["Addison", 69], ["Lower Greenville", 67], ["Downtown", 57], ["McKinney", 54], ["West 7th", 52]]}
     },
     {
       "slug": "orlando",
@@ -76,7 +84,9 @@
       "styles": ["sports bars", "cocktail lounges", "bars with pool tables", "dive bars", "brewery taprooms", "tiki bars"],
       "start": {"Live music": "6 to 9 PM", "Trivia": "7 PM", "Karaoke": "8 to 9 PM", "Bingo": "6:30 to 7 PM", "Open mic": "7 to 8 PM"},
       "spots": {"Live music": ["I-Drive", "Kissimmee", "Winter Park"], "Trivia": ["Downtown Orlando", "Mills 50", "Sanford"], "Karaoke": ["Kissimmee", "I-Drive", "South Orlando"]},
-      "pool": [157, ["Sanford", "Kissimmee", "I-Drive"]]
+      "pool": [157, ["Sanford", "Kissimmee", "I-Drive"]],
+      "detail": {"Live music": {"days": [18, 26, 49, 77, 142, 147, 58], "hoods": [["I-Drive", 30], ["Kissimmee", 25], ["Winter Park", 19], ["Sanford", 15], ["Downtown Orlando", 13], ["St. Cloud", 10], ["Winter Garden", 9], ["College Park", 8]]}, "Trivia": {"days": [17, 53, 41, 37, 6, 3, 3], "hoods": [["Downtown Orlando", 13], ["Mills 50", 11], ["Sanford", 10], ["Winter Park", 10], ["Lake Mary", 8], ["Avalon Park", 7], ["Oviedo", 6], ["SODO", 6]]}, "Karaoke": {"days": [11, 18, 30, 34, 42, 30, 11], "hoods": [["Kissimmee", 18], ["I-Drive", 12], ["South Orlando", 8], ["Sanford", 7], ["St. Cloud", 6], ["Winter Park", 6]]}},
+      "hh": {"days": [605, 640, 651, 652, 612, 234, 221], "start": "3 to 4 PM", "end": "6 to 7 PM", "hoods": [["I-Drive", 105], ["Kissimmee", 61], ["Downtown Orlando", 60], ["Winter Park", 46], ["Mills 50", 33], ["Sanford", 28], ["I-Drive South", 27], ["Lake Mary", 23]]}
     },
     {
       "slug": "boston",
@@ -92,7 +102,8 @@
       "styles": ["sports bars", "cocktail lounges", "gastropubs", "dive bars", "Irish pubs", "speakeasies"],
       "start": {"Live music": "7 to 9 PM", "Trivia": "7 to 7:30 PM", "Karaoke": "8 to 9 PM", "DJ nights": "8 to 9 PM", "Open mic": "7 to 8 PM", "Bingo": "6:30 to 7 PM", "Comedy": "7 to 8 PM"},
       "spots": {"Live music": ["Boston", "Worcester", "Cambridge"], "Trivia": ["Boston", "Cambridge", "Worcester"], "Karaoke": ["Boston", "Worcester", "Salem"]},
-      "pool": [199, ["Boston", "Worcester", "Chicopee"]]
+      "pool": [199, ["Boston", "Worcester", "Chicopee"]],
+      "detail": {"Live music": {"days": [34, 44, 78, 161, 295, 278, 120], "hoods": [["Boston", 113], ["Worcester", 30], ["Cambridge", 20], ["Lawrence", 11], ["Quincy", 11], ["Somerville", 10], ["Lowell", 9], ["Salem", 9]]}, "Trivia": {"days": [47, 139, 117, 120, 5, 3, 8], "hoods": [["Boston", 92], ["Cambridge", 16], ["Worcester", 16], ["Somerville", 14], ["Quincy", 11], ["Salem", 10], ["Waltham", 9], ["Brookline", 6]]}, "Karaoke": {"days": [11, 29, 38, 79, 71, 42, 31], "hoods": [["Boston", 29], ["Worcester", 20], ["Salem", 8], ["Cambridge", 7], ["Somerville", 7], ["Chicopee", 6], ["Everett", 6], ["Lowell", 6]]}}
     },
     {
       "slug": "washington-dc",
@@ -101,13 +112,15 @@
       "name": "Washington, D.C.",
       "short": "DC",
       "venues": 1758,
-      "happy_hour": 845,
+      "happy_hour": 840,
       "intro": "MapChat covers the whole DMV: the District, Northern Virginia, the Maryland suburbs, and on up to Baltimore and Annapolis.",
       "areas": [["Washington, D.C.", ["Georgetown", "Capitol Hill", "H Street NE", "Shaw", "Adams Morgan", "Dupont Circle", "Columbia Heights"]], ["Northern Virginia", ["Old Town Alexandria", "Clarendon", "Crystal City", "Tysons", "Fairfax", "Leesburg", "Manassas"]], ["Maryland suburbs", ["Silver Spring", "Bethesda", "Gaithersburg", "Rockville", "Columbia"]], ["Baltimore and Annapolis", ["Fells Point", "Canton", "Hampden", "Federal Hill", "Annapolis"]]],
       "nights": {"Live music": [412, 5], "Trivia": [240, 3], "Karaoke": [170, 5], "DJ nights": [166, 5], "Bingo": [38, 3], "Open mic": [36, 3], "Comedy": [28, 6], "Drag": [17, 5]},
       "styles": ["gastropubs", "cocktail lounges", "wine bars", "dive bars", "rooftops", "Irish pubs"],
       "start": {"Live music": "7 to 8 PM", "Trivia": "7 PM", "Karaoke": "8 to 9 PM", "DJ nights": "9 PM", "Bingo": "7 PM", "Open mic": "7 to 8 PM", "Comedy": "7 to 8 PM"},
-      "spots": {"Live music": ["Old Town Alexandria", "Leesburg", "Silver Spring"], "Trivia": ["Fairfax", "H Street NE", "Ashburn"], "Karaoke": ["Fairfax", "Annandale", "Silver Spring"]}
+      "spots": {"Live music": ["Old Town Alexandria", "Leesburg", "Silver Spring"], "Trivia": ["Fairfax", "H Street NE", "Ashburn"], "Karaoke": ["Fairfax", "Annandale", "Silver Spring"]},
+      "detail": {"Live music": {"days": [57, 67, 96, 126, 281, 216, 88], "hoods": [["Old Town Alexandria", 27], ["Leesburg", 22], ["Silver Spring", 13], ["Clarendon", 12], ["Georgetown", 12], ["Manassas", 12], ["Sterling", 11], ["Tysons", 11]]}, "Trivia": {"days": [32, 71, 110, 46, 4, 1, 5], "hoods": [["Fairfax", 13], ["H Street NE", 10], ["Ashburn", 9], ["Manassas", 9], ["Old Town Alexandria", 9], ["Clarendon", 8], ["Leesburg", 8], ["Crystal City", 7]]}, "Karaoke": {"days": [27, 45, 53, 52, 83, 45, 32], "hoods": [["Fairfax", 9], ["Annandale", 8], ["Silver Spring", 7], ["Hamilton", 6], ["Old Town Alexandria", 5]]}},
+      "hh": {"days": [693, 768, 797, 809, 766, 228, 239], "start": "3 to 4 PM", "end": "6 to 7 PM", "hoods": [["Old Town Alexandria", 37], ["Tysons", 30], ["Clarendon", 25], ["Leesburg", 24], ["Fairfax", 22], ["Manassas", 22], ["Bethesda", 21], ["Georgetown", 20]]}
     },
     {
       "slug": "seattle",
@@ -121,7 +134,9 @@
       "styles": ["cocktail lounges", "dive bars", "bars with pool tables", "wine bars", "brewery taprooms", "gay bars"],
       "start": {"Trivia": "7 to 7:30 PM", "Live music": "6 to 8 PM", "Karaoke": "8 to 9 PM", "DJ nights": "8 to 10 PM", "Open mic": "7 to 8 PM", "Bingo": "7 to 7:30 PM"},
       "spots": {"Trivia": ["Ballard", "Capitol Hill", "University District"], "Live music": ["Downtown", "Capitol Hill", "Pioneer Square"], "Karaoke": ["Capitol Hill", "Ballard", "University District"]},
-      "pool": [98, ["Capitol Hill", "Ballard", "University District"]]
+      "pool": [98, ["Capitol Hill", "Ballard", "University District"]],
+      "detail": {"Trivia": {"days": [24, 55, 44, 22, 2, 1, 2], "hoods": [["Ballard", 17], ["Capitol Hill", 12], ["University District", 8], ["Fremont", 7], ["Alaska Junction", 6], ["Greenwood", 6], ["South Lake Union", 6], ["Uptown", 6]]}, "Live music": {"days": [14, 23, 29, 43, 50, 44, 25], "hoods": [["Downtown", 12], ["Capitol Hill", 11], ["Pioneer Square", 11], ["Ballard", 10], ["Belltown", 10]]}, "Karaoke": {"days": [10, 20, 24, 30, 21, 22, 19], "hoods": [["Capitol Hill", 12], ["Ballard", 7], ["University District", 6], ["Belltown", 5]]}},
+      "hh": {"days": [423, 473, 498, 504, 482, 317, 279], "start": "3 to 4 PM", "end": "6 PM", "hoods": [["Capitol Hill", 71], ["Belltown", 60], ["Downtown", 54], ["Ballard", 37], ["Pioneer Square", 33], ["Fremont", 27], ["South Lake Union", 25], ["University District", 19]]}
     },
     {
       "slug": "sarasota",
@@ -137,7 +152,9 @@
       "styles": ["sports bars", "wine bars", "bars with pool tables", "cocktail lounges", "dive bars", "tiki bars"],
       "start": {"Live music": "6 to 8 PM", "Trivia": "7 PM", "Karaoke": "7 to 9 PM", "Bingo": "6 to 7 PM", "DJ nights": "8 to 10 PM"},
       "spots": {"Live music": ["Sarasota", "Bradenton", "Venice"], "Trivia": ["Sarasota", "Bradenton", "Venice"], "Karaoke": ["Sarasota", "Bradenton", "Venice"]},
-      "pool": [83, ["Sarasota", "Bradenton", "Englewood"]]
+      "pool": [83, ["Sarasota", "Bradenton", "Englewood"]],
+      "detail": {"Live music": {"days": [52, 55, 65, 101, 151, 154, 92], "hoods": [["Sarasota", 85], ["Bradenton", 30], ["Venice", 20], ["Englewood", 18], ["Bradenton Beach", 9], ["Lakewood Ranch", 6], ["Palmetto", 6], ["Nokomis", 5]]}, "Trivia": {"days": [13, 22, 21, 18, 1, 1, 1], "hoods": [["Sarasota", 33], ["Bradenton", 14], ["Venice", 9]]}, "Karaoke": {"days": [4, 9, 12, 13, 14, 15, 8], "hoods": [["Sarasota", 26], ["Bradenton", 11]]}},
+      "hh": {"days": [353, 379, 391, 392, 376, 270, 242], "start": "2 to 4 PM", "end": "6 PM", "hoods": [["Sarasota", 200], ["Bradenton", 75], ["Venice", 46], ["Englewood", 17], ["Lakewood Ranch", 13], ["Bradenton Beach", 12], ["Longboat Key", 10], ["North Port", 9]]}
     },
     {
       "slug": "hilton-head",
@@ -150,7 +167,9 @@
       "nights": {"Live music": [76, 5], "Trivia": [29, 3], "Bingo": [13, [1, 2]], "Karaoke": [10, [3, 5]], "DJ nights": [8, 5]},
       "styles": ["sports bars", "wine bars", "cocktail lounges", "bars with pool tables"],
       "start": {"Live music": "5 to 7 PM", "Trivia": "6:30 to 7 PM"},
-      "spots": {"Live music": ["Hilton Head Island", "Bluffton", "Beaufort"], "Trivia": ["Hilton Head Island", "Bluffton"], "Karaoke": ["Beaufort", "Bluffton", "Hilton Head Island"]}
+      "spots": {"Live music": ["Hilton Head Island", "Bluffton", "Beaufort"], "Trivia": ["Hilton Head Island", "Bluffton"], "Karaoke": ["Beaufort", "Bluffton", "Hilton Head Island"]},
+      "detail": {"Live music": {"days": [18, 24, 29, 39, 51, 45, 23], "hoods": [["Hilton Head Island", 45], ["Bluffton", 12], ["Beaufort", 7]]}, "Trivia": {"days": [2, 8, 10, 6, 2, 0, 1], "hoods": [["Hilton Head Island", 13], ["Bluffton", 10]]}, "Karaoke": {"days": [0, 2, 4, 3, 4, 3, 0], "hoods": []}},
+      "hh": {"days": [96, 100, 106, 106, 97, 67, 58], "start": "4 PM", "end": "6 to 7 PM", "hoods": [["Hilton Head Island", 68], ["Bluffton", 29], ["Beaufort", 14]]}
     },
     {
       "slug": "savannah",
@@ -164,7 +183,9 @@
       "styles": ["cocktail lounges", "sports bars", "bars with pool tables", "dive bars", "rooftops", "speakeasies"],
       "start": {"Live music": "6 to 8 PM", "Karaoke": "8 to 9 PM", "Trivia": "7 to 7:30 PM"},
       "spots": {"Live music": ["Savannah", "Tybee Island", "Pooler"], "Karaoke": ["Savannah", "Tybee Island", "Garden City"], "Trivia": ["Savannah", "Pooler", "Tybee Island"]},
-      "pool": [49, ["Savannah", "Tybee Island", "Pooler"]]
+      "pool": [49, ["Savannah", "Tybee Island", "Pooler"]],
+      "detail": {"Live music": {"days": [6, 9, 16, 25, 53, 51, 19], "hoods": [["Savannah", 61], ["Tybee Island", 10]]}, "Karaoke": {"days": [9, 12, 15, 9, 21, 14, 7], "hoods": [["Savannah", 23]]}, "Trivia": {"days": [3, 8, 17, 12, 0, 0, 0], "hoods": [["Savannah", 20], ["Pooler", 5]]}},
+      "hh": {"days": [115, 124, 124, 123, 112, 53, 44], "start": "3 to 4 PM", "end": "6 to 7 PM", "hoods": [["Savannah", 111], ["Pooler", 17], ["Tybee Island", 6]]}
     },
     {
       "slug": "monadnock",
@@ -179,7 +200,9 @@
       "nights": {"Live music": [39, [5, 6]], "Trivia": [15, [2, 4]], "Karaoke": [12, [3, 6]], "DJ nights": [8, [4, 5, 6]], "Open mic": [8, 1]},
       "styles": ["sports bars", "cocktail lounges", "bars with pool tables", "brewery taprooms", "dive bars"],
       "start": {"Live music": "5:30 to 8 PM"},
-      "spots": {"Live music": ["Manchester", "Nashua"]}
+      "spots": {"Live music": ["Manchester", "Nashua"]},
+      "detail": {"Live music": {"days": [3, 4, 8, 13, 28, 28, 11], "hoods": [["Manchester", 6]]}, "Trivia": {"days": [0, 6, 3, 6, 0, 0, 0], "hoods": []}, "Karaoke": {"days": [1, 2, 4, 2, 3, 4, 0], "hoods": [["Manchester", 5]]}},
+      "hh": {"days": [21, 22, 22, 22, 21, 5, 6], "start": null, "end": null, "hoods": [["Nashua", 6]]}
     }
   ]
 }

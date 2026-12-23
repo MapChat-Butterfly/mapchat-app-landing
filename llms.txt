@@ -17,8 +17,20 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 
 - [Home](https://mapchat.social/): what the app does, games and common questions
 - [About](https://mapchat.social/about): the mission, third places and the company story
+- [Games](https://mapchat.social/games): the 13 party and card games and the daily trivia game
+- [What is a third place?](https://mapchat.social/third-places): the term, examples and how to find one
+- [Press kit](https://mapchat.social/press): fast facts, numbers, images and contacts
 - [Privacy policy](https://mapchat.social/privacy-policy)
 - [Terms](https://mapchat.social/tos)
+
+## By night
+
+Each guide has a table for every city and links to city pages with the count for each night of the week and the busiest neighborhoods.
+
+- [Trivia by city](https://mapchat.social/trivia/): biggest night and usual start time
+- [Karaoke by city](https://mapchat.social/karaoke/): biggest night and usual start time
+- [Live music by city](https://mapchat.social/live-music/): biggest night and usual start time
+- [Happy hour by city](https://mapchat.social/happy-hour/): usual start and end times
 
 ## Cities
 
