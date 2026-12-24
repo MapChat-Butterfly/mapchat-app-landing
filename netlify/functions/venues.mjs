@@ -24,9 +24,23 @@ const CITIES = ['los-angeles', 'new-york', 'dallas-fort-worth', 'san-francisco-b
 const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+// Netlify reads this object without running the file, so the paths are written out. Keep them in step with CITIES.
 export const config = {
-  path: [...CITIES.flatMap((c) => [`/${c}`, `/${c}/:hood`, `/${c}/:hood/:slug`]),
-    '/sitemap-venues.xml', '/sitemap-venues/:city'],
+  path: [
+    '/los-angeles', '/los-angeles/:hood', '/los-angeles/:hood/:slug',
+    '/new-york', '/new-york/:hood', '/new-york/:hood/:slug',
+    '/dallas-fort-worth', '/dallas-fort-worth/:hood', '/dallas-fort-worth/:hood/:slug',
+    '/san-francisco-bay-area', '/san-francisco-bay-area/:hood', '/san-francisco-bay-area/:hood/:slug',
+    '/orlando', '/orlando/:hood', '/orlando/:hood/:slug',
+    '/boston', '/boston/:hood', '/boston/:hood/:slug',
+    '/washington-dc', '/washington-dc/:hood', '/washington-dc/:hood/:slug',
+    '/seattle', '/seattle/:hood', '/seattle/:hood/:slug',
+    '/sarasota', '/sarasota/:hood', '/sarasota/:hood/:slug',
+    '/hilton-head', '/hilton-head/:hood', '/hilton-head/:hood/:slug',
+    '/savannah', '/savannah/:hood', '/savannah/:hood/:slug',
+    '/monadnock', '/monadnock/:hood', '/monadnock/:hood/:slug',
+    '/sitemap-venues.xml', '/sitemap-venues/:city',
+  ],
   preferStatic: true,
   // Slows bulk copying. Search engine crawlers spread over many addresses stay well under it.
   rateLimit: { windowLimit: 90, windowSize: 60, aggregateBy: ['ip', 'domain'] },
