@@ -16,6 +16,18 @@ The same command builds the guides: `/trivia/`, `/karaoke/`, `/live-music/` and 
 
 What the numbers mean: `venues` is venues visible in the app. `nights` is `[venues with that kind of event in the next 30 days, busiest weekday (1 = Monday), or a list of days for a tie]`. `start` is the start time range covering the middle half of venues that list a time, left out under 20 venues. `spots` is the neighborhoods or towns with the most venues, and `pool` is `[venues tagged with a pool table, top spots]`. `happy_hour` is venues with an active happy hour. `styles` is a plain list, most common first; the counts by bar type are not published because that tagging is too loose. Only totals are published, not named weekly events, because static listings go stale.
 
+## Venue pages
+
+`/los-angeles`, `/los-angeles/sherman-oaks` and `/los-angeles/sherman-oaks/the-oaks-tavern` (and the same for every city) are not files. `netlify/functions/venues.mjs` renders them on request from Supabase and Netlify caches them for 30 minutes, so they follow the app instead of going stale. They need Netlify; GitHub Pages cannot serve them.
+
+What is public is decided in the database, not in the page. The `web_venue_page`, `web_hood_page`, `web_city_page` and `web_sitemap` functions return only the teaser: the next two events, one special without its days or times, eight tags and a short excerpt. The full calendar, every special and the rest of the tags stay in the app. To show more or less, change those functions.
+
+`web_venue_pages` holds each venue's URL and whether it is rich enough to index (a write-up, hours, and an event or a special). Slugs never change once assigned. `select web_refresh_venue_pages()` picks up new venues and recomputes the flag. A venue that falls short still has a page, marked noindex, and is left out of `/sitemap-venues.xml`.
+
+Pages are indexable only on `mapchat.social`. On any other host, such as a Netlify preview address, every venue page is noindex.
+
+Never commit venue data to this repo. It is public.
+
 ## Images
 
 Pages use the `.webp` files in `assets/`. The `.jpg` and `.png` originals stay as the sources; re-export the `.webp` when one changes.
