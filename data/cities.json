@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "window": "December 23, 2026 to January 22, 2027",
-  "total_venues": 41447,
-  "stats": {"tags": 350, "tag_categories": 25, "details": 813570, "tagged_venues": 41021, "median_tags": 18, "events_30d": 123140, "event_venues": 8730, "specials": 33804, "neighborhoods": 1181, "bars": 12346, "restaurants": 27606},
+  "total_venues": 43907,
+  "stats": {"tags": 350, "tag_categories": 25, "details": 876668, "tagged_venues": 43481, "median_tags": 19, "events_30d": 126985, "event_venues": 9231, "specials": 35769, "neighborhoods": 1258, "bars": 13830, "restaurants": 28502},
   "cities": [
     {
       "slug": "new-york",
@@ -93,6 +93,23 @@
       "detail": {"Live music": {"days": [18, 26, 49, 77, 142, 147, 58], "hoods": [["I-Drive", 30, [5, 6], "7 to 9 PM"], ["Kissimmee", 25, [6], "6 to 9 PM"], ["Winter Park", 19, [4], "5 to 8 PM"], ["Sanford", 15, [5, 6], "6 to 9 PM"], ["Downtown Orlando", 13, [6], null], ["St. Cloud", 10, [5, 6], "8 to 9 PM"], ["Winter Garden", 9, [6], null], ["College Park", 8, [4], null]]}, "Trivia": {"days": [17, 53, 41, 37, 6, 3, 3], "hoods": [["Downtown Orlando", 13, [3], "7 PM"], ["Mills 50", 11, [4], "7 to 7:30 PM"], ["Sanford", 10, null, "7 PM"], ["Winter Park", 10, [2], "7 to 7:30 PM"], ["Lake Mary", 8, [3], null]]}, "Karaoke": {"days": [11, 18, 30, 34, 42, 30, 11], "hoods": [["Kissimmee", 18, [5], "7 to 9 PM"], ["I-Drive", 12, [5], "8 to 9 PM"], ["South Orlando", 8, [5], null]]}},
       "hh": {"days": [605, 640, 651, 652, 612, 234, 221], "start": "3 to 4 PM", "end": "6 to 7 PM", "hoods": [["I-Drive", 105, 41, "3 to 4:30 PM", "6 to 7 PM"], ["Kissimmee", 61, 19, "3 to 4 PM", "6 to 7 PM"], ["Downtown Orlando", 60, 21, "3 to 4 PM", "6 to 7 PM"], ["Winter Park", 46, 13, "3 to 4 PM", "6 to 6:30 PM"], ["Mills 50", 33, 13, "3 to 5 PM", "6 to 7 PM"], ["Sanford", 28, 6, "2 to 4 PM", "6 to 7 PM"], ["I-Drive South", 27, 11, "3 to 4 PM", "6 to 7 PM"], ["Lake Mary", 23, 9, "3 to 4 PM", "6 to 7 PM"], ["Oviedo", 22, 8, "3 to 4 PM", "6 to 7 PM"], ["Winter Garden", 21, 4, "2 to 4 PM", "6 to 6:30 PM"]]},
       "features": {"arcade": [103, ["I-Drive", "Kissimmee", "Sanford"]], "board-games": [58, ["Mills 50", "I-Drive", "Downtown Orlando"]], "bowling": [26, ["I-Drive", "Kissimmee"]], "cornhole": [23, ["Downtown Orlando", "Sanford"]], "darts": [141, ["Downtown Orlando", "Sanford", "Mills 50"]], "dog-friendly": [126, ["Mills 50", "Downtown Orlando", "Sanford"]], "fireplace": [31, ["I-Drive", "I-Drive South", "SODO"]], "foosball": [10, []], "golf-simulator": [6, ["I-Drive"]], "hookah": [61, ["I-Drive", "South Orlando", "Downtown Orlando"]], "jukebox": [31, ["Downtown Orlando", "I-Drive", "Sanford"]], "karaoke-rooms": [2, []], "patio": [981, ["I-Drive", "Kissimmee", "Winter Park"]], "pinball": [21, ["I-Drive", "Oviedo", "Sanford"]], "ping-pong": [10, ["I-Drive South"]], "rooftop": [30, ["I-Drive", "Downtown Orlando", "Lake Buena Vista"]], "shuffleboard": [9, ["I-Drive"]], "skee-ball": [8, ["Downtown Orlando"]], "soccer": [47, ["I-Drive", "Kissimmee", "College Park"]], "sunday-ticket": [48, ["Kissimmee", "Downtown Orlando", "I-Drive"]]}
+    },
+    {
+      "slug": "austin",
+      "name": "Austin",
+      "short": "Austin",
+      "venues": 2460,
+      "happy_hour": 994,
+      "intro": "MapChat covers Austin from Downtown, East Austin and South Austin north to Round Rock, Cedar Park and Georgetown, and south through San Marcos, with Dripping Springs and Lakeway out west.",
+      "areas": [["Central", ["Downtown", "East Austin", "South Austin", "Clarksville", "Hyde Park", "North Campus", "Mueller"]], ["North", ["North Burnet / Domain", "Crestview", "Round Rock", "Cedar Park", "Georgetown", "Pflugerville", "Leander"]], ["South", ["San Marcos", "Kyle", "Buda", "Wimberley", "Lockhart"]], ["West", ["Dripping Springs", "Lakeway", "Bee Cave", "Westlake"]]],
+      "nights": {"Live music": [134, 6], "Trivia": [126, 2], "Karaoke": [62, 3], "Open mic": [45, [2, 3]], "Bingo": [33, 3], "DJ nights": [19, 4]},
+      "styles": ["cocktail lounges", "sports bars", "dive bars", "wine bars", "bars with pool tables", "brewery taprooms"],
+      "start": {"Live music": "6 to 7:30 PM", "Trivia": "7 to 7:30 PM", "Karaoke": "7 to 9 PM", "Open mic": "6:30 to 8 PM", "Bingo": "7 PM"},
+      "spots": {"Live music": ["Downtown", "South Austin", "Georgetown"], "Trivia": ["South Austin", "East Austin", "Cedar Park"], "Karaoke": ["San Marcos", "Round Rock", "Cedar Park"]},
+      "pool": [232, ["South Austin", "Downtown", "San Marcos"]],
+      "detail": {"Live music": {"days": [11, 22, 31, 45, 72, 77, 36], "hoods": [["Downtown", 15, [6], "7 to 9 PM"], ["South Austin", 14, [5], "6 to 7 PM"], ["Georgetown", 10, [5], "5 to 7 PM"], ["Dripping Springs", 8, [6], null]]}, "Trivia": {"days": [13, 46, 45, 21, 0, 1, 1], "hoods": [["South Austin", 17, [3], "7 to 7:30 PM"], ["East Austin", 13, [4], "7 to 8 PM"], ["Cedar Park", 9, [2], null]]}, "Karaoke": {"days": [11, 15, 21, 19, 19, 18, 15], "hoods": []}},
+      "hh": {"days": [779, 833, 874, 864, 755, 258, 265], "start": "3 to 4 PM", "end": "6 to 7 PM", "hoods": [["Downtown", 133, 56, "3 to 4:30 PM", "6 to 7 PM"], ["South Austin", 115, 22, "3 to 4 PM", "6 to 7 PM"], ["East Austin", 84, 25, "3 to 4 PM", "6 to 7 PM"], ["Round Rock", 46, 7, "3 PM", "6 to 7 PM"], ["Cedar Park", 38, 10, "2 to 3 PM", "6 to 6:30 PM"], ["North Burnet / Domain", 38, 6, "2 to 3 PM", "6 to 7 PM"], ["Georgetown", 35, 8, "2 to 3 PM", "6 PM"], ["Clarksville", 27, 5, "3 to 4:30 PM", "6 to 7 PM"], ["San Marcos", 26, 7, "2:30 to 4 PM", "6 to 7 PM"], ["North Campus", 25, 5, "3 to 4 PM", "6 to 7 PM"]]},
+      "features": {"arcade": [95, ["South Austin", "Round Rock", "Cedar Park"]], "board-games": [59, ["Cedar Park", "South Austin", "Downtown"]], "bowling": [27, ["Crestview", "Downtown"]], "cornhole": [81, ["South Austin", "East Austin", "North Burnet / Domain"]], "darts": [96, ["San Marcos", "South Austin", "Anderson Mill"]], "dog-friendly": [603, ["South Austin", "East Austin", "Downtown"]], "fireplace": [62, ["South Austin", "Cedar Park", "East Austin"]], "foosball": [22, ["San Marcos", "South Austin"]], "golf-simulator": [20, ["Cedar Park"]], "hookah": [12, ["Downtown", "Pflugerville"]], "jukebox": [77, ["South Austin", "Downtown", "Round Rock"]], "karaoke-rooms": [1, []], "patio": [1711, ["South Austin", "Downtown", "East Austin"]], "pinball": [33, ["South Austin", "Lockhart"]], "ping-pong": [23, ["East Austin", "San Marcos"]], "rooftop": [99, ["Downtown", "East Austin", "South Austin"]], "shuffleboard": [54, ["South Austin", "Downtown", "Bastrop"]], "skee-ball": [24, ["South Austin", "Downtown"]], "soccer": [34, ["North Burnet / Domain", "South Austin", "North Austin"]], "sunday-ticket": [35, ["South Austin", "Round Rock", "Downtown"]]}
     },
     {
       "slug": "boston",
