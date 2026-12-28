@@ -160,7 +160,7 @@ FOOT = """  </main>
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Made for adults 21 and up. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/bars/">Bars by feature</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/about">About</a><a href="/data">Data</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/bars/">Bars by feature</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/loneliness-epidemic">Loneliness in numbers</a><a href="/about">About</a><a href="/data">Data</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>
@@ -305,7 +305,7 @@ def hub(data):
     n = len(data["cities"])
     title = f"MapChat Cities: {n} US Areas and Their Biggest Nights"
     desc = (f"MapChat is live in {n} US areas, from New York and Los Angeles to Savannah, "
-            f"with {rough(data['total_venues'])} venues. See each city's biggest trivia, karaoke and live music night.")
+            f"with {rough(data['total_venues'])} venues. See each city's biggest trivia, karaoke and music nights.")
     ld = graph(
         {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
          "dateModified": data["updated"], "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#app"},
