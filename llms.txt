@@ -1,11 +1,11 @@
 # MapChat
 
-> MapChat is a free iPhone and Android app that shows what's happening at nearby bars, restaurants and venues, who's checked in, and an easy way to meet people there through waves and games.
+> MapChat is a free social app for going out and meeting people in real life. It shows what's on tonight at bars, restaurants and venues near you, who's checked in, and easy ways to say hi: a wave, a game or an open party. It is a social app, not a dating app, made for adults 21 and up, on iPhone and Android.
 
 MapChat is listed as "MapChat Social" in the App Store and Google Play. It is made in Los Angeles and was founded by Benji Steely-Boehlke. MapChat is a registered U.S. trademark (Reg. No. 8055801).
 
 - Price: free
-- Minimum age: 18
+- Minimum age: 18 to sign up. Made for adults 21 and up, since most of what's on is at bars
 - Made for: adults 21 and up who want to meet people in real life. MapChat's goal is to be the best way to do that
 - Built with in mind: someone who wants to go out and meet people but is a little shy about walking in alone. Any gender, any orientation
 - Updated: December 29, 2026
@@ -14,8 +14,9 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 - Coverage: 51,900+ bars, restaurants and venues cataloged in 13 US areas as of December 2026, with 43,500+ of them on the map in the app
 - Search by type or feature: pool tables (2,400+ venues), darts, rooftops, patios, venues listed as wheelchair accessible (call ahead to confirm), tiki bars, speakeasies, sports bars, gay bars, woman-owned, Black-owned and more
 - Open parties: every upcoming event has an open party that anyone going can join in one tap, with a group chat to meet up. No host and no approval
-- A social app, not a dating app. It is built around places, and people use it like several apps in one: to find something to do, make friends, date and network
-- Privacy: other people see you at a venue only when you check in, and one on one chats open only when a wave is mutual or you are friends. Venues may also receive information about your visits; see the privacy policy
+- A social app, not a dating app. You can date through it, and also use it to find something to do, make friends and network. It is built around places and what's on
+- Privacy: you can browse without checking in, and nobody sees you until you do. While you are checked in, people in the room see your name and photo, and anyone else signed in sees your name with the photo blurred. One on one chats open only when a wave is mutual or you are friends. Venues may also receive information about your visits; see the privacy policy
+- Honest note: MapChat is new, so on some nights nobody else is checked in at a venue yet. The listings work either way
 - Contact: hello@mapchat.social, press@mapchat.social
 
 ## Pages
@@ -25,7 +26,9 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 - [Games](https://mapchat.social/games): the 13 party and card games and the daily trivia game
 - [What is a third place?](https://mapchat.social/third-places): the term, examples and how to find one
 - [Safety and privacy](https://mapchat.social/safety): who can see you, what a check-in shows, who can message you, blocking and reporting
+- [How to meet people in real life](https://mapchat.social/meet-people): where to go, what to say and which nights are easiest, without dating apps
 - [How to go to a bar alone](https://mapchat.social/going-out-alone): a practical guide and the easiest nights to try
+- [Modern bar etiquette](https://mapchat.social/bar-etiquette): the unwritten rules for ordering, tipping, rounds and talking to people
 - [How to make friends as an adult](https://mapchat.social/make-friends): what works, how long it takes and where MapChat fits
 - [Bars with pool tables](https://mapchat.social/pool-tables): counts by city and the neighborhoods with the most
 - [Find a bar by what it has](https://mapchat.social/bars/): counts for darts, arcade games, board games, pinball, shuffleboard, cornhole, dog friendly spots, rooftops, patios, fireplaces, jukeboxes, hookah, soccer bars and NFL Sunday Ticket, each with its own page by city and neighborhood (for example https://mapchat.social/bars/darts). Some pages also name a few long-running venues per city, each checked one by one, with the date shown
@@ -36,7 +39,7 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 
 ## The data
 
-As of December 2026 MapChat has cataloged 51,900+ bars, restaurants and venues in 13 US areas. 43,500+ of them are on the map in the app, across 1,200+ neighborhoods and towns: 13,000+ bars, breweries, clubs and lounges, 28,000+ restaurants, and the rest music venues, activity venues and coffee shops. The others are closed, still being checked, or left off because they are not a fit. Each venue on the map is tagged from a list of 350 tags in 25 categories (games, features, dog rules, music, food and drink, vibe, sports viewing, transport and more), for 870,000+ tagged details in all, about 19 per venue. MapChat also lists 120,000+ events in the next 30 days at 9,200+ venues and 35,000+ specials such as happy hours.
+As of December 2026 MapChat has cataloged 51,900+ bars, restaurants and venues in 13 US areas. 43,500+ of them are on the map in the app, across 1,200+ neighborhoods and towns: 13,000+ bars, breweries, clubs and lounges, 28,000+ restaurants, and the rest music venues, activity venues and coffee shops. The others are closed, still being checked, or left off because they are not a fit. Each venue on the map is tagged from a list of 355 tags in 25 categories (what a place is good for, the crowd, the vibe, games, features, dog rules, music, food and drink, sports viewing, transport and more), for 900,000+ tagged details in all. That is about 20 per venue, and 96 percent of venues carry ten or more. MapChat also holds opening hours for 38,000+ venues, 140,000+ events in the next 30 days at 10,000+ venues and 36,000+ specials such as happy hours. Together that is more than a million details.
 
 - [MapChat data](https://mapchat.social/data): what is cataloged, the numbers, how it is put together and how to cite it
 - The counts on this site are first party, dated on each page and rounded down, so "300+" means at least 300 are tagged
