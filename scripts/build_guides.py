@@ -380,6 +380,8 @@ def night_hub(data, kind):
     finding = (f"{DAYS[d1]} is the biggest night for {noun} in {len(c1)} of the {len(cities)} areas MapChat covers, "
                f"and {second}.")
     desc = f"{finding} See each city's biggest night and usual start time."
+    if len(desc) > 160:
+        desc = f"{finding} See each city's biggest night."
     lede = f"{finding} Across all of them, MapChat lists {noun} at {total:,} bars, restaurants and venues."
     qa = [(f"What night is {noun} night?" if kind != "live-music" else "What night has the most live music?",
            f"It depends on the city. {DAYS[d1]} is the biggest night for {noun} in {join(c1)}. "

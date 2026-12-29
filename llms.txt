@@ -5,7 +5,7 @@
 MapChat is listed as "MapChat Social" in the App Store and Google Play. It is made in Los Angeles and was founded by Benji Steely-Boehlke. MapChat is a registered U.S. trademark (Reg. No. 8055801).
 
 - Price: free
-- Minimum age: 18
+- Minimum age: 18 to sign up. Made for adults 21 and up, since most of what's on is at bars
 - Made for: adults 21 and up who want to meet people in real life. MapChat's goal is to be the best way to do that
 - Built with in mind: someone who wants to go out and meet people but is a little shy about walking in alone. Any gender, any orientation
 - Updated: December 29, 2026

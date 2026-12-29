@@ -196,9 +196,14 @@ def biggest(c):
     """'Tuesday is the biggest night for trivia in Austin, Wednesday for karaoke and Saturday for live music.'
     None when a night is tied between two days, or there are too few listings to call."""
     by = {}
+    if c.get("note"):  # listings still being added, so the order isn't settled
+        return None
     for k in ("Trivia", "Karaoke", "Live music"):
         n, d = c["nights"].get(k, (0, None))[:2]
         if n < MIN_NIGHTS or isinstance(d, list):
+            return None
+        days = sorted(c["detail"][k]["days"], reverse=True)
+        if days[0] - days[1] <= 2:  # too close to call
             return None
         by.setdefault(d, []).append(k.lower())
     (d0, k0), rest = list(by.items())[0], list(by.items())[1:]
