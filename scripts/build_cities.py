@@ -165,7 +165,7 @@ FOOT = """  </main>
     <div class="wrap">
       <p>MapChat® is a free app for finding what's happening nearby and meeting the people there. Made for adults 21 and up. Come out and play. MapChat is a registered U.S. trademark.</p>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/bars/">Bars by feature</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/loneliness-epidemic">Loneliness in numbers</a><a href="/about">About</a><a href="/data">Data</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
+        <a href="/">Home</a><a href="/cities/">Cities</a><a href="/trivia/">Trivia</a><a href="/karaoke/">Karaoke</a><a href="/live-music/">Live music</a><a href="/happy-hour/">Happy hour</a><a href="/bars/">Bars by feature</a><a href="/pool-tables">Pool tables</a><a href="/games">Games</a><a href="/going-out-alone">Going out alone</a><a href="/bar-etiquette">Bar etiquette</a><a href="/make-friends">Making friends</a><a href="/safety">Safety</a><a href="/third-places">Third places</a><a href="/loneliness-epidemic">Loneliness in numbers</a><a href="/about">About</a><a href="/data">Data</a><a href="/press">Press</a><a href="/privacy-policy">Privacy</a><a href="/tos">Terms</a><a href="mailto:hello@mapchat.social">Contact</a>
       </nav>
     </div>
   </footer>
@@ -257,6 +257,7 @@ def city_page(c, data):
                        for o in data["cities"] if o is not c)
     others += """
         <li><a href="/going-out-alone">Going out alone</a></li>
+        <li><a href="/bar-etiquette">Bar etiquette</a></li>
         <li><a href="/make-friends">Making friends as an adult</a></li>
         <li><a href="/safety">Safety and privacy</a></li>"""
     note = f"\n      <p class=\"note\">{esc(c['note'])}</p>" if c.get("note") else ""

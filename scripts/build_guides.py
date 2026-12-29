@@ -285,7 +285,7 @@ def other_guides(kind):
     return links([(LABELS[k] + " by city", f"/{k}/") for k in LABELS if k != kind]
                  + ([("Bars with pool tables", "/pool-tables")] if kind else [])
                  + [("Find a bar by what it has", "/bars/"), ("About the data", "/data")]
-                 + [("All cities", "/cities/"), ("Going out alone", "/going-out-alone"),
+                 + [("All cities", "/cities/"), ("Going out alone", "/going-out-alone"), ("Bar etiquette", "/bar-etiquette"),
                     ("Safety and privacy", "/safety")])
 
 
@@ -880,8 +880,15 @@ def written(path, data):
             "happy": rough(sum(c["happy_hour"] for c in data["cities"])), "trivia": rough(key["Trivia"]),
             "karaoke": rough(key["Karaoke"]), "music": rough(key["Live music"]), "stores": STORES}
     st = data.get("stats", {})
-    fill.update({k: big(st[k]) for k in ("details", "events_30d", "event_venues", "specials", "neighborhoods", "bars", "restaurants") if k in st})
-    fill.update({k: str(st[k]) for k in ("tags", "tag_categories", "median_tags") if k in st})
+    fill.update({k: big(st[k]) for k in ("details", "events_30d", "event_venues", "specials", "special_venues", "hours_venues",
+                                         "described", "neighborhoods", "bars", "restaurants") if k in st})
+    fill.update({k: str(st[k]) for k in ("tags", "tag_categories", "median_tags", "avg_tags", "ten_plus_pct") if k in st})
+    groups = st.get("tag_groups", {})  # the tagged details split by the question they answer, for the table on /data
+    assert not groups or sum(groups.values()) == st["details"], "tag_groups must add up to stats.details"
+    fill.update({"tg_" + k: big(n) for k, n in groups.items()})
+    every = sum(st.get(k, 0) for k in ("details", "hours_rows", "specials", "events_30d"))
+    assert every >= 1_000_000, "pages say 'more than a million details': tags, opening hours, specials and events must add up to it"
+    fill["details_all"] = big(every)
     fill["features"] = str(len(FEATURES) + 1)
     for f in FEATURES:
         fill["n_" + f["key"].replace("-", "_")] = rough(feat_total(data, f["key"]))

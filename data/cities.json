@@ -3,7 +3,8 @@
   "window": "December 23, 2026 to January 22, 2027",
   "total_venues": 43930,
   "catalog_venues": 51956,
-  "stats": {"tags": 350, "tag_categories": 25, "details": 876668, "tagged_venues": 43481, "median_tags": 19, "events_30d": 126985, "event_venues": 9231, "specials": 35769, "neighborhoods": 1258, "bars": 13830, "restaurants": 28502},
+  "stats": {"tags": 355, "tag_categories": 25, "details": 900600, "tagged_venues": 43506, "median_tags": 19, "avg_tags": 20, "ten_plus_pct": 96, "events_30d": 149038, "event_venues": 10271, "specials": 36340, "special_venues": 16424, "hours_venues": 38261, "hours_rows": 267266, "described": 43382, "neighborhoods": 1258, "bars": 13830, "restaurants": 28502,
+    "tag_groups": {"good_for": 122137, "crowd": 111272, "vibe": 100365, "on": 26050, "music": 22549, "games": 9020, "sports": 22643, "kind": 39055, "has": 120609, "food": 210679, "deals": 15296, "identity": 41173, "getting_there": 53193, "dogs": 6559}},
   "cities": [
     {
       "slug": "new-york",
