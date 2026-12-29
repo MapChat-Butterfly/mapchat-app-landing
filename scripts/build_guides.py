@@ -905,6 +905,7 @@ def written(path, data):
                     image=f"{SITE}/assets/og-image.png")
     if node["@type"] == "Dataset":
         node.update(creator=dict(ORG), isAccessibleForFree=True,
+                    license=f"{url}#cite",  # the page's own terms for quoting: credit MapChat and link
                     spatialCoverage="United States", temporalCoverage=data["updated"],
                     keywords=meta.get("keywords", []), variableMeasured=meta.get("measured", []))
     nodes = [node,
