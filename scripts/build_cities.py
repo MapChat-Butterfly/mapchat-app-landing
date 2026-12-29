@@ -28,6 +28,11 @@ def rough(n):
     return f"{n // step * step:,}+"
 
 
+def catalog(data):
+    """Every venue in the catalog, on the map or not, rounded down to the hundred: 51,956 -> 51,900+."""
+    return f"{data.get('catalog_venues', data['total_venues']) // 100 * 100:,}+"
+
+
 def join(items):
     items = list(items)
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
@@ -304,8 +309,8 @@ def hub(data):
     url = f"{SITE}/cities/"
     n = len(data["cities"])
     title = f"MapChat Cities: {n} US Areas and Their Biggest Nights"
-    desc = (f"MapChat is live in {n} US areas, from New York and Los Angeles to Savannah, "
-            f"with {rough(data['total_venues'])} venues. See each city's biggest trivia, karaoke and music nights.")
+    desc = (f"MapChat is live in {n} US areas, from New York and LA to Savannah, "
+            f"with {catalog(data)} venues cataloged. See each city's biggest trivia, karaoke and music nights.")
     ld = graph(
         {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
          "dateModified": data["updated"], "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#app"},
@@ -329,7 +334,7 @@ def hub(data):
     return HEAD.format(title=esc(title), desc=esc(desc), url=url, ld=ld) + f"""    <section class="wrap hero">
       <p class="crumbs"><a href="/">MapChat</a> / Cities</p>
       <h1>Where MapChat is live</h1>
-      <p class="lede">MapChat is live in {n} areas across the US, with {rough(data['total_venues'])} bars, restaurants and venues on the map as of {month(data)}. Pick yours to see what people go out for and which nights are biggest.</p>
+      <p class="lede">MapChat is live in {n} areas across the US. We've cataloged {catalog(data)} bars, restaurants and venues, and {rough(data['total_venues'])} are on the map as of {month(data)}. Pick yours to see what people go out for and which nights are biggest.</p>
       <ul class="cards">
 {cards}
       </ul>

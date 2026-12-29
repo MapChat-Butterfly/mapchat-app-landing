@@ -4,7 +4,7 @@ city pages) and the written pages in content/. Run through build_cities.py.
 import json
 import re
 
-from build_cities import (DAYS, FOOT, HEAD, MIN_NIGHTS, ROOT, SITE, STORES, crumbs, day, esc, graph, join, month,
+from build_cities import (DAYS, FOOT, HEAD, MIN_NIGHTS, ROOT, SITE, STORES, catalog, crumbs, day, esc, graph, join, month,
                           rough)
 
 MIN_PAGE = 65  # a city gets its own page for a kind of night only with this many venues
@@ -791,7 +791,7 @@ def bars_hub(data):
     title = "Find a Bar by What It Has: Darts, Rooftops and More | MapChat"
     pool = sum(c["pool"][0] for c in data["cities"] if "pool" in c)
     n = len(FEATURES) + 1 + len(SMALL)
-    lede = (f"MapChat has {rough(data['total_venues'])} bars, restaurants and venues on the map, and each one is tagged "
+    lede = (f"MapChat has cataloged {catalog(data)} bars, restaurants and venues. Each one on the map is tagged "
             f"with what it has, from a list of {data['stats']['tags']} tags. Here are {n} of the things you can search "
             f"for, with how many places have each.")
     desc = (f"Bars with darts, pool tables, pinball, rooftops, patios, fireplaces, dog friendly spots and soccer bars: "
@@ -875,7 +875,7 @@ def written(path, data):
     text = path.read_text(encoding="utf-8")
     meta, body = re.match(r"<!--\s*(\{.*?\})\s*-->\n(.*)", text, re.S).groups()
     key = {k: sum(c["nights"].get(k, [0])[0] for c in data["cities"]) for k in ("Trivia", "Karaoke", "Live music")}
-    fill = {"total": rough(data["total_venues"]), "areas": str(len(data["cities"])), "month": month(data),
+    fill = {"total": rough(data["total_venues"]), "catalog": catalog(data), "areas": str(len(data["cities"])), "month": month(data),
             "window": data["window"],
             "happy": rough(sum(c["happy_hour"] for c in data["cities"])), "trivia": rough(key["Trivia"]),
             "karaoke": rough(key["Karaoke"]), "music": rough(key["Live music"]), "stores": STORES}
