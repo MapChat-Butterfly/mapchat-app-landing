@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "window": "December 23, 2026 to January 22, 2027",
-  "total_venues": 43907,
+  "total_venues": 43930,
   "stats": {"tags": 350, "tag_categories": 25, "details": 876668, "tagged_venues": 43481, "median_tags": 19, "events_30d": 126985, "event_venues": 9231, "specials": 35769, "neighborhoods": 1258, "bars": 13830, "restaurants": 28502},
   "cities": [
     {
@@ -27,7 +27,7 @@
       "in_short": "the Bay Area",
       "name": "San Francisco Bay Area",
       "short": "Bay Area",
-      "venues": 9134,
+      "venues": 9186,
       "happy_hour": 1967,
       "intro": "The Bay Area is our newest and one of our biggest maps: San Francisco and Marin, the East Bay, Silicon Valley and the Peninsula, and the North Bay up through wine country.",
       "note": "We added the Bay Area in December 2026. Bars, restaurants and specials are mapped across the region. Event listings started in the East Bay and Silicon Valley, with San Francisco and the North Bay next, so the event counts here are still climbing.",
@@ -45,7 +45,7 @@
       "slug": "los-angeles",
       "name": "Los Angeles",
       "short": "LA",
-      "venues": 6896,
+      "venues": 6876,
       "happy_hour": 2062,
       "intro": "Los Angeles is home. MapChat was built here, and the map runs from Santa Monica and Venice through Hollywood and Koreatown to Pasadena, down to Long Beach and across the Valley.",
       "areas": [["Central LA", ["Hollywood", "West Hollywood", "Koreatown", "DTLA", "Silver Lake"]], ["Westside", ["Santa Monica", "Venice", "Culver City", "Sawtelle"]], ["The Valley", ["Studio City", "Sherman Oaks", "Burbank", "Northridge", "Woodland Hills", "NoHo Arts District"]], ["San Gabriel Valley and Glendale", ["Pasadena", "Glendale"]], ["South Bay and Long Beach", ["Long Beach", "Torrance", "Redondo Beach"]], ["Further out", ["Santa Clarita", "Thousand Oaks", "Simi Valley"]]],
@@ -98,7 +98,7 @@
       "slug": "austin",
       "name": "Austin",
       "short": "Austin",
-      "venues": 2460,
+      "venues": 2451,
       "happy_hour": 994,
       "intro": "MapChat covers Austin from Downtown, East Austin and South Austin north to Round Rock, Cedar Park and Georgetown, and south through San Marcos, with Dripping Springs and Lakeway out west.",
       "areas": [["Central", ["Downtown", "East Austin", "South Austin", "Clarksville", "Hyde Park", "North Campus", "Mueller"]], ["North", ["North Burnet / Domain", "Crestview", "Round Rock", "Cedar Park", "Georgetown", "Pflugerville", "Leander"]], ["South", ["San Marcos", "Kyle", "Buda", "Wimberley", "Lockhart"]], ["West", ["Dripping Springs", "Lakeway", "Bee Cave", "Westlake"]]],
