@@ -16,12 +16,52 @@ KINDS = {
     "live-music": ("Live music", "Live Music", "live music"),
 }
 HH = "happy-hour"
+MA_CHECKED = "December 2026"  # when the Massachusetts happy hour ban was last checked; update by hand, not on every build
 LABELS = {"trivia": "Trivia", "karaoke": "Karaoke", "live-music": "Live music", HH: "Happy hour"}
-APP = ("MapChat is a free app for iPhone and Android that shows what's on near you tonight, "
-       "who's checked in, and an easy way to join in.")
-NAMES = f"""<p>The venue names, the exact times and who's checked in are in the app. It's free.</p>
+APP = ("MapChat is a free app for iPhone and Android, made for adults 21 and up. It shows what's on near you "
+       "tonight and who's checked in. Every upcoming event has an open party that anyone going can join in one tap.")
+NEW = ('<p class="source">MapChat is new, so some nights nobody else is checked in yet. '
+       'The listings work either way.</p>')
+# One line for the reader who is going on their own, with the way into the full guide.
+SOLO = {k: f'<p>Going on your own? {t} <a href="/going-out-alone">How to go to a bar alone</a> has the rest.</p>' for k, t in {
+    "trivia": "Tell the host when you arrive. Most hosts will put you with a team that has room.",
+    "karaoke": "You can sing or just cheer. Plenty of people come to watch.",
+    "live-music": "Everyone faces the band, so nobody can tell who came with who.",
+    "happy-hour": "It's early, short and easy to leave. Sit at the bar and give it 45 minutes.",
+}.items()}
+SOLO_QA = {
+    "trivia": "Yes. Tell the host you came solo. Most hosts will put you with a team that has room.",
+    "karaoke": "Yes. You can sing or just cheer, and plenty of people come to watch.",
+    "live-music": "Yes. Everyone faces the band, so nobody can tell who came with who.",
+}
+BROWSE = "It's free, and you can look around without checking in. Nobody sees you at a venue until you do."
+NAMES = f"""<p>The venue names, the exact times and who's checked in are in the app. {BROWSE}</p>
+      {NEW}
       {STORES}"""
-ALL_NAMES = NAMES.replace("The venue names", "The full list of venues")  # for pages that name a few themselves
+# for pages that name a few venues themselves, and have no times to promise
+ALL_NAMES = f"""<p>The full list near you is in the app, with what's on at each place tonight and who's checked in. {BROWSE}</p>
+      {NEW}
+      {STORES}"""
+# Questions people ask about the night itself. Hubs only, so 13 city pages don't repeat them.
+HUB_QA = {
+    "trivia": [
+        ("Can you go to trivia night alone?",
+         "Yes. Tell the host you came solo. Most hosts will put you with a team that has room, and many let you "
+         "play as a team of one."),
+        ("Is bar trivia free?",
+         "Most pub trivia is free to play. You pay for what you eat and drink."),
+        ("How long does trivia night last?",
+         "About two hours. Most trivia starts around 7 PM, so you can be home by 9:30.")],
+    "karaoke": [
+        ("Do you have to sing at karaoke night?",
+         "No. You can sing or just cheer. Plenty of people come to watch."),
+        ("Can you go to karaoke alone?",
+         "Yes. Put in one song if you feel like it, then clap for everyone else. The room does the talking.")],
+    "live-music": [
+        ("Is it weird to go to live music alone?",
+         "No. Everyone faces the band, so nobody can tell who came with who. Talk between sets, when people are "
+         "looking for something to say anyway.")],
+}
 
 
 def has_page(c, kind):
@@ -110,7 +150,7 @@ def hood_table(hoods, heads, cells):
 
 def city_links(c, data, kind):
     """This city's other pages, then the same kind of night elsewhere."""
-    here = [(f"{LABELS[k]} in {c['short']}", f"/{k}/{c['slug']}") for k in LABELS if k != kind and has_page(c, k)]
+    here = [(f"{LABELS[k]} in {c['in_short']}", f"/{k}/{c['slug']}") for k in LABELS if k != kind and has_page(c, k)]
     here.append((f"All of {c['in_short']}", f"/cities/{c['slug']}"))
     there = [(o["short"], f"/{kind}/{o['slug']}") for o in data["cities"] if o is not c and has_page(o, kind)]
     return here, there
@@ -124,10 +164,12 @@ def night_page(c, data, kind):
     start = c["start"].get(key)
     url = f"{SITE}/{kind}/{c['slug']}"
     head = big[0] + big[1:].lower()
-    title = fit(lambda x: f"{big} in {x}: Busiest Nights and Areas | MapChat", c)
+    by_area = len(hoods) >= 3
+    title = fit(lambda x: f"{big} in {x}: Busiest Nights{' and Areas' if by_area else ''} | MapChat", c)
     top = f"{day(best)} {are(best, 'is the biggest night', 'are the biggest nights')}"
     desc = (f"MapChat lists {noun} at {n:,} venues in {c['in_short']}. {top}"
-            + (f" and the usual start is {start}." if start else ".") + " Counts by night and area.")
+            + (f" and the usual start is {start}." if start else ".")
+            + (" Counts by night and area." if by_area else " Counts for each night of the week."))
     lede = (f"MapChat lists {noun} at {n:,} bars, restaurants and venues in {c['in']}. "
             f"{top}, with {max(days):,} venues" + (f", and the usual start is {start}." if start else "."))
     runner = next((d, m) for d, m in order if d not in best)
@@ -145,6 +187,8 @@ def night_page(c, data, kind):
         qa.append((f"Where is the most {noun} in {c['in_short']}?",
                    f"{join(h[0] for h in hoods[:3])} have the most venues listing {noun} on MapChat. "
                    + " ".join(f"In {h[0]} it is {h[1]} venues, mostly on {day(h[2])}." for h in hoods[:1] if h[2])))
+    qa.append((f"Can I go to {noun} alone in {c['in_short']}?",
+               f"{SOLO_QA[kind]} {top} for {noun} in {c['in']}, with {max(days):,} venues to pick from."))
     qa.append((f"How do I find {noun} near me tonight?",
                f"Open MapChat and look at what's on tonight. It shows {noun} near you with the start time and who's "
                f"checked in. The app is free on iPhone and Android."))
@@ -175,13 +219,14 @@ def night_page(c, data, kind):
       <p class="crumbs"><a href="/">MapChat</a> / <a href="/{kind}/">{LABELS[kind]}</a> / {esc(c['short'])}</p>
       <h1>{head} in {esc(place(c))}</h1>
       <p class="lede">{esc(lede)}</p>
+      {SOLO[kind]}
       <p>{APP}</p>
       {STORES}
     </section>
     <section class="wrap">
       <h2>{LABELS[kind]} by night of the week</h2>
       {day_table(days, "Venues")}
-      <p class="source">Venues with at least one {noun} listing on MapChat from {data['window']}. A venue that hosts on two nights counts on both.</p>{rooms}
+      <p class="source">Venues with at least one {noun} listing on MapChat from {data['window']}. A venue that hosts on two nights counts on both.</p>{rooms}{"" if by_area else chr(10) + "      " + NAMES}
     </section>
 {where}    <section class="wrap qa">
       <h2>Good questions</h2>
@@ -212,7 +257,8 @@ def happy_page(c, data):
     sat, sun = days[5], days[6]
     best = best_days(days)
     url = f"{SITE}/{HH}/{c['slug']}"
-    title = fit(lambda x: f"Happy Hour in {x}: Usual Times and Areas | MapChat", c)
+    by_area = len(hoods) >= 3
+    title = fit(lambda x: f"Happy Hour in {x}: Usual Times{' and Areas' if by_area else ''} | MapChat", c)
     when = f"The usual start is {h['start']} and the usual end is {h['end']}."
     desc = f"MapChat lists happy hours at {n:,} bars and restaurants in {c['in_short']}. {when}"
     lede = f"MapChat lists happy hours at {n:,} bars and restaurants in {c['in']}. {when}"
@@ -247,13 +293,14 @@ def happy_page(c, data):
       <p class="crumbs"><a href="/">MapChat</a> / <a href="/{HH}/">Happy hour</a> / {esc(c['short'])}</p>
       <h1>Happy hour in {esc(place(c))}</h1>
       <p class="lede">{esc(lede)}</p>
+      {SOLO[HH]}
       <p>{APP}</p>
       {STORES}
     </section>
     <section class="wrap">
       <h2>Happy hour by day of the week</h2>
       {day_table(days, "Venues", "Day")}
-      <p class="source">Venues with an active happy hour on MapChat as of {month(data)}, by the days it runs. Usual hours cover at least half of the venues that list a time.</p>
+      <p class="source">Venues with an active happy hour on MapChat as of {month(data)}, by the days it runs. Usual hours cover at least half of the venues that list a time.</p>{"" if by_area else chr(10) + "      " + NAMES}
     </section>
 {where}    <section class="wrap qa">
       <h2>Good questions</h2>
@@ -285,7 +332,7 @@ def other_guides(kind):
     return links([(LABELS[k] + " by city", f"/{k}/") for k in LABELS if k != kind]
                  + ([("Bars with pool tables", "/pool-tables")] if kind else [])
                  + [("Find a bar by what it has", "/bars/"), ("About the data", "/data")]
-                 + [("All cities", "/cities/"), ("Going out alone", "/going-out-alone"), ("Bar etiquette", "/bar-etiquette"),
+                 + [("All cities", "/cities/"), ("How to meet people", "/meet-people"), ("Going out alone", "/going-out-alone"), ("Bar etiquette", "/bar-etiquette"),
                     ("Safety and privacy", "/safety")])
 
 
@@ -325,10 +372,13 @@ def night_hub(data, kind):
     starts = groups((c["start"][key], c["in_short"]) for c in cities if key in c["start"])
     url = f"{SITE}/{kind}/"
     head = big[0] + big[1:].lower()
-    title = f"{big} by City: Biggest Nights and Start Times | MapChat"
+    title = (f"{big} by City: Biggest Nights and Start Times | MapChat" if kind == "live-music"
+             else f"What Night Is {LABELS[kind]} Night? Biggest Nights by City | MapChat")
     (d1, c1), (d2, c2) = lead[0], lead[1]
+    tied = sorted(d for d, cs in lead[1:] if len(cs) == len(c2))  # two runner-up days with the same count
+    second = f"{DAYS[d2]} in {len(c2)}" if len(tied) == 1 else f"{join(DAYS[d] for d in tied)} in {len(c2)} each"
     finding = (f"{DAYS[d1]} is the biggest night for {noun} in {len(c1)} of the {len(cities)} areas MapChat covers, "
-               f"and {DAYS[d2]} in {len(c2)}.")
+               f"and {second}.")
     desc = f"{finding} See each city's biggest night and usual start time."
     lede = f"{finding} Across all of them, MapChat lists {noun} at {total:,} bars, restaurants and venues."
     qa = [(f"What night is {noun} night?" if kind != "live-music" else "What night has the most live music?",
@@ -339,7 +389,7 @@ def night_hub(data, kind):
            + (f", and {starts[1][0]} in {join(starts[1][1])}." if len(starts) > 1 else ".")),
           (f"How do I find {noun} near me tonight?",
            f"Open MapChat and look at what's on tonight. It shows {noun} near you with the start time and who's "
-           f"checked in. The app is free on iPhone and Android.")]
+           f"checked in. The app is free on iPhone and Android.")] + HUB_QA.get(kind, [])
     rows = "\n".join(
         f"          <tr>{city_cell(c, kind)}<td>{c['nights'][key][0]:,}</td><td>{day(c['nights'][key][1])}</td>"
         f"<td>{c['start'].get(key, 'Varies')}</td></tr>" for c in cities)
@@ -364,6 +414,7 @@ def night_hub(data, kind):
           </tbody>
       </table>
       <p class="source">Venues with at least one {noun} listing on MapChat from {data['window']}. Biggest night is the day with the most venues hosting. Usual start covers at least half of the venues that list a time.</p>
+      {NEW}
     </section>
 {private_rooms(data) if kind == "karaoke" else ""}    <section class="wrap qa">
       <h2>Good questions</h2>
@@ -387,10 +438,12 @@ def happy_hub(data):
     when = groups((hours(c), c["in_short"]) for c in cities)
     start = groups((c["hh"]["start"], c["short"]) for c in cities)[0]
     url = f"{SITE}/{HH}/"
-    title = "Happy Hour by City: Usual Start and End Times | MapChat"
-    finding = f"MapChat lists happy hours at {rough(total)} bars and restaurants in {len(cities)} areas across the US."
-    desc = f"{finding} See the usual happy hour times in each city."
-    lede = (f"{finding} The usual start is {start[0]} in {len(start[1])} of them, and {sat:,} of those places "
+    title = "What Time Is Happy Hour? Usual Times, City by City | MapChat"
+    usual = f"between {start[0].replace(' to ', ' and ')}" if " to " in start[0] else f"at {start[0]}"
+    desc = (f"Happy hour usually starts {usual}. See the usual start and end times in {len(cities)} US areas, "
+            f"from {rough(total)} bars and restaurants on MapChat.")
+    lede = (f"Happy hour usually starts {usual}. That's the usual start in {len(start[1])} of the {len(cities)} areas "
+            f"where MapChat lists happy hours, at {rough(total)} bars and restaurants in all, and {sat:,} of them "
             f"also run one on Saturday.")
     qa = [("What time is happy hour usually?",
            f"On MapChat the usual happy hour {when[0][0]} in {join(when[0][1])}"
@@ -399,11 +452,15 @@ def happy_hub(data):
            f"Some do. Of the {total:,} venues with a happy hour on MapChat in these areas, {sat:,} run one on "
            f"Saturday and {sun:,} on Sunday."),
           ("Does Boston have happy hour?",
-           f"Not the discounted-drinks kind. As of {month(data)}, Massachusetts does not allow happy hour drink "
+           f"Not the discounted-drinks kind. As of {MA_CHECKED}, Massachusetts does not allow happy hour drink "
            "specials. Plenty of bars run food deals instead."),
           ("How do I find a happy hour near me right now?",
            "Open MapChat. It lists happy hours near you with the days and times they run, so you can see what is "
-           "on right now. The app is free on iPhone and Android.")]
+           "on right now. The app is free on iPhone and Android."),
+          ("Do you tip on the happy hour price?",
+           "Tip on what the drinks would cost at full price. The deal is on the drinks, not on the service."),
+          ("Is happy hour a good time to go to a bar alone?",
+           "Yes. It's early, short and low stakes, which makes it a good first try. Sit at the bar.")]
     rows = "\n".join(
         f"          <tr>{city_cell(c, HH)}<td>{c['happy_hour']:,}</td><td>{c['hh']['start']}</td>"
         f"<td>{c['hh']['end']}</td></tr>" for c in cities)
@@ -428,6 +485,7 @@ def happy_hub(data):
           </tbody>
       </table>
       <p class="source">Venues with an active happy hour on MapChat as of {month(data)}. Usual hours cover at least half of the venues that list a time. Boston is left out because Massachusetts does not allow happy hour drink specials.</p>
+      {NEW}
     </section>
     <section class="wrap qa">
       <h2>Good questions</h2>
@@ -461,6 +519,8 @@ def pool_hub(data):
             + (f" Good places to start are {join(c['pool'][1])}." if len(c["pool"][1]) > 1 else "")
             + picked_names("pool", c))
            for c in top]
+    qa += [("How much does it cost to play pool at a bar?", KNOW["pool"][0][1]),
+           ("How do you get a game on a bar pool table?", KNOW["pool"][1][1])]
     rows = "\n".join(
         f"          <tr><th scope=\"row\"><a href=\"/cities/{c['slug']}\">{esc(c['short'])}</a></th>"
         f"<td>{rough(c['pool'][0])}</td><td>{esc(', '.join(c['pool'][1]))}</td></tr>" for c in cities)
@@ -506,59 +566,59 @@ MIN_ROW = 20  # a city gets a row for a feature at this many venues
 
 # One page each under /bars/. key is the name in a city's "features"; places reads after "MapChat lists 300+".
 FEATURES = [
-    dict(key="darts", group="Games", label="Darts", places="bars and venues with darts", search="darts",
+    dict(key="darts", near="Where can I play darts near me?", group="Games", label="Darts", places="bars and venues with darts", search="darts",
          ask="Where can I play darts in {x}?", h1="Bars with darts, city by city",
          title="Bars With Darts by City and Neighborhood",
          tip="Most bars with a board keep a set of darts behind the bar, so ask. Dart leagues tend to play on weeknights, when the boards can be taken."),
-    dict(key="arcade", group="Games", label="Arcade games", places="arcade bars and venues with arcade games", search="arcade games",
+    dict(key="arcade", near="Where is an arcade bar near me?", group="Games", label="Arcade games", places="arcade bars and venues with arcade games", search="arcade games",
          ask="Where are the arcade bars in {x}?", h1="Arcade bars, city by city",
          title="Arcade Bars by City and Neighborhood",
          tip="This covers full arcade bars and regular bars with a few cabinets in the corner. Bring quarters or a card, since some machines still take coins."),
-    dict(key="board-games", group="Games", label="Board games", places="bars and cafes with board games", search="board games",
+    dict(key="board-games", near="Where can I play board games near me?", group="Games", label="Board games", places="bars and cafes with board games", search="board games",
          ask="Where can I play board games in {x}?", h1="Board game bars and cafes, city by city",
          title="Board Game Bars and Cafes by City",
          tip="Some of these are board game cafes with a full library and a table fee. Others are bars with a shelf of games you can borrow for free."),
-    dict(key="pinball", group="Games", label="Pinball", places="bars and venues with pinball", search="pinball",
+    dict(key="pinball", near="Where can I play pinball near me?", group="Games", label="Pinball", places="bars and venues with pinball", search="pinball",
          ask="Where can I play pinball in {x}?", h1="Bars with pinball, city by city",
          title="Bars With Pinball by City and Neighborhood",
          tip="Machines move around and break down, so a bar's lineup changes. If you're after one table in particular, call ahead."),
-    dict(key="shuffleboard", group="Games", label="Shuffleboard", places="bars with shuffleboard", search="shuffleboard",
+    dict(key="shuffleboard", near="Where can I play shuffleboard near me?", group="Games", label="Shuffleboard", places="bars with shuffleboard", search="shuffleboard",
          ask="Where can I play shuffleboard in {x}?", h1="Bars with shuffleboard, city by city",
          title="Bars With Shuffleboard by City",
          tip="Table shuffleboard is an easy one to share. Two strangers can learn it in a minute, which makes it a good way to meet the next table."),
-    dict(key="cornhole", group="Games", label="Cornhole", places="bars and breweries with cornhole", search="cornhole",
+    dict(key="cornhole", near="Where can I play cornhole near me?", group="Games", label="Cornhole", places="bars and breweries with cornhole", search="cornhole",
          ask="Where can I play cornhole in {x}?", h1="Bars with cornhole, city by city",
          title="Bars and Breweries With Cornhole by City",
          tip="Cornhole usually lives on the patio or in the yard, so it's a warm weather game at most places."),
-    dict(key="dog-friendly", group="Places", label="Dog friendly", places="dog friendly bars, patios and restaurants", search="dog friendly",
+    dict(key="dog-friendly", near="How do I find a dog friendly bar near me?", group="Places", label="Dog friendly", places="dog friendly bars, patios and restaurants", search="dog friendly",
          ask="Where are the dog friendly bars in {x}?", h1="Dog friendly bars and patios, city by city",
          title="Dog Friendly Bars and Patios by City",
          tip="Dog friendly usually means the patio. Some places welcome dogs inside too, and MapChat marks which is which. Rules change, so check before you bring a big dog."),
-    dict(key="rooftop", group="Places", label="Rooftops", places="rooftop bars and restaurants", search="rooftops",
+    dict(key="rooftop", near="How do I find a rooftop bar near me?", group="Places", label="Rooftops", places="rooftop bars and restaurants", search="rooftops",
          ask="Where are the rooftop bars in {x}?", h1="Rooftop bars and restaurants, city by city",
          title="Rooftop Bars and Restaurants by City",
          tip="Rooftops depend on the weather. Many close in winter or on rainy days, and the popular ones take reservations."),
-    dict(key="patio", group="Places", label="Patios", places="bars and restaurants with a patio or outdoor seating", search="patios",
+    dict(key="patio", near="How do I find a bar with a patio near me?", group="Places", label="Patios", places="bars and restaurants with a patio or outdoor seating", search="patios",
          ask="Where are the bars with patios in {x}?", h1="Bars and restaurants with patios, city by city",
          title="Bars and Restaurants With Patios by City",
          tip="A patio can be a full garden or two tables on the sidewalk. Look at the venue's photos in the app before you plan around it."),
-    dict(key="fireplace", group="Places", label="Fireplaces", places="bars and restaurants with a fireplace", search="fireplaces",
+    dict(key="fireplace", near="How do I find a bar with a fireplace near me?", group="Places", label="Fireplaces", places="bars and restaurants with a fireplace", search="fireplaces",
          ask="Which bars and restaurants in {x} have a fireplace?", h1="Bars and restaurants with fireplaces, city by city",
          title="Bars and Restaurants With Fireplaces by City",
          tip="The seats by the fire go first, so get there early on a cold night."),
-    dict(key="jukebox", group="Places", label="Jukeboxes", places="bars with a jukebox", search="jukebox",
+    dict(key="jukebox", near="How do I find a bar with a jukebox near me?", group="Places", label="Jukeboxes", places="bars with a jukebox", search="jukebox",
          ask="Where are the bars with a jukebox in {x}?", h1="Bars with a jukebox, city by city",
          title="Bars With a Jukebox by City and Neighborhood",
          tip="A jukebox is a good sign you've found a neighborhood bar. It's also an easy way to start a conversation: ask what to play next."),
-    dict(key="hookah", group="Places", label="Hookah", places="hookah bars and lounges", search="hookah",
+    dict(key="hookah", near="How do I find a hookah lounge near me?", group="Places", label="Hookah", places="hookah bars and lounges", search="hookah",
          ask="Where are the hookah lounges in {x}?", h1="Hookah bars and lounges, city by city",
          title="Hookah Bars and Lounges by City",
          tip="Hookah lounges often have their own age rules, and some charge a cover or a table minimum. Check before you go."),
-    dict(key="soccer", group="Sports", label="Soccer bars", places="soccer bars", search="soccer",
+    dict(key="soccer", near="Where can I watch soccer near me?", group="Sports", label="Soccer bars", places="soccer bars", search="soccer",
          ask="Where can I watch soccer in {x}?", h1="Soccer bars, city by city",
          title="Soccer Bars by City: Where to Watch a Match",
          tip="European matches kick off early in the US, so many soccer bars open in the morning on weekends. Check the venue's hours before an early game."),
-    dict(key="sunday-ticket", group="Sports", label="NFL Sunday Ticket", places="bars with NFL Sunday Ticket", search="NFL Sunday Ticket",
+    dict(key="sunday-ticket", near="Which bars near me have NFL Sunday Ticket?", group="Sports", label="NFL Sunday Ticket", places="bars with NFL Sunday Ticket", search="NFL Sunday Ticket",
          ask="Which bars in {x} have NFL Sunday Ticket?", h1="Bars with NFL Sunday Ticket, city by city",
          title="Bars With NFL Sunday Ticket by City",
          tip="NFL Sunday Ticket lets a bar show out-of-market games, so it's where to go when your team isn't on local TV. Call ahead to make sure your game will be on with sound."),
@@ -731,7 +791,7 @@ def feature_page(f, data):
             f"See how many are in each city and which neighborhoods to start with.")
     dc_note = (". For the DC area we show neighborhoods in D.C., Arlington and Alexandria"
                if key in DC_CORE and any(c["slug"] == "washington-dc" for c in cities) else "")
-    qa = [(f"How do I find {f['places']} near me?",
+    qa = [(f["near"],
            f"Open MapChat and search for {f['search']}. It shows the places near you, what's on there tonight and "
            f"who's checked in. The app is free on iPhone and Android.")]
     qa += [(f["ask"].format(x=c["in_short"]),
@@ -743,7 +803,7 @@ def feature_page(f, data):
         f"          <tr><th scope=\"row\"><a href=\"/cities/{c['slug']}\">{esc(c['short'])}</a></th>"
         f"<td>{rough(feat(c, key)[0])}</td><td>{esc(', '.join(feat(c, key)[1]) or 'Spread out')}</td></tr>" for c in cities)
     more = links([(o["label"], feat_path(o)) for o in FEATURES if o is not f and o["group"] == f["group"]]
-                 + ([("Pool tables", "/pool-tables")] if f["group"] == "Games" else [])
+                 + ([("Pool tables", "/pool-tables"), ("Games to play at the bar", "/games")] if f["group"] == "Games" else [])
                  + [("Everything you can search for", "/bars/")])
     ld = graph(
         {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
@@ -788,7 +848,7 @@ def feature_page(f, data):
 
 def bars_hub(data):
     url = f"{SITE}/bars/"
-    title = "Find a Bar by What It Has: Darts, Rooftops and More | MapChat"
+    title = "Bars With Games, Rooftops, Patios and More, by City | MapChat"
     pool = sum(c["pool"][0] for c in data["cities"] if "pool" in c)
     n = len(FEATURES) + 1 + len(SMALL)
     lede = (f"MapChat has cataloged {catalog(data)} bars, restaurants and venues. Each one on the map is tagged "
@@ -880,7 +940,7 @@ def written(path, data):
             "happy": rough(sum(c["happy_hour"] for c in data["cities"])), "trivia": rough(key["Trivia"]),
             "karaoke": rough(key["Karaoke"]), "music": rough(key["Live music"]), "stores": STORES}
     st = data.get("stats", {})
-    fill.update({k: big(st[k]) for k in ("details", "events_30d", "event_venues", "specials", "special_venues", "hours_venues",
+    fill.update({k: big(st[k]) for k in ("details", "events_30d", "event_venues", "specials", "special_venues", "hours_venues", "hours_rows",
                                          "described", "neighborhoods", "bars", "restaurants") if k in st})
     fill.update({k: str(st[k]) for k in ("tags", "tag_categories", "median_tags", "avg_tags", "ten_plus_pct") if k in st})
     groups = st.get("tag_groups", {})  # the tagged details split by the question they answer, for the table on /data
@@ -897,6 +957,7 @@ def written(path, data):
         days = [sum(c["detail"][k]["days"][i] for c in data["cities"]) for i in range(7)]
         fill[name + "_day"] = DAYS[days.index(max(days)) + 1]
         fill[name + "_day_n"] = rough(max(days))
+        fill[name + "_weeknight"] = DAYS[days.index(max(days[:4])) + 1]  # Monday to Thursday
     fill_in = lambda s: re.sub(r"\[\[(\w+)\]\]", lambda m: fill[m[1]], s)
     meta = json.loads(fill_in(meta))
     qa = [tuple(x) for x in meta.get("faq", [])]
