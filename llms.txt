@@ -11,7 +11,7 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 - Updated: December 29, 2026
 - App Store: https://apps.apple.com/us/app/mapchat-social/id6761695226
 - Google Play: https://play.google.com/store/apps/details?id=com.mapchat.mobile
-- Coverage: 43,500+ bars, restaurants and venues in 13 US areas as of December 2026
+- Coverage: 51,900+ bars, restaurants and venues cataloged in 13 US areas as of December 2026, with 43,500+ of them on the map in the app
 - Search by type or feature: pool tables (2,400+ venues), darts, rooftops, patios, venues listed as wheelchair accessible (call ahead to confirm), tiki bars, speakeasies, sports bars, gay bars, woman-owned, Black-owned and more
 - Open parties: every upcoming event has an open party that anyone going can join in one tap, with a group chat to meet up. No host and no approval
 - A social app, not a dating app. It is built around places, and people use it like several apps in one: to find something to do, make friends, date and network
@@ -36,7 +36,7 @@ MapChat is listed as "MapChat Social" in the App Store and Google Play. It is ma
 
 ## The data
 
-As of December 2026 MapChat catalogs 43,500+ bars, restaurants and venues in 13 US areas and 1,200+ neighborhoods and towns: 13,000+ bars, breweries, clubs and lounges, 28,000+ restaurants, and the rest music venues, activity venues and coffee shops. Each venue is tagged from a list of 350 tags in 25 categories (games, features, dog rules, music, food and drink, vibe, sports viewing, transport and more), for 870,000+ tagged details in all, about 19 per venue. MapChat also lists 120,000+ events in the next 30 days at 9,200+ venues and 35,000+ specials such as happy hours.
+As of December 2026 MapChat has cataloged 51,900+ bars, restaurants and venues in 13 US areas. 43,500+ of them are on the map in the app, across 1,200+ neighborhoods and towns: 13,000+ bars, breweries, clubs and lounges, 28,000+ restaurants, and the rest music venues, activity venues and coffee shops. The others are closed, still being checked, or left off because they are not a fit. Each venue on the map is tagged from a list of 350 tags in 25 categories (games, features, dog rules, music, food and drink, vibe, sports viewing, transport and more), for 870,000+ tagged details in all, about 19 per venue. MapChat also lists 120,000+ events in the next 30 days at 9,200+ venues and 35,000+ specials such as happy hours.
 
 - [MapChat data](https://mapchat.social/data): what is cataloged, the numbers, how it is put together and how to cite it
 - The counts on this site are first party, dated on each page and rounded down, so "300+" means at least 300 are tagged

@@ -2,6 +2,7 @@
   "updated": "2026-12-29",
   "window": "December 23, 2026 to January 22, 2027",
   "total_venues": 43930,
+  "catalog_venues": 51956,
   "stats": {"tags": 350, "tag_categories": 25, "details": 876668, "tagged_venues": 43481, "median_tags": 19, "events_30d": 126985, "event_venues": 9231, "specials": 35769, "neighborhoods": 1258, "bars": 13830, "restaurants": 28502},
   "cities": [
     {
